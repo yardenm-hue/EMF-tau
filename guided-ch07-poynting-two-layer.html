@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פוינטינג במוליך דו-שכבתי</title>
+<meta name="claude:search" content="Interactive cross-section, with a geometry sketch, of a two-layer conductor between two parallel PEC plates, in Hebrew. Sliders set the two conductivities, the interface height, the conductor width and the side the source feeds from; the page draws the potential, electric field, magnetic field, Joule heating and Poynting-vector streamlines, with an inferno colormap whose zero is black. An electromagnetics course explainer, like a field map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an explainer for an electromagnetics course
+   IDEA a survey map of energy: potential as contour lines, power flow as magenta routes
+   PICTURE the live cross-section between the plates with field colour, contours, arrows and Poynting streamlines
+   COLOUR land #fbfbf2 ground, sea #bfe3ee band behind the picture, contour brown, ink, route magenta
+   TYPE Heebo 800 display + Heebo text
+   LAYOUT title and figure row across the top, picture full width, controls and two charts beneath; phone: title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--muted:light-dark(#4a5b63,#a9bcc4);--sea:light-dark(#bfe3ee,#12303c);--panel:light-dark(#ffffff,#132630);--rule:light-dark(#cfd8d2,#2a4350);--mag:light-dark(#d6127e,#ff5fb0);--brown:light-dark(#a8551b,#e0965c);--c-phi:light-dark(#1f6f8b,#6cc3df);--c-e:light-dark(#13242e,#e6eef0);--c-s:light-dark(#d6127e,#ff5fb0);--c-q:light-dark(#a8551b,#ff9a4d);--c-neg:light-dark(#1f6f8b,#6cc3df);--c-pos:light-dark(#a8551b,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.back-ch{display:inline-block;margin:0 0 12px;color:var(--mag);font-weight:500;text-decoration:none}.back-ch:hover{text-decoration:underline}</style>
+</head>
+<body>
+
+<style>
+.top h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 16px;max-width:62ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:start}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.geo{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px 10px;margin:0}
+.geo h2{font-size:15px;font-weight:700;margin:0 0 4px;color:var(--muted)}
+.geo svg{display:block;width:100%;max-width:560px;margin-inline:auto;height:auto;direction:ltr}
+.geo svg text{font:14px Heebo,Arial,sans-serif;fill:var(--ink)}
+.geo svg text.v{font-style:italic;font-family:"Times New Roman",Georgia,serif;font-size:17px}
+.geo p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.lead b{color:var(--mag)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:14px;border-top:1px solid var(--rule)}
+.figs>div{padding:10px 0;border-bottom:1px solid var(--rule)}
+.figs>div:last-child{grid-column:1/-1}
+.figs small{display:block;color:var(--muted);font-size:13px}
+.figs strong{font-size:22px;font-weight:700;white-space:nowrap}
+.figs em{font-style:normal;font-size:14px;color:var(--muted)}
+.split{display:flex;height:10px;border-radius:2px;overflow:hidden;margin-top:6px;direction:ltr}
+.split i{display:block;height:100%}
+</style>
+<header class="band top"><div class="wrap">
+<a class="back-ch" href="ch07.html#guided">→ חזרה לפרק 7: משוואת לפלאס</a>
+<div class="hgrid"><div>
+<h1>ההספק מגיע דרך הריק ונכנס למוליך מהצד</h1>
+<p class="lead" id="finding"></p>
+<div class="figs">
+<div><small>צפיפות זרם במוליך, J₀</small><strong class="ltr" id="fJ"></strong> <em class="ltr">A/m²</em></div>
+<div><small>זרם ליחידת עומק, I</small><strong class="ltr" id="fI"></strong> <em class="ltr">A/m</em></div>
+<div><small>B<sub>z</sub> בריק בצד המקור</small><strong class="ltr" id="fB"></strong> <em class="ltr">μT</em></div>
+<div><small>הספק ליחידת עומק, V₀I</small><strong class="ltr" id="fP"></strong> <em class="ltr">W/m</em></div>
+<div><small>חלוקת ההספק: תחתונה / עליונה</small><strong class="ltr" id="fS"></strong><div class="split" id="fSbar"></div></div>
+</div>
+</div>
+<div>
+<figure class="geo" style="margin-inline:0"><h2>גאומטריית הבעיה</h2><svg id="geo" viewBox="0 0 440 250" role="img" aria-label="שני לוחות PEC במרחק d, ביניהם מוליך דו-שכבתי ברוחב a, ריק משני צדיו"></svg>
+<p>הלוחות אינסופיים בכיווני <span class="ltr">x</span> ו-<span class="ltr">z</span>. הראשית: <span class="ltr">x = 0</span> במרכז המוליך, <span class="ltr">y = 0</span> על הלוח התחתון. המקור מזין את הלוחות הרחק מהמוליך.</p></figure>
+</div>
+</div>
+</div></header>
+
+<style>
+.sea{background:var(--sea)}
+.viz{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:1000px){.viz{display:flex;flex-direction:column;align-items:stretch;gap:16px}.vcol{display:contents}.main{order:1}.legend{order:2;margin-top:0}.viz>.ctl{order:3}.see{order:4;margin-top:0}}
+.see{margin-top:18px}
+.main{position:relative;width:100%}
+.main canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:12px;font-size:14px}
+.cbar{direction:ltr;display:flex;align-items:center;gap:8px}
+.cbar span.g{width:160px;height:12px;border-radius:2px;border:1px solid var(--rule)}
+.key{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:22px;height:0;border-top:2px solid #22d3ee;box-shadow:0 0 0 1px #13242e}
+.key i.br{border-top:2px solid #fff;box-shadow:0 0 0 1px var(--muted)}
+#hover{font-size:13px;color:var(--muted);min-height:1.4em;flex-basis:100%}
+</style>
+<section class="band sea"><div class="wrap">
+<div class="viz"><div class="vcol">
+<div class="main" id="mainWrap"><canvas id="cv" aria-label="חתך המבנה: שדות וקווי זרימת הספק"></canvas></div>
+<div class="legend">
+<div class="cbar"><span id="cbName"></span><span class="ltr" id="cbMin"></span><span class="g" id="cbG"></span><span class="ltr" id="cbMax"></span></div>
+<div class="key"><i></i>קווי זרימת הספק (S); השקיפות = ההספק שנותר בקו</div>
+<div class="key"><i class="br"></i>קווים שווי פוטנציאל, כל 0.1 V</div>
+<div id="hover">העבירו את העכבר על החתך לקריאת ערכים.</div>
+</div>
+<div class="notes see"><h2>מה רואים</h2><ul>
+<li>הרחק מהמוליך קווי הזרימה ישרים ובמרווח שווה: S = (V₀I/d) x̂, כמו בקו תמסורת של לוחות מקבילים.</li>
+<li>ליד הדופן לשדה החשמלי יש גם רכיב אופקי (E<sub>x</sub> ≠ 0), והוא מסיט את הקווים לשכבה בעלת המוליכות הנמוכה, ושם נבלע רוב ההספק. כל קו נושא אותו הספק, ולכן צפיפות הקווים בכניסה לשכבה היא חלקה בהספק.</li>
+<li>בתוך המוליך S אופקי ודועך ליניארית; קצב הדעיכה הוא ‎−∇·S = J·E.</li>
+<li>בצד שאין בו מקור יש שדה חשמלי, אבל H = 0 ולכן S = 0. החליפו את צד המקור: φ ו-J·E לא משתנים, H ו-S כן.</li>
+<li>כאשר σ₁ = σ₂ מקדמי הטור מתאפסים: E<sub>x</sub> = 0 בכל מקום, וההספק נכנס באופן אחיד לכל גובה המוליך.</li>
+</ul></div>
+</div>
+<div class="panel ctl">
+<div class="grp"><h3>חומר</h3>
+<div class="row"><label for="s1">σ₁, שכבה עליונה <output class="ltr" id="s1o"></output></label><input type="range" id="s1" min="-1" max="2" step="0.01"></div>
+<div class="row"><label for="s2">σ₂, שכבה תחתונה <output class="ltr" id="s2o"></output></label><input type="range" id="s2" min="-1" max="2" step="0.01"></div>
+<div class="row"><label for="h">גובה הממשק, h/d <output class="ltr" id="ho"></output></label><input type="range" id="h" min="0.1" max="0.9" step="0.01"></div>
+<div class="row"><label for="a">רוחב המוליך, a/d <output class="ltr" id="ao"></output></label><input type="range" id="a" min="0.2" max="1.5" step="0.01"></div>
+<h3>דיוק</h3>
+<div class="row"><label for="N">איברי טור, N <output class="ltr" id="No"></output></label><input type="range" id="N" min="10" max="2000" step="10"></div>
+</div>
+<div class="grp"><h3>צד המקור</h3>
+<div class="seg" id="feed"><button data-v="L">משמאל</button><button data-v="R">מימין</button><button data-v="B">משני הצדדים</button></div>
+<h3>רקע</h3>
+<div class="seg" id="bg"><button data-v="phi">φ</button><button data-v="E">|E|</button><button data-v="S">|S|</button><button data-v="q">J·E</button><button data-v="H">H<sub>z</sub></button></div>
+<h3>שכבות</h3>
+<label class="chk"><input type="checkbox" id="cont">קווים שווי פוטנציאל</label>
+<label class="chk"><input type="checkbox" id="stream">קווי זרימת הספק</label>
+<div class="seg" id="arrows"><button data-v="none">ללא חיצים</button><button data-v="E">חיצי E</button><button data-v="S">חיצי S</button></div>
+<h3>מצבים מוכנים</h3>
+<div class="pre"><button data-p="tut">תרגיל 1: σ₁ &lt; σ₂</button><button data-p="eq">שכבות זהות</button></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 20px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px}
+.ctl h3{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp h3:not(:first-child){margin-top:10px}
+.row label{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.row output{font-weight:700;white-space:nowrap}
+input[type=range]{direction:ltr;width:100%;height:32px;accent-color:var(--mag);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.pre button{font:inherit;font-size:14px;min-height:38px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:36px}
+.chk input{width:18px;height:18px;accent-color:var(--mag)}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+
+<style>
+.notes .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.notes .cols{grid-template-columns:minmax(0,1fr)}}
+.notes h2{font-size:22px;font-weight:700;margin:0 0 8px}
+.notes ul{margin:0;padding-inline-start:20px}
+.notes li{margin-bottom:6px;max-width:68ch}
+.notes a{color:var(--mag)}
+</style>
+<section class="band notes"><div class="wrap">
+<div><h2>הנחות</h2><ul>
+<li>בעיה סטטית (DC), חומרים לא מגנטיים, מבנה אינסופי בכיוון z. V₀ = 1 V, d = 1 cm.</li>
+<li>σ₁ בשכבה העליונה ו-σ₂ בתחתונה, כמו בתרגול 7. המקור מחובר ללוחות הרחק מהמוליך.</li>
+<li>השדה בריק מחושב מטור פורייה של N איברים; ליד פינות הממשק נראות תנודות גיבס.</li>
+</ul></div>
+<p style="margin:28px 0 0"><a class="back-ch" href="ch07.html#guided">→ חזרה לפרק 7</a></p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI,MU0=4e-7*PI,V0=1,D=0.01;
+const DEF={s1:1,s2:0,h:0.3,a:1,feed:'L',bg:'phi',cont:false,stream:true,arrows:'none',N:300};
+const st={...DEF};
+const PRE={code:{s1:1,s2:0,h:0.3,a:1},tut:{s1:0,s2:1,h:0.5,a:1},eq:{s1:0.5,s2:0.5,h:0.5,a:1}};
+let P={},G=null,XS=2,sinT=null,cosT=null,tabKey='';
+
+function derive(){
+  const sT=10**st.s1,sB=10**st.s2,h=st.h,a=st.a,N=st.N;
+  const R=h/sB+(1-h)/sT,J0=V0/(D*R),I=J0*a*D;
+  const b=new Float64Array(N+1);
+  for(let n=1;n<=N;n++)b[n]=2/((n*PI)**2)*(V0/R)*(1/sB-1/sT)*Math.sin(n*PI*h);
+  P={sT,sB,h,a,R,J0,I,N,b,hl:a/2,Pw:V0*I,Sinf:V0*I/D,fb:(h/sB)/R};
+}
+function Hz(x){const{hl,J0,I}=P;
+  if(st.feed==='L')return x<-hl?-I:x>hl?0:-J0*D*(hl-x);
+  if(st.feed==='R')return x<-hl?0:x>hl?I:J0*D*(x+hl);
+  return x<-hl?-I/2:x>hl?I/2:J0*D*x;}
+function gpot(y){const{J0,h,sB,sT}=P;return y<h?J0*D*y/sB:J0*D*(h/sB+(y-h)/sT);}
+function series(u,y){
+  const q=Math.exp(-PI*u),nm=Math.min(P.N,Math.ceil(32/(PI*Math.max(u,1e-9))));
+  const c1=Math.cos(PI*y);let sn=Math.sin(PI*y),cn=c1,sp_=0,cp_=1,e=q,sp=0,sx=0,sy=0;
+  for(let n=1;n<=nm;n++){const be=P.b[n]*e,k=n*PI*be;sp+=be*sn;sx+=k*sn;sy+=k*cn;
+    const s2=2*c1*sn-sp_,c2=2*c1*cn-cp_;sp_=sn;cp_=cn;sn=s2;cn=c2;e*=q;}
+  return[sp,sx,sy];}
+function field(x,y){
+  const H=Hz(x);let phi,Ex=0,Ey,q=0;
+  if(Math.abs(x)<=P.hl){const s=y<P.h?P.sB:P.sT;Ey=-P.J0/s;phi=gpot(y);q=P.J0**2/s;}
+  else{const[sp,sx,sy]=series(Math.abs(x)-P.hl,y);phi=V0*y+sp;Ex=(x<0?-1:1)*sx/D;Ey=-(V0+sy)/D;}
+  return{phi,Ex,Ey,H,Sx:Ey*H,Sy:-Ex*H,q};}
+
+/* grid of the cross-section */
+function grid(nx,ny){
+  const N=P.N,key=ny+'/'+N;
+  if(key!==tabKey){tabKey=key;sinT=new Float64Array(ny*(N+1));cosT=new Float64Array(ny*(N+1));
+    for(let j=0;j<ny;j++){const y=1-(j+0.5)/ny;for(let n=1;n<=N;n++){sinT[j*(N+1)+n]=Math.sin(n*PI*y);cosT[j*(N+1)+n]=Math.cos(n*PI*y);}}}
+  const g={nx,ny,phi:new Float32Array(nx*ny),val:new Float32Array(nx*ny)};
+  const be=new Float64Array(N+1),nbe=new Float64Array(N+1);
+  for(let i=0;i<nx;i++){
+    const x=-XS+(i+0.5)*2*XS/nx,H=Hz(x),inS=Math.abs(x)<=P.hl;
+    let nm=0;
+    if(!inS){const u=Math.max(Math.abs(x)-P.hl,1e-6),q=Math.exp(-PI*u);nm=Math.min(N,Math.ceil(32/(PI*u)));let e=q;
+      for(let n=1;n<=nm;n++){be[n]=P.b[n]*e;nbe[n]=n*PI*be[n];e*=q;}}
+    for(let j=0;j<ny;j++){
+      const y=1-(j+0.5)/ny,k=j*nx+i;let phi,Ex=0,Ey,qd=0;
+      if(inS){const s=y<P.h?P.sB:P.sT;Ey=-P.J0/s;phi=gpot(y);qd=P.J0**2/s;}
+      else{let sp=0,sx=0,sy=0;const o=j*(N+1);
+        for(let n=1;n<=nm;n++){const S=sinT[o+n];sp+=be[n]*S;sx+=nbe[n]*S;sy+=nbe[n]*cosT[o+n];}
+        phi=V0*y+sp;Ex=(x<0?-1:1)*sx/D;Ey=-(V0+sy)/D;}
+      g.phi[k]=phi;
+      g.val[k]=st.bg==='phi'?phi:st.bg==='E'?Math.hypot(Ex,Ey):st.bg==='S'?Math.hypot(Ey*H,Ex*H):st.bg==='q'?qd:H;}}
+  return g;}
+
+/* colours */
+const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
+function col(v){probe.style.color=`var(${v})`;const s=getComputedStyle(probe).color,m=s.match(/[\d.]+/g).map(Number);
+  return s.startsWith('color(')?m.slice(0,3).map(c=>c*255):m.slice(0,3);}
+let C={};
+function colours(){C={bg:col('--panel'),ink:col('--ink'),muted:col('--muted'),mag:col('--mag'),brown:col('--brown'),
+  phi:col('--c-phi'),E:col('--c-e'),S:col('--c-s'),q:col('--c-q'),neg:col('--c-neg'),pos:col('--c-pos')};}
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+/* inferno: zero is black; signed Hz uses a blue-white-red map with white at zero */
+const INF=[[0,0,4],[31,12,72],[85,15,109],[136,34,106],[186,54,85],[227,89,51],[249,140,10],[249,201,50],[252,255,164]];
+const RDBU=[[5,48,97],[67,147,195],[209,229,240],[255,255,255],[253,219,199],[214,96,77],[103,0,31]];
+function lut(L,t){t=Math.max(0,Math.min(1,t))*(L.length-1);const i=Math.min(L.length-2,Math.floor(t));return mix(L[i],L[i+1],t-i);}
+function ramp(t){return st.bg==='H'?lut(RDBU,(t+1)/2):lut(INF,t);}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const UNIT={phi:'V',E:'V/m',S:'W/m²',q:'W/m³',H:'A/m'},NAME={phi:'φ',E:'|E|',S:'|S|',q:'J·E',H:'Hz'};
+function f3(v){if(!isFinite(v))return'–';const a=Math.abs(v);if(a===0)return'0';
+  if(a<1e-2||a>=1e5)return v.toExponential(2).replace('e+','e');return v.toLocaleString('en-US',{maximumSignificantDigits:3});}
+
+/* main picture */
+const cv=$('cv'),off=document.createElement('canvas');
+let M={l:40,r:14,t:28,b:46},pw=0,ph=0,range=[0,1];
+const X=x=>M.l+(x+XS)/(2*XS)*pw,Y=y=>M.t+(1-y)*ph;
+function drawMain(){
+  const W=$('mainWrap').clientWidth;XS=W<600?1.2:1.5;
+  M.l=W<600?30:40;pw=W-M.l-M.r;ph=pw/(2*XS);const Hh=Math.round(ph+M.t+M.b);
+  const dpr=window.devicePixelRatio||1;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);cv.style.height=Hh+'px';
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);
+  const nx=Math.max(80,Math.round(pw/2.5)),ny=Math.max(30,Math.round(ph/2.5));G=grid(nx,ny);
+  // range
+  let lo=0,hi=1;
+  if(st.bg==='phi'){lo=0;hi=V0;}
+  else if(st.bg==='H'){hi=Math.max(P.I*(st.feed==='B'?0.5:1),1e-12);lo=-hi;}
+  else{const s=Array.from(G.val).sort((p,q)=>p-q);hi=s[Math.floor(s.length*0.985)]||1;if(st.bg==='q')hi=s[s.length-1];lo=0;}
+  range=[lo,hi];
+  off.width=nx;off.height=ny;const oc=off.getContext('2d'),im=oc.createImageData(nx,ny);
+  for(let k=0;k<nx*ny;k++){const v=G.val[k],t=st.bg==='H'?v/hi:(v-lo)/(hi-lo||1),c=ramp(t);
+    im.data[4*k]=c[0];im.data[4*k+1]=c[1];im.data[4*k+2]=c[2];im.data[4*k+3]=255;}
+  oc.putImageData(im,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,M.l,M.t,pw,ph);
+  // slab
+  ctx.strokeStyle=rgb(C.ink);ctx.lineWidth=1.5;ctx.strokeRect(X(-P.hl),Y(1),X(P.hl)-X(-P.hl),ph);
+  ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(X(-P.hl),Y(P.h));ctx.lineTo(X(P.hl),Y(P.h));ctx.stroke();ctx.setLineDash([]);
+  if(st.cont)contours(ctx);
+  if(st.arrows!=='none')arrows(ctx);
+  if(st.stream)streams(ctx);ctx.shadowBlur=0;
+  // plates
+  ctx.fillStyle=rgb(C.ink);ctx.fillRect(M.l,Y(1)-4,pw,4);ctx.fillRect(M.l,Y(0),pw,4);
+  // labels
+  ctx.font='600 13px Heebo,Arial,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+  const tag=(t,x,y)=>{const w=ctx.measureText(t).width+10;ctx.fillStyle=rgb(C.bg,0.85);ctx.fillRect(x-w/2,y-10,w,20);ctx.fillStyle=rgb(C.ink);ctx.fillText(t,x,y);};
+  const lw=X(P.hl)-X(-P.hl);
+  if(lw>30){if((1-P.h)*ph>22)tag('σ₁',X(0),Y((1+P.h)/2));if(P.h*ph>22)tag('σ₂',X(0),Y(P.h/2));}
+  if(ph>70){tag('ריק',X((-XS-P.hl)/2),Y(0.82));tag('ריק',X((XS+P.hl)/2),Y(0.82));}
+  ctx.fillStyle=rgb(C.ink);ctx.textBaseline='alphabetic';
+  if(st.feed!=='R'){ctx.textAlign='left';ctx.fillText('← מקור',M.l,M.t-10);}
+  if(st.feed!=='L'){ctx.textAlign='right';ctx.fillText('מקור →',M.l+pw,M.t-10);}
+  ctx.textAlign='center';ctx.fillText(`V₀ = ${V0} V`,X(0),M.t-10);
+  // axes
+  ctx.direction='ltr';ctx.fillStyle=rgb(C.muted);ctx.font='13px Heebo,Arial,sans-serif';ctx.textBaseline='top';
+  const xst=W<600?0.4:0.5;for(let x=-Math.floor(XS/xst+1e-6)*xst;x<=XS+1e-9;x+=xst)ctx.fillText(String(+x.toFixed(1)).replace('-','−'),X(x),Y(0)+8);
+  ctx.textAlign='right';ctx.textBaseline='middle';for(const y of[0,0.5,1])ctx.fillText(String(y),M.l-6,Y(y));
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('x/d',X(0),Y(0)+26);ctx.direction='inherit';
+  // colour bar
+  $('cbName').textContent=NAME[st.bg]+' ['+UNIT[st.bg]+']';$('cbMin').textContent=f3(lo);$('cbMax').textContent=f3(hi)+(st.bg==='S'||st.bg==='E'?'+':'');
+  const stops=[];for(let i=0;i<=8;i++){const t=st.bg==='H'?-1+i/4:i/8;stops.push(rgb(ramp(t)));}
+  $('cbG').style.background=`linear-gradient(to right,${stops.join(',')})`;
+}
+function contours(ctx){
+  const{nx,ny,phi}=G,cx=i=>X(-XS+(i+0.5)*2*XS/nx),cy=j=>M.t+(j+0.5)/ny*ph;
+  ctx.strokeStyle=st.bg==='H'?'rgba(0,0,0,0.6)':'rgba(255,255,255,0.85)';ctx.lineWidth=1.1;ctx.beginPath();
+  for(let L=0.1;L<0.95;L+=0.1){const lv=L*V0;
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const v=[phi[j*nx+i],phi[j*nx+i+1],phi[(j+1)*nx+i+1],phi[(j+1)*nx+i]];
+      const p=[[cx(i),cy(j)],[cx(i+1),cy(j)],[cx(i+1),cy(j+1)],[cx(i),cy(j+1)]],pts=[];
+      for(let e=0;e<4;e++){const a=v[e]-lv,b=v[(e+1)%4]-lv;if((a<0)!==(b<0)){const t=a/(a-b),A=p[e],B=p[(e+1)%4];pts.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]);}}
+      for(let k=0;k+1<pts.length;k+=2){ctx.moveTo(pts[k][0],pts[k][1]);ctx.lineTo(pts[k+1][0],pts[k+1][1]);}}}
+  ctx.stroke();}
+function arrows(ctx){
+  const cols=Math.max(8,Math.round(pw/46)),rows=Math.max(3,Math.round(ph/40)),cell=Math.min(pw/cols,ph/rows),pts=[];
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let x=-XS+(i+0.5)*2*XS/cols,y=(j+0.5)/rows;
+    if(Math.abs(Math.abs(x)-P.hl)<0.03)x+=0.06;if(Math.abs(y-P.h)<0.03)y+=0.05;
+    const f=field(x,y),vx=st.arrows==='E'?f.Ex:f.Sx,vy=st.arrows==='E'?f.Ey:f.Sy;pts.push([x,y,vx,vy,Math.hypot(vx,vy)]);}
+  const ms=pts.map(p=>p[4]).sort((a,b)=>a-b),ref=ms[Math.floor(ms.length*0.95)]||1;
+  const ac=st.bg==='H'?'#000':'#fff',ah=st.bg==='H'?'rgba(255,255,255,0.9)':'rgba(0,0,0,0.9)';ctx.strokeStyle=ctx.fillStyle=ac;ctx.lineWidth=1.4;ctx.shadowColor=ah;ctx.shadowBlur=2;
+  for(const[x,y,vx,vy,m]of pts){if(m<1e-6*ref)continue;const L=Math.min(1,m/ref)*cell*0.8,ux=vx/m,uy=-vy/m,x0=X(x)-ux*L/2,y0=Y(y)-uy*L/2,x1=x0+ux*L,y1=y0+uy*L;
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();const hs=Math.min(6,L*0.4);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-ux*hs-uy*hs*0.5,y1-uy*hs+ux*hs*0.5);ctx.lineTo(x1-ux*hs+uy*hs*0.5,y1-uy*hs-ux*hs*0.5);ctx.fill();}ctx.shadowBlur=0;}
+function streams(ctx){
+  const sides=st.feed==='L'?[-1]:st.feed==='R'?[1]:[-1,1],per=st.feed==='B'?8:16,Iref=st.feed==='B'?P.I/2:P.I;
+  const c=st.bg==='H'?[0,140,90]:[34,211,238];ctx.lineWidth=1.8;ctx.shadowColor=st.bg==='H'?'rgba(255,255,255,0.95)':'rgba(0,0,0,0.9)';ctx.shadowBlur=2.5;
+  for(const sd of sides)for(let k=0;k<per;k++){
+    let x=sd*(XS-0.01),y=(k+0.5)/per;const pts=[[x,y,1]];
+    for(let it=0;it<4000;it++){
+      const f=field(x,y),m=Math.hypot(f.Sx,f.Sy);if(m<1e-9*P.Sinf)break;
+      const ds=0.006,f2=field(x+f.Sx/m*ds/2,y+f.Sy/m*ds/2),m2=Math.hypot(f2.Sx,f2.Sy);if(m2<1e-9*P.Sinf)break;
+      x+=f2.Sx/m2*ds;y+=f2.Sy/m2*ds;if(y<=0.002||y>=0.998||Math.abs(x)>XS)break;
+      const rem=Math.abs(x)<=P.hl?Math.abs(Hz(x))/Iref:1;pts.push([x,y,rem]);if(rem<0.01)break;}
+    for(let p=1;p<pts.length;p++){ctx.strokeStyle=rgb(c,0.12+0.88*pts[p][2]);ctx.beginPath();ctx.moveTo(X(pts[p-1][0]),Y(pts[p-1][1]));ctx.lineTo(X(pts[p][0]),Y(pts[p][1]));ctx.stroke();}
+    const a=pts[Math.floor(pts.length*0.3)],b=pts[Math.floor(pts.length*0.3)+2];
+    if(a&&b){const dx=X(b[0])-X(a[0]),dy=Y(b[1])-Y(a[1]),m=Math.hypot(dx,dy)||1,ux=dx/m,uy=dy/m,px=X(a[0]),py=Y(a[1]);
+      ctx.fillStyle=rgb(c);ctx.beginPath();ctx.moveTo(px+ux*6,py+uy*6);ctx.lineTo(px-ux*4-uy*4,py-uy*4+ux*4);ctx.lineTo(px-ux*4+uy*4,py-uy*4-ux*4);ctx.fill();}}}
+
+/* figures */
+function figs(){
+  $('fJ').textContent=f3(P.J0);$('fI').textContent=f3(P.I);$('fP').textContent=f3(P.Pw);
+  $('fB').textContent=f3(1e6*MU0*P.I*(st.feed==='B'?0.5:1));
+  const b=Math.round(P.fb*100);$('fS').textContent=`${b}% / ${100-b}%`;
+  $('fSbar').innerHTML=`<i style="width:${b}%;background:var(--ink)"></i><i style="width:${100-b}%;background:var(--mag)"></i>`;
+  const big=P.fb>=0.5,pct=Math.round((big?P.fb:1-P.fb)*100),sg=big?P.sB:P.sT;
+  $('finding').innerHTML=Math.abs(P.sB-P.sT)<1e-9*P.sT?'השכבות זהות: ההספק נכנס באופן אחיד לכל גובה המוליך, ללא רכיב שדה אופקי.'
+    :`<b>${pct}%</b> מההספק נבלע בשכבה ה${big?'תחתונה':'עליונה'}, זו בעלת המוליכות הנמוכה (<span class="ltr" style="white-space:nowrap">σ = ${esc(f3(sg))} S/m</span>). קווי הזרימה מוסטים אליה דרך הריק.`;}
+
+/* controls */
+const fmtS=v=>f3(10**v)+' S/m';
+function sync(){
+  $('s1').value=st.s1;$('s2').value=st.s2;$('h').value=st.h;$('a').value=st.a;$('N').value=st.N;
+  $('s1o').textContent=fmtS(st.s1);$('s2o').textContent=fmtS(st.s2);$('ho').textContent=st.h.toFixed(2);$('ao').textContent=st.a.toFixed(2);
+  $('No').textContent=st.N;
+  $('cont').checked=st.cont;$('stream').checked=st.stream;
+  for(const g of['feed','bg','arrows'])for(const b of $(g).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===st[g]);}
+let raf=0;
+function drawGeo(){
+  const g=$('geo'),cx=220,y0=196,y1=46,dp=y0-y1,w=st.a*dp*0.95,xl=cx-w/2,xr=cx+w/2,yi=y0-st.h*dp;
+  const arr=(x1,y1_,x2,y2)=>`<line x1="${x1}" y1="${y1_}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+  let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`;
+  o+=`<rect x="${xl}" y="${y1}" width="${w}" height="${yi-y1}" fill="#f9c932" fill-opacity=".55"/><rect x="${xl}" y="${yi}" width="${w}" height="${y0-yi}" fill="#e3593a" fill-opacity=".55"/>`;
+  o+=`<rect x="${xl}" y="${y1}" width="${w}" height="${dp}" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="${xl}" x2="${xr}" y1="${yi}" y2="${yi}" stroke="var(--ink)" stroke-dasharray="5 3"/>`;
+  o+=`<rect x="14" y="${y1-7}" width="412" height="7" fill="var(--ink)"/><rect x="14" y="${y0}" width="412" height="7" fill="var(--ink)"/>`;
+  o+=`<text x="420" y="${y1-14}" text-anchor="end">PEC, φ = <tspan class="v">V</tspan><tspan font-size="11" dy="4">0</tspan></text><text x="420" y="${y0+24}" text-anchor="end">PEC, φ = 0</text>`;
+  if(yi-y1>24)o+=`<text class="v" x="${cx}" y="${(y1+yi)/2+6}" text-anchor="middle">σ<tspan font-size="12" dy="4">1</tspan></text>`;
+  if(y0-yi>24)o+=`<text class="v" x="${cx}" y="${(yi+y0)/2+6}" text-anchor="middle">σ<tspan font-size="12" dy="4">2</tspan></text>`;
+  o+=`<text x="${(14+xl)/2+8}" y="${y1+34}" text-anchor="middle">ריק</text><text class="v" x="${(14+xl)/2+8}" y="${y1+58}" text-anchor="middle">φ<tspan font-size="12" dy="4">4</tspan></text>`;
+  o+=`<text x="${(xr+426)/2-8}" y="${y1+34}" text-anchor="middle">ריק</text><text class="v" x="${(xr+426)/2-8}" y="${y1+58}" text-anchor="middle">φ<tspan font-size="12" dy="4">3</tspan></text>`;
+  // dimensions
+  o+=arr(404,y1+2,404,y0-2)+`<text class="v" x="394" y="${(y1+y0)/2+6}" text-anchor="end">d</text>`;
+  o+=arr(xl-12,y0-2,xl-12,yi+2)+`<text class="v" x="${xl-18}" y="${(yi+y0)/2+6}" text-anchor="end">hd</text>`;
+  o+=`<line x1="${xl}" x2="${xl}" y1="${y0+8}" y2="${y0+40}" stroke="var(--muted)"/><line x1="${xr}" x2="${xr}" y1="${y0+8}" y2="${y0+40}" stroke="var(--muted)"/>`+arr(xl+1,y0+33,xr-1,y0+33)+`<text class="v" x="${cx}" y="${y0+28}" text-anchor="middle">a</text>`;
+  // axes
+  o+=`<line x1="34" y1="${y0-14}" x2="70" y2="${y0-14}" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><line x1="34" y1="${y0-14}" x2="34" y2="${y0-50}" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#ah)"/><text class="v" x="76" y="${y0-9}">x</text><text class="v" x="28" y="${y0-55}">y</text>`;
+  g.innerHTML=o;}
+function render(){raf=0;derive();sync();drawMain();drawGeo();figs();}
+const schedule=()=>{if(!raf)raf=requestAnimationFrame(render);};
+for(const id of['s1','s2','h','a','N'])$(id).addEventListener('input',e=>{st[id]=+e.target.value;schedule();});
+for(const id of['cont','stream'])$(id).addEventListener('change',e=>{st[id]=e.target.checked;schedule();});
+for(const g of['feed','bg','arrows'])$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[g]=b.dataset.v;schedule();}});
+document.querySelector('.pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){Object.assign(st,PRE[b.dataset.p]);schedule();}});
+function toXY(e){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;return[(px-M.l)/pw*2*XS-XS,1-(py-M.t)/ph];}
+cv.addEventListener('pointermove',e=>{const[x,y]=toXY(e);
+  if(Math.abs(x)>XS||y<0||y>1){return;}const f=field(x,y);
+  $('hover').innerHTML=`<span class="ltr">x/d = ${f3(x)}, y/d = ${f3(y)} &nbsp;|&nbsp; φ = ${f3(f.phi)} V, E = (${f3(f.Ex)}, ${f3(f.Ey)}) V/m, Hz = ${f3(f.H)} A/m, S = (${f3(f.Sx)}, ${f3(f.Sy)}) W/m², J·E = ${f3(f.q)} W/m³</span>`;});
+const ro=new ResizeObserver(schedule);ro.observe($('mainWrap'));
+const refresh=()=>{colours();schedule();};
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);}catch(e){}
+colours();render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
+}
+</script>
+</body>
+</html>

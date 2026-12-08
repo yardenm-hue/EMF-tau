@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פוטנציאל של משטח מטען מחזורי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one working screen. Square field map on one side, a narrow column of controls and derived quantities on the other. */
+:root{--bg:#f4f6f8;--surface:#ffffff;--ink:#15202b;--muted:#5a6775;--line:#d3dae1;--accent:#0c6f6a;--pos:#b3202c;--neg:#1f5fa8;
+  --display:"Frank Ruhl Libre","David Libre","Times New Roman",serif;--body:"IBM Plex Sans Hebrew","Segoe UI","Arial Hebrew",Arial,sans-serif;--math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161b;--surface:#19212a;--ink:#e6ecf2;--muted:#98a6b4;--line:#2d3742;--accent:#55c7bb;--pos:#ffa38d;--neg:#86c5ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161b;--surface:#19212a;--ink:#e6ecf2;--muted:#98a6b4;--line:#2d3742;--accent:#55c7bb;--pos:#ffa38d;--neg:#86c5ff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding:28px 20px 40px}
+.page{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.m{font-family:var(--math);font-style:italic;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.back-ch{display:inline-block;margin:0 0 10px;color:var(--accent);font-weight:500;text-decoration:none}.back-ch:hover{text-decoration:underline}</style>
+</head>
+<body>
+<div class="page">
+
+<style>
+header h1{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+.parts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;font-size:.95rem}
+.parts a{color:var(--accent);text-underline-offset:3px}
+h2.part{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+.intro p{margin:0;color:var(--muted);max-width:68ch}
+.formula{margin-top:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto;direction:ltr;text-align:center}
+.formula math{font-size:1.15rem}
+</style>
+<header>
+  <a class="back-ch" href="ch07.html#guided">→ חזרה לפרק 7: משוואת לפלאס</a>
+  <h1>פוטנציאל של משטח מטען מחזורי</h1>
+  <ul class="parts">
+    <li><a href="#part-1">חלק א׳: מטען סינוסי</a></li>
+    <li><a href="#part-2">חלק ב׳: מטען בצורת תא</a></li>
+    <li><a href="#field">ביטויים לשדה החשמלי</a></li>
+  </ul>
+</header>
+<section class="intro" id="part-1">
+  <h2 class="part">חלק א׳: התפלגות מטען סינוסית</h2>
+  <p>משטח אינסופי במישור <span dir="ltr" class="m">xy</span> נושא צפיפות מטען
+    <span dir="ltr" class="m">η = η₀ cos(β<sub>x</sub>x) cos(β<sub>y</sub>y)</span>.
+    הפוטנציאל מחזורי במקביל למשטח ודועך אקספוננציאלית כשמתרחקים ממנו:</p>
+  <div class="formula">
+    <math display="block" dir="ltr">
+      <mrow>
+        <mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mfrac><msub><mi>η</mi><mn>0</mn></msub><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><mi>k</mi></mrow></mfrac><mspace width="0.3em"/>
+        <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>x</mi></msub><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+        <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>y</mi></msub><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+        <msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+        <mo>,</mo><mspace width="1.2em"/>
+        <mi>k</mi><mo>=</mo>
+        <msqrt><mrow><msubsup><mi>β</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>β</mi><mi>y</mi><mn>2</mn></msubsup></mrow></msqrt>
+      </mrow>
+    </math>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+@media (max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+figure{margin:0}
+#wrap{width:100%;max-width:660px;margin:0 auto}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
+#cap{color:var(--ink);font-weight:500}
+#probe{direction:ltr;text-align:center;font-variant-numeric:tabular-nums;font-size:.92rem;min-height:1.6em;margin-top:6px;color:var(--ink)}
+#probe.idle{color:var(--muted);direction:rtl}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.key li{display:flex;align-items:center;gap:8px}
+.key svg{flex:none}
+.key [hidden]{display:none}
+</style>
+<div class="work">
+  <figure class="card">
+    <div id="wrap"><canvas id="cv" role="img" aria-label="מפת צבע של הפוטנציאל בחתך דו-ממדי"></canvas></div>
+    <div id="probe" class="idle">העבירו את הסמן על המפה כדי לקרוא את ערך הפוטנציאל בנקודה</div>
+    <figcaption>
+      <span id="cap"></span>
+      <span id="scaleCap"></span>
+      <ul class="key">
+        <li id="keySheet"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2.4" style="color:var(--ink)"/></svg>המשטח הטעון, <span dir="ltr" class="m">z = 0</span></li>
+        <li id="keyMarks"><svg width="34" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--pos)" stroke="var(--ink)"/><path d="M4.7 8H11.3M8 4.7V11.3" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/><circle cx="25" cy="8" r="6.5" fill="var(--neg)" stroke="var(--ink)"/><path d="M21.7 8H28.3" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/></svg><span id="keyMarksTxt"></span></li>
+        <li id="keyDecay"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4" style="color:var(--ink)"/></svg><span dir="ltr" class="m">z = ±d</span>: הפוטנציאל והשדה דועכים ל-10%</li>
+        <li id="keyField"><svg width="30" height="10" aria-hidden="true" style="color:var(--ink)"><line x1="0" y1="5" x2="30" y2="5" stroke="currentColor" stroke-width="1.2"/><path d="M19 5 L11 1.6 L11 8.4 Z" fill="currentColor"/></svg>קווי שדה: רכיב השדה שבמישור החתך</li>
+        <li id="keyCont"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="1" style="color:var(--muted)"/></svg><span id="keyContTxt"></span></li>
+      </ul>
+    </figcaption>
+  </figure>
+
+<style>
+.panel{display:flex;flex-direction:column;gap:18px}
+.panel h2{font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr}
+.seg label{position:relative;text-align:center;padding:8px 4px;cursor:pointer;font-family:var(--math);font-style:italic;font-size:1.1rem;border-inline-start:1px solid var(--line)}
+.seg label:first-child{border-inline-start:0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--accent);color:var(--surface)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-4px}
+.row{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;margin-bottom:12px}
+.row:last-child{margin-bottom:0}
+.row label{font-size:1.05rem}
+.row output{justify-self:end;direction:ltr;font-variant-numeric:tabular-nums;font-size:.95rem}
+.row input[type=range]{grid-column:1/-1;width:100%;direction:ltr;accent-color:var(--accent);margin:6px 0 0}
+.hint{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.row.sub{margin:10px 0 12px;padding-inline-start:24px}
+.row.sub label{font-size:.9rem;color:var(--muted)}
+.checks{display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.checks input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline}
+dt{font-family:var(--math);font-style:italic;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:1.02rem}
+dd{margin:0;direction:ltr;font-variant-numeric:tabular-nums;font-weight:500;text-align:left}
+dd small{color:var(--muted);font-weight:400;font-size:.82em}
+#flatNote{margin:12px 0 0;font-size:.88rem;border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+#flatNote[hidden]{display:none}
+button{font:inherit;font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;align-self:flex-start}
+button:hover{border-color:var(--accent)}
+</style>
+  <div class="panel">
+    <section class="card">
+      <h2>תדרים מרחביים של המטען</h2>
+      <div class="row">
+        <label for="bx" class="m">β<sub>x</sub></label><output id="bxOut" for="bx"></output>
+        <input type="range" id="bx" min="0" max="4" step="0.05" value="1">
+      </div>
+      <div class="row">
+        <label for="by" class="m">β<sub>y</sub></label><output id="byOut" for="by"></output>
+        <input type="range" id="by" min="0" max="4" step="0.05" value="1">
+      </div>
+      <p class="hint">אורכים נמדדים ביחידה שרירותית <span dir="ltr" class="m">a</span>, ו-<span dir="ltr" class="m">β</span> ביחידות <span dir="ltr" class="m">1/a</span>. המפה מציגה <span dir="ltr" class="ltr">−5a … 5a</span> בכל ציר.</p>
+    </section>
+
+    <section class="card">
+      <h2>מישור החתך</h2>
+      <div class="seg" role="radiogroup" aria-label="מישור החתך">
+        <label><input type="radio" name="plane" id="plane-xz" value="xz" checked aria-label="מישור xz">xz</label>
+        <label><input type="radio" name="plane" id="plane-yz" value="yz" aria-label="מישור yz">yz</label>
+        <label><input type="radio" name="plane" id="plane-xy" value="xy" aria-label="מישור xy">xy</label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <label for="cut" class="m" id="cutLbl">y₀</label><output id="cutOut" for="cut"></output>
+        <input type="range" id="cut" min="-5" max="5" step="0.05" value="0">
+      </div>
+      <p class="hint" id="cutHint"></p>
+    </section>
+
+    <section class="card">
+      <h2>גדלים נגזרים</h2>
+      <dl>
+        <dt>k = √(β<sub>x</sub>² + β<sub>y</sub>²)</dt><dd id="rK"></dd>
+        <dt>Φ₀ = η₀ ⁄ 2ε₀k</dt><dd id="rS"></dd>
+        <dt>d = ln 10 ⁄ k</dt><dd id="rD"></dd>
+        <dt>λ<sub>x</sub> = 2π ⁄ β<sub>x</sub></dt><dd id="rLx"></dd>
+        <dt>λ<sub>y</sub> = 2π ⁄ β<sub>y</sub></dt><dd id="rLy"></dd>
+      </dl>
+      <p id="flatNote" hidden>כאשר <span dir="ltr" class="m">β<sub>x</sub> = β<sub>y</sub> = 0</span> המטען אחיד והפוטנציאל אינו דועך. מוצג הפוטנציאל של משטח אחיד אינסופי, <span dir="ltr" class="m">Φ = −η₀|z| ⁄ 2ε₀</span>, עד כדי קבוע.</p>
+    </section>
+
+    <section class="card">
+      <h2>שכבות</h2>
+      <div class="checks">
+        <label><input type="checkbox" id="showMarks" checked>סימני המטען על המשטח (+ / −), בחתכים xz ו-yz</label>
+        <label><input type="checkbox" id="showLines" checked>קווי שדה עם חיצים</label>
+      </div>
+      <div class="row sub">
+        <label for="nLines">מספר הקווים מכל אזור מטען</label><output id="nLinesOut" for="nLines"></output>
+        <input type="range" id="nLines" min="4" max="30" step="1" value="12">
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="showCont">קווי שווי-פוטנציאל</label>
+        <label><input type="checkbox" id="showDecay" checked>מרחק הדעיכה ל-10%</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>סקלת הצבע של הפוטנציאל</h2>
+      <div class="seg two" role="radiogroup" aria-label="סוג סקלת הצבע">
+        <label><input type="radio" name="cscale" id="scale-lin" checked>ליניארית</label>
+        <label><input type="radio" name="cscale" id="scale-log">לוגריתמית</label>
+      </div>
+      <div class="checks" style="margin-top:12px">
+        <label><input type="checkbox" id="freeze">קיבוע הסקלה כשהפרמטרים משתנים</label>
+      </div>
+      <p class="hint" id="scaleHint"></p>
+    </section>
+
+    <button type="button" id="reset">איפוס לערכי ההתחלה</button>
+  </div>
+</div>
+
+<style>
+#part-2{margin-top:14px;padding-top:28px;border-top:1px solid var(--line)}
+.p2ctl{display:flex;flex-direction:column;gap:14px}
+.p2ctl .row{margin:0}
+.p2ctl .row label{font-size:1rem;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:.95rem}
+.opts label.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+.opts input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.seg.two{grid-template-columns:repeat(2,auto);direction:rtl}
+.seg.two label{font-family:var(--body);font-style:normal;font-size:.95rem;padding:7px 14px}
+.p2stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 22px;margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
+.p2stats div{display:flex;flex-direction:column;gap:2px}
+.p2stats dt{font-family:var(--body);font-style:normal;font-size:.82rem;color:var(--muted);direction:rtl;text-align:start}
+.p2stats dd{text-align:right;font-size:1.05rem}
+.p2grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.p2grid{grid-template-columns:minmax(0,1fr)}}
+.p2grid h3{font-size:.98rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+#c3{aspect-ratio:1/1;border:1px solid var(--muted);cursor:crosshair;touch-action:auto}
+.cbar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;direction:ltr;margin-top:8px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cbar i{display:block;height:10px;border-radius:2px;border:1px solid var(--line)}
+.cbar em{grid-column:1/-1;font-style:normal;text-align:center;margin-top:-4px}
+.cbar em.top{margin:0 0 -2px;color:var(--ink);direction:rtl}
+.cbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 26px;margin-top:6px}
+#p2probe{font-size:.92rem;min-height:1.6em;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+#p2probe.on{color:var(--ink)}
+
+/* the two planes in perspective: the stage is a square in the plane of the sheet, tilted towards the viewer */
+.scene{position:relative;margin:0 auto;perspective:1300px;perspective-origin:50% 30%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene.drag{cursor:grabbing}
+.stage{position:absolute;left:calc(50% - 22px);top:var(--top);width:var(--w);height:var(--w);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transform:rotateX(var(--el)) rotateZ(var(--az))}
+.pl{position:absolute;left:0;top:0;width:var(--w);height:var(--w);outline:1px solid var(--muted);background:var(--surface)}
+.pl canvas{width:100%;height:100%;cursor:inherit;touch-action:inherit}
+.pl-s{transform:translateZ(var(--h));opacity:.9;outline:1.5px solid var(--ink)}
+.post,.ruler,.flag{position:absolute;width:0;transform-origin:50% 100%;transform:rotateX(-90deg);transform-style:preserve-3d}
+.post{height:var(--h);margin-top:calc(var(--h) * -1);border-left:1.5px solid var(--muted)}
+.ruler{left:0;top:0;height:var(--hmax);margin-top:calc(var(--hmax) * -1);border-left:1.5px solid var(--ink)}
+.ruler span{position:absolute;right:0;bottom:calc(var(--hmax) * var(--f));transform-origin:100% 100%;transform:rotateX(90deg) rotateZ(calc(var(--az) * -1)) rotateX(calc(var(--el) * -1)) translateY(50%);padding-right:11px;font-size:11px;line-height:1;color:var(--muted);white-space:nowrap;direction:ltr}
+.ruler span::after{content:"";position:absolute;right:0;top:50%;width:7px;border-top:1px solid var(--ink)}
+.ruler span.ax{bottom:calc(var(--hmax) + 16px);padding-right:0;font-family:var(--math);font-style:italic;font-size:15px;color:var(--ink)}
+.ruler span.ax::after{display:none}
+.flag{left:100%;top:100%;height:var(--h);margin-top:calc(var(--h) * -1)}
+.flag span{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotateX(90deg) rotateZ(calc(var(--az) * -1)) rotateX(calc(var(--el) * -1)) translateY(-50%);padding-left:12px;font-family:var(--math);font-style:italic;font-size:14px;line-height:1;color:var(--ink);white-space:nowrap;direction:ltr}
+.flag span::after{content:"";position:absolute;left:0;top:50%;width:8px;border-top:1.5px solid var(--ink)}
+.pltag{display:none}
+.scene.flat{perspective:none;cursor:default;height:auto!important}
+.scene.flat .stage{position:static;width:auto;height:auto;margin:0;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 18px;padding-top:28px}
+.scene.flat .pl{position:relative;transform:none;opacity:1;outline:1px solid var(--muted)}
+.scene.flat .post,.scene.flat .ruler,.scene.flat .flag{display:none}
+.scene.flat .pltag{display:block;position:absolute;inset-inline-start:0;bottom:calc(100% + 6px);font-size:.85rem;color:var(--ink);white-space:nowrap}
+</style>
+<section class="intro" id="part-2">
+  <h2 class="part">חלק ב׳: התפלגות מטען בצורת תא</h2>
+  <p>כאן המטען על המשטח אינו קוסינוס יחיד אלא תבנית בצורת תא, שחוזרת על עצמה במחזור <span dir="ltr" class="m">D</span> בשני הכיוונים.
+    תבנית מחזורית אפשר לכתוב כסכום של הרמוניות (טור פורייה), וכל הרמוניה היא בדיוק הבעיה מחלק א׳:
+    היא דועכת עם המרחק מהמשטח בקצב השווה לתדר המרחבי שלה. לכן הפרטים העדינים נעלמים קרוב מאוד למשטח,
+    ומישור דגימה רחוק רואה רק את ההרמוניות האיטיות.</p>
+  <div class="formula">
+    <math display="block" dir="ltr">
+      <mrow>
+        <mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <munder><mo>∑</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow></munder>
+        <mfrac><msub><mover><mi>η</mi><mo>^</mo></mover><mrow><mi>m</mi><mi>n</mi></mrow></msub><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><msub><mi>k</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub></mrow></mfrac>
+        <mspace width="0.3em"/>
+        <msup><mi>e</mi><mrow><mi>j</mi><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>D</mi></mfrac><mo stretchy="false">(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>n</mi><mi>y</mi><mo stretchy="false">)</mo></mrow></msup>
+        <mspace width="0.25em"/>
+        <msup><mi>e</mi><mrow><mo>−</mo><msub><mi>k</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+        <mo>,</mo><mspace width="1.2em"/>
+        <msub><mi>k</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo>=</mo>
+        <mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>D</mi></mfrac>
+        <msqrt><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></msqrt>
+      </mrow>
+    </math>
+  </div>
+</section>
+
+<div class="card p2ctl">
+  <div class="row">
+    <label for="z0">גובה מישור הדגימה מעל המשטח</label><output id="z0Out" for="z0"></output>
+    <input type="range" id="z0" min="0" max="1" step="0.005" value="0.3">
+  </div>
+  <div class="opts">
+    <div class="seg two" role="radiogroup" aria-label="הגודל שנדגם במישור">
+      <label><input type="radio" name="p2mode" id="mode-phi" value="phi" checked>פוטנציאל <span dir="ltr" class="m">Φ</span></label>
+      <label><input type="radio" name="p2mode" id="mode-ez" value="ez">שדה <span dir="ltr" class="m">E<sub>z</sub></span></label>
+    </div>
+    <div class="seg two" role="radiogroup" aria-label="אופן התצוגה של המישורים">
+      <label><input type="radio" name="p2view" id="view-3d" value="3d" checked>תלת-ממד</label>
+      <label><input type="radio" name="p2view" id="view-flat" value="flat">מבט מלמעלה</label>
+    </div>
+    <label class="chk"><input type="checkbox" id="p2norm" checked>סקלת צבע מותאמת למישור הנוכחי</label>
+    <label class="chk"><input type="checkbox" id="p2outline" checked>קו המתאר של התא</label>
+    <button type="button" id="p2new">תא בצורה אחרת</button>
+  </div>
+  <dl class="p2stats">
+    <div><dt>תדר מרחבי שמונחת ל-10%</dt><dd id="sKc"></dd></div>
+    <div><dt>אורך הגל המתאים, הפרט הקטן ביותר שעוד נראה</dt><dd id="sLam"></dd></div>
+    <div><dt>משרעת מרבית במישור, ביחס למשטח עצמו</dt><dd id="sAmp"></dd></div>
+  </dl>
+</div>
+
+<div class="p2grid" id="p2grid">
+  <figure class="card">
+    <h3>מישור המטען ומישור הדגימה שמעליו</h3>
+    <div class="scene" id="scene" role="group" aria-label="שני מישורים מקבילים בתלת-ממד: מישור המטען למטה ומישור הדגימה מעליו">
+      <div class="stage" id="stage">
+        <div class="pl pl-q"><span class="pltag">צפיפות המטען על המשטח</span><canvas id="c1" role="img" aria-label="מפת צבע של צפיפות המטען: תבנית בצורת תא אמורפי עם גרעין וגרגירים קטנים"></canvas></div>
+        <div class="post" style="left:0;top:0"></div>
+        <div class="post" style="left:100%;top:0"></div>
+        <div class="post" style="left:100%;top:100%"></div>
+        <div class="post" style="left:0;top:100%"></div>
+        <div class="ruler" aria-hidden="true">
+          <span style="--f:0">0</span><span style="--f:.158">0.1a</span><span style="--f:.354">0.5a</span><span style="--f:.5">1a</span>
+          <span style="--f:.707">2a</span><span style="--f:.866">3a</span><span style="--f:1">4a</span><span class="ax">z</span>
+        </div>
+        <div class="flag" aria-hidden="true"><span id="zFlag"></span></div>
+        <div class="pl pl-s"><span class="pltag" id="plTagS"></span><canvas id="c2" role="img" aria-label="מפת צבע של הגודל הנדגם במישור"></canvas></div>
+      </div>
+    </div>
+    <div class="cbars">
+      <div class="cbar"><em class="top">צפיפות המטען על המשטח</em><span id="c1lo"></span><i id="c1bar"></i><span id="c1hi"></span></div>
+      <div class="cbar"><em class="top" id="c2title"></em><span id="c2lo"></span><i id="c2bar"></i><span id="c2hi"></span></div>
+    </div>
+    <figcaption><span id="sceneCap"></span>
+      כל מישור מציג מחזור אחד, <span dir="ltr" class="m">D = 10a</span>. אדום: חיובי, כחול: שלילי.
+      הרכיב הממוצע (<span dir="ltr" class="m">k = 0</span>) הושמט ממישור הדגימה: הוא שדה אחיד שאינו דועך.
+      רחוק מהמשטח נשארת רק ההרמוניה הבסיסית, והתמונה הופכת לקוסינוס מחלק א׳.</figcaption>
+  </figure>
+  <figure class="card">
+    <h3>ההרמוניות שמגיעות למישור הדגימה</h3>
+    <canvas id="c3" role="img" aria-label="מפת ההרמוניות של טור פורייה שנותרות בגובה מישור הדגימה"></canvas>
+    <div class="cbar"><span>0.001</span><i id="c3bar"></i><span>1</span><em>משרעת יחסית להרמוניה החזקה ביותר על המשטח (סקלה לוגריתמית)</em></div>
+    <figcaption>כל משבצת היא הרמוניה אחת <span dir="ltr" class="m">(m, n)</span>. ציר אופקי <span dir="ltr" class="m">k<sub>x</sub></span>, ציר אנכי <span dir="ltr" class="m">k<sub>y</sub></span>, בטווח <span dir="ltr" class="ltr">±15/a</span>; במרכז <span dir="ltr" class="m">k = 0</span>.
+      המעגל המקווקו: <span dir="ltr" class="m">k = ln 10 ⁄ z₀</span>, ומחוצה לו ההרמוניות מונחתות מתחת ל-10%.</figcaption>
+  </figure>
+</div>
+<div id="p2probe">העבירו את הסמן על מפת ההרמוניות כדי לראות את התדר והניחות של כל הרמוניה</div>
+
+<style>
+#field{margin-top:14px;padding-top:28px;border-top:1px solid var(--line)}
+#field p{margin-top:16px}
+#field h2 + p{margin-top:0}
+#field mtd{padding:.4em .12em}
+#field mtd:first-child{text-align:right}
+#field mtd:last-child{text-align:left}
+#field .b{font-weight:700}
+</style>
+<section class="intro" id="field">
+  <h2 class="part">השדה החשמלי</h2>
+  <p>השדה מתקבל מהפוטנציאל לפי <span dir="ltr" class="m"><b style="font-style:normal">E</b> = −<span style="font-style:normal">∇</span>Φ</span>. עבור המטען הסינוסי של חלק א׳:</p>
+  <div class="formula">
+    <math display="block" dir="ltr">
+      <mtable displaystyle="true">
+        <mtr>
+          <mtd><msub><mi>E</mi><mi>x</mi></msub></mtd>
+          <mtd><mo>=</mo>
+            <mfrac><mrow><msub><mi>η</mi><mn>0</mn></msub><msub><mi>β</mi><mi>x</mi></msub></mrow><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><mi>k</mi></mrow></mfrac><mspace width="0.3em"/>
+            <mi>sin</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>x</mi></msub><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>y</mi></msub><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd><msub><mi>E</mi><mi>y</mi></msub></mtd>
+          <mtd><mo>=</mo>
+            <mfrac><mrow><msub><mi>η</mi><mn>0</mn></msub><msub><mi>β</mi><mi>y</mi></msub></mrow><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><mi>k</mi></mrow></mfrac><mspace width="0.3em"/>
+            <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>x</mi></msub><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <mi>sin</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>y</mi></msub><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd><msub><mi>E</mi><mi>z</mi></msub></mtd>
+          <mtd><mo>=</mo>
+            <mi>sgn</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.3em"/>
+            <mfrac><msub><mi>η</mi><mn>0</mn></msub><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace width="0.3em"/>
+            <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>x</mi></msub><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <mi>cos</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mi>y</mi></msub><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.25em"/>
+            <msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <p>כאן <span dir="ltr" class="m">sgn(z)</span> שווה <span dir="ltr" class="ltr">+1</span> מעל המשטח ו-<span dir="ltr" class="ltr">−1</span> מתחתיו.
+    הרכיבים המשיקים רציפים במעבר דרך המשטח, והרכיב הניצב קופץ שם ב-<span dir="ltr" class="m">η ⁄ ε₀</span>, כנדרש מתנאי השפה.
+    כל הרכיבים דועכים באותו קצב <span dir="ltr" class="m">k</span> כמו הפוטנציאל.</p>
+  <p>עבור מטען מחזורי כללי, כמו התא של חלק ב׳, כל הרמוניה <span dir="ltr" class="m">(m, n)</span> תורמת שדה מאותה צורה (בלי הרכיב הממוצע <span dir="ltr" class="m">m = n = 0</span>):</p>
+  <div class="formula">
+    <math display="block" dir="ltr">
+      <mrow>
+        <mi mathvariant="normal" class="b">E</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <munder><mo>∑</mo><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow></munder>
+        <mfrac><msub><mover><mi>η</mi><mo>^</mo></mover><mrow><mi>m</mi><mi>n</mi></mrow></msub><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac>
+        <mrow>
+          <mo>[</mo>
+          <mi>sgn</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mover><mi mathvariant="normal" class="b">z</mi><mo>^</mo></mover>
+          <mo>−</mo>
+          <mi>j</mi><mspace width="0.15em"/>
+          <mfrac><mrow><mi>m</mi><mover><mi mathvariant="normal" class="b">x</mi><mo>^</mo></mover><mo>+</mo><mi>n</mi><mover><mi mathvariant="normal" class="b">y</mi><mo>^</mo></mover></mrow><msqrt><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></msqrt></mfrac>
+          <mo>]</mo>
+        </mrow>
+        <mspace width="0.3em"/>
+        <msup><mi>e</mi><mrow><mi>j</mi><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>D</mi></mfrac><mo stretchy="false">(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>n</mi><mi>y</mi><mo stretchy="false">)</mo></mrow></msup>
+        <mspace width="0.25em"/>
+        <msup><mi>e</mi><mrow><mo>−</mo><msub><mi>k</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></msup>
+      </mrow>
+    </math>
+  </div>
+  <p>רכיב <span dir="ltr" class="m">z</span> של השדה אינו מחולק ב-<span dir="ltr" class="m">k</span>, ולכן ממש מעל המשטח הוא משחזר את צפיפות המטען עצמה, <span dir="ltr" class="m">E<sub>z</sub> = η ⁄ 2ε₀</span>. זה מה שמוצג בחלק ב׳ כשבוחרים בשדה <span dir="ltr" class="m">E<sub>z</sub></span>.</p>
+</section>
+
+<p style="margin:8px 0 0"><a class="back-ch" href="ch07.html#guided">→ חזרה לפרק 7</a></p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var L = 5;            // half-width of the shown domain, in units of a
+  var N = 300;          // heat-map samples per side
+  var M = 160;          // contour grid cells per side (even, so z = 0 is a grid line)
+  var DEF = { plane: 'xz', bx: 1, by: 1, cut: { xz: 0, yz: 0, xy: 0 }, cont: false, decay: true, lines: true, nLines: 12, marks: true, log: false, frozen: false, frozenS: null };
+  var DEC = 3;          // decades covered by the logarithmic colour scale
+  var st = JSON.parse(JSON.stringify(DEF));
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), wrap = $('wrap');
+  var off = document.createElement('canvas'); off.width = N; off.height = N;
+  var octx = off.getContext('2d'), img = octx.createImageData(N, N);
+  var grid = new Float32Array((M + 1) * (M + 1));
+  var geo = { W: 0, H: 0, P: 0, mL: 44, mR: 92, mT: 14, mB: 46 };
+  var cur = null;       // last model, for the hover probe
+
+  /* ---------- physics ---------- */
+  // Potential in units of eta0*a/eps0, on the chosen plane. Returned as a separable product A*fu(u)*fv(v).
+  function model() {
+    var k = Math.hypot(st.bx, st.by), c = st.cut[st.plane], flat = k < 1e-9;
+    var one = function () { return 1; };
+    var S, A, fu, fv;
+    if (flat) {
+      S = L / 2;
+      if (st.plane === 'xy') { A = -Math.abs(c) / 2; fu = one; fv = one; }
+      else { A = 1; fu = one; fv = function (z) { return -Math.abs(z) / 2; }; }
+    } else {
+      S = 1 / (2 * k);
+      var dec = function (z) { return Math.exp(-k * Math.abs(z)); };
+      if (st.plane === 'xz') { A = S * Math.cos(st.by * c); fu = function (x) { return Math.cos(st.bx * x); }; fv = dec; }
+      else if (st.plane === 'yz') { A = S * Math.cos(st.bx * c); fu = function (y) { return Math.cos(st.by * y); }; fv = dec; }
+      else { A = S * dec(c); fu = function (x) { return Math.cos(st.bx * x); }; fv = function (y) { return Math.cos(st.by * y); }; }
+    }
+    return { k: k, S: S, flat: flat, c: c, A: A, fu: fu, fv: fv,
+             phi: function (u, v) { return A * fu(u) * fv(v); } };
+  }
+
+  /* ---------- colour ---------- */
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  // Diverging blue - neutral - red. The midpoint is neutral and sits at Phi = 0.
+  var STOPS = {
+    light: ['#1f5fa8', '#8fbfe0', '#f1f2f2', '#f2a68a', '#b3202c'],
+    dark:  ['#86c5ff', '#2c6cb0', '#1f2429', '#b4473c', '#ffa38d']
+  };
+  function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+  function buildLut(stops) {
+    var s = stops.map(hex), lut = new Uint8ClampedArray(256 * 3);
+    for (var i = 0; i < 256; i++) {
+      var t = i / 255 * (s.length - 1), a = Math.min(s.length - 2, Math.floor(t)), f = t - a;
+      for (var ch = 0; ch < 3; ch++) lut[i * 3 + ch] = s[a][ch] + (s[a + 1][ch] - s[a][ch]) * f;
+    }
+    return lut;
+  }
+  var LUT = { light: buildLut(STOPS.light), dark: buildLut(STOPS.dark) };
+  function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  /* ---------- formatting ---------- */
+  function num(x, d) { return (x < 0 ? '−' : '') + Math.abs(x).toFixed(d); }
+  function sig(x) {
+    if (x === 0) return '0';
+    var s = String(Number(Math.abs(x).toPrecision(2)));
+    return (x < 0 ? '−' : '') + s;
+  }
+
+  /* ---------- drawing ---------- */
+  function resize() {
+    var W = Math.max(280, Math.floor(wrap.clientWidth));
+    geo.mR = (W < 420 ? 80 : 92) + (st.log ? 14 : 0);
+    geo.P = W - geo.mL - geo.mR;
+    geo.W = W; geo.H = geo.mT + geo.P + geo.mB;
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(geo.H * dpr);
+    cv.style.height = geo.H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function heat(m, lut) {
+    var fu = new Float32Array(N), fv = new Float32Array(N), i, j, d = img.data, p = 0;
+    for (i = 0; i < N; i++) { fu[i] = m.fu(-L + (i + 0.5) * 2 * L / N); fv[i] = m.fv(L - (i + 0.5) * 2 * L / N); }
+    var g = m.A / m.scale, lg = st.log, lk = 1 / (Math.LN10 * DEC), a;
+    for (j = 0; j < N; j++) {
+      var gv = g * fv[j];
+      for (i = 0; i < N; i++) {
+        var t = gv * fu[i];
+        if (lg) { a = t < 0 ? -t : t; a = a > 0 ? 1 + Math.log(a) * lk : 0; if (a < 0) a = 0; t = t < 0 ? -a : a; }
+        if (t > 1) t = 1; else if (t < -1) t = -1;
+        var q = Math.round((t + 1) * 127.5) * 3;
+        d[p++] = lut[q]; d[p++] = lut[q + 1]; d[p++] = lut[q + 2]; d[p++] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+  }
+
+  function contour(level) {
+    var M1 = M + 1, s = geo.P / M, x0 = geo.mL, y0 = geo.mT, i, j;
+    function seg(ax, ay, bx, by) { ctx.moveTo(x0 + ax * s, y0 + ay * s); ctx.lineTo(x0 + bx * s, y0 + by * s); }
+    for (j = 0; j < M; j++) for (i = 0; i < M; i++) {
+      var a = grid[j * M1 + i], b = grid[j * M1 + i + 1], c = grid[(j + 1) * M1 + i + 1], d = grid[(j + 1) * M1 + i];
+      var id = (a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0);
+      if (id === 0 || id === 15) continue;
+      var tx = i + (level - a) / (b - a), ty = j;            // top edge
+      var rx = i + 1, ry = j + (level - b) / (c - b);        // right edge
+      var bx = i + (level - d) / (c - d), by = j + 1;        // bottom edge
+      var lx = i, ly = j + (level - a) / (d - a);            // left edge
+      var hi = (a + b + c + d) / 4 > level;
+      switch (id) {
+        case 1: case 14: seg(lx, ly, bx, by); break;
+        case 2: case 13: seg(bx, by, rx, ry); break;
+        case 3: case 12: seg(lx, ly, rx, ry); break;
+        case 4: case 11: seg(tx, ty, rx, ry); break;
+        case 6: case 9:  seg(tx, ty, bx, by); break;
+        case 7: case 8:  seg(lx, ly, tx, ty); break;
+        case 5:  if (hi) { seg(lx, ly, tx, ty); seg(bx, by, rx, ry); } else { seg(tx, ty, rx, ry); seg(lx, ly, bx, by); } break;
+        case 10: if (hi) { seg(tx, ty, rx, ry); seg(lx, ly, bx, by); } else { seg(lx, ly, tx, ty); seg(bx, by, rx, ry); } break;
+      }
+    }
+  }
+
+  function levels(m) {
+    if (m.flat && !st.frozen) return [-0.2, -0.4, -0.6, -0.8];
+    var out = [];                            // fractions of the colour-scale limit, each half the one before
+    for (var n = st.frozen ? -3 : 1; n <= (st.log ? 9 : 5); n++) { out.push(Math.pow(2, -n)); out.push(-Math.pow(2, -n)); }
+    return out;
+  }
+
+  function hline(yPix, ink, halo, w, dash) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(geo.mL, geo.mT, geo.P, geo.P); ctx.clip();
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(geo.mL, yPix); ctx.lineTo(geo.mL + geo.P, yPix);
+    ctx.strokeStyle = halo; ctx.lineWidth = w + 2; ctx.globalAlpha = 0.75; ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = w; ctx.globalAlpha = 1; ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- field lines ---------- */
+  // Lines of the field component that lies in the cut plane, with arrowheads along E.
+
+  // Planes that contain z. For the in-plane coordinate u the lines are exact:
+  // |z| = (k / beta_u^2) * ln( sin(beta_u u) / w ), one line per equal step of w (equal flux when the other beta is 0).
+  function zLines(m, lp, arrowAt, px, py, n, ppu) {
+    var isX = st.plane === 'xz', bu = isX ? st.bx : st.by, bc = isX ? st.by : st.bx;
+    var C = m.flat ? 1 : Math.cos(bc * m.c), sg = C >= 0 ? 1 : -1, i, j, q;
+    if (!m.flat && Math.abs(C) < 1e-6) return;
+    function vertical(u, out) {              // straight line through the sheet; out = +1 points away from it
+      lp.moveTo(px(u), py(-L)); lp.lineTo(px(u), py(L));
+      arrowAt(u, 0.5 * L, 0, out); arrowAt(u, -0.5 * L, 0, -out);
+    }
+    if (bu < 1e-9) { for (i = 0; i < 2 * n; i++) vertical(-L + (i + 0.5) * L / n, sg); return; }
+    var ratio = m.k / (bu * bu), period = 2 * Math.PI / bu, K = 64;
+    for (j = Math.floor(-L / period) - 1; j <= Math.ceil(L / period) + 1; j++) {
+      var uc = j * period;                   // centre of a region where cos(beta_u u) = +1
+      for (i = 0; i < n; i++) {
+        var w = -1 + (2 * i + 1) / n, aw = Math.abs(w), dir = w > 0 ? 1 : -1;
+        if (aw < 1e-9) { vertical(uc, sg); vertical(uc + period / 2, -sg); continue; }
+        var s0 = Math.asin(aw), s1 = Math.PI - s0, apex = ratio * Math.log(1 / aw);
+        for (var side = 1; side >= -1; side -= 2) {
+          for (q = 0; q <= K; q++) {
+            var s = s0 + (s1 - s0) * (0.5 - 0.5 * Math.cos(Math.PI * q / K));
+            var v = side * ratio * Math.log(Math.sin(s) / aw), u = uc + dir * s / bu;
+            if (q) lp.lineTo(px(u), py(v)); else lp.moveTo(px(u), py(v));
+          }
+          if (apex * ppu < 9) continue;
+          if (apex < 0.92 * L) arrowAt(uc + dir * Math.PI / (2 * bu), side * apex, sg * dir, 0);
+          else {
+            var va = 0.55 * L, sa = Math.asin(Math.min(1, aw * Math.exp(va / ratio)));
+            var du = sg * dir * bu * Math.sin(sa), dv = sg * side * m.k * Math.cos(sa);
+            arrowAt(uc + dir * sa / bu, side * va, du, dv);
+            arrowAt(uc + dir * (Math.PI - sa) / bu, side * va, du, -dv);
+          }
+        }
+      }
+    }
+  }
+
+  // The plane parallel to the sheet: lines run from the maxima of the potential to its minima.
+  function xyLines(m, lp, arrowAt, px, py, n, ppu) {
+    var bx = st.bx, by = st.by, i, j, q;
+    if (m.flat) return;                      // uniform sheet: no field component in this plane
+    if (bx < 1e-9 || by < 1e-9) {            // one-dimensional pattern: straight lines
+      var horiz = by < 1e-9, b = horiz ? bx : by, period = 2 * Math.PI / b, cnt = 2 * n;
+      for (j = Math.floor(-L / period) - 1; j <= Math.ceil(L / period) + 1; j++) {
+        for (i = 0; i < cnt; i++) {
+          var w = -L + (i + 0.5) * 2 * L / cnt, a0 = j * period;
+          for (var d = 1; d >= -1; d -= 2) {
+            var e = a0 + d * period / 2, mid = (a0 + e) / 2;
+            if (horiz) { lp.moveTo(px(a0), py(w)); lp.lineTo(px(e), py(w)); arrowAt(mid, w, d, 0); }
+            else { lp.moveTo(px(w), py(a0)); lp.lineTo(px(w), py(e)); arrowAt(w, mid, 0, d); }
+          }
+        }
+      }
+      return;
+    }
+    // General case. Every line from a maximum crosses the rectangle of zero potential around it exactly once,
+    // so the lines are seeded there, split between the sides by the flux through each, and drawn from the exact
+    // relation sin(by*y)^(1/by^2) = const * sin(bx*x)^(1/bx^2).
+    var cx = Math.PI / bx, cy = Math.PI / by, pw = (by * by) / (bx * bx);
+    var cellpx = Math.min(cx, cy) * ppu, Kh = Math.max(6, Math.min(20, Math.round(cellpx / 6)));
+    var every = cellpx < 30 ? 3 : cellpx < 60 ? 2 : 1, HP = Math.PI / 2;
+    function half(e) {                       // sample positions in (0, pi/2], denser where a line turns sharply
+      var out = [], t, k2;
+      for (k2 = 1; k2 <= Kh; k2++) { t = k2 / Kh; out.push(HP * t); if (e > 1.001 && k2 < Kh) out.push(HP * Math.pow(t, e)); }
+      out.sort(function (a, b) { return a - b; });
+      return out;
+    }
+    var sV = half(1 / pw), sH = half(pw);
+    var nV = Math.max(2, Math.min(n - 2, Math.round(n * bx * bx / (bx * bx + by * by)))), nH = n - nV;
+    function hits(xa, xb, ya, yb) {
+      return Math.max(xa, xb) >= -L && Math.min(xa, xb) <= L && Math.max(ya, yb) >= -L && Math.min(ya, yb) <= L;
+    }
+    function lineV(X0, Y0, sx, w, withArrow) {   // crosses x = X0 + sx*cx/2, ends on the minimum at X0 + sx*cx
+      var aw = Math.abs(w), sy = w < 0 ? -1 : 1, ym = Y0 + sy * Math.asin(aw) / by, k2, Y;
+      if (!hits(X0, X0 + sx * cx, Y0, ym)) return;
+      lp.moveTo(px(X0), py(Y0));
+      for (k2 = 0; k2 < sV.length; k2++) {
+        Y = Math.asin(aw * Math.pow(Math.sin(sV[k2]), pw));
+        lp.lineTo(px(X0 + sx * sV[k2] / bx), py(Y0 + sy * Y / by));
+      }
+      for (k2 = sV.length - 2; k2 >= 0; k2--) {
+        Y = Math.asin(aw * Math.pow(Math.sin(sV[k2]), pw));
+        lp.lineTo(px(X0 + sx * (Math.PI - sV[k2]) / bx), py(Y0 + sy * Y / by));
+      }
+      lp.lineTo(px(X0 + sx * cx), py(Y0));
+      if (withArrow) arrowAt(X0 + sx * cx / 2, ym, sx, 0);
+    }
+    function lineH(X0, Y0, sy, w, withArrow) {   // crosses y = Y0 + sy*cy/2, ends on the minimum at Y0 + sy*cy
+      var aw = Math.abs(w), sx = w < 0 ? -1 : 1, xm = X0 + sx * Math.asin(aw) / bx, k2, X;
+      if (!hits(X0, xm, Y0, Y0 + sy * cy)) return;
+      lp.moveTo(px(X0), py(Y0));
+      for (k2 = 0; k2 < sH.length; k2++) {
+        X = Math.asin(aw * Math.pow(Math.sin(sH[k2]), 1 / pw));
+        lp.lineTo(px(X0 + sx * X / bx), py(Y0 + sy * sH[k2] / by));
+      }
+      for (k2 = sH.length - 2; k2 >= 0; k2--) {
+        X = Math.asin(aw * Math.pow(Math.sin(sH[k2]), 1 / pw));
+        lp.lineTo(px(X0 + sx * X / bx), py(Y0 + sy * (Math.PI - sH[k2]) / by));
+      }
+      lp.lineTo(px(X0), py(Y0 + sy * cy));
+      if (withArrow) arrowAt(xm, Y0 + sy * cy / 2, 0, sy);
+    }
+    var i0 = Math.ceil((-L - cx) / cx), i1 = Math.floor((L + cx) / cx);
+    var j0 = Math.ceil((-L - cy) / cy), j1 = Math.floor((L + cy) / cy);
+    for (i = i0; i <= i1; i++) for (j = j0; j <= j1; j++) {
+      if ((i + j) % 2 !== 0) continue;       // maxima of cos*cos
+      for (q = 0; q < nV; q++) { lineV(i * cx, j * cy, 1, -1 + (2 * q + 1) / nV, q % every === 0); lineV(i * cx, j * cy, -1, -1 + (2 * q + 1) / nV, q % every === 0); }
+      for (q = 0; q < nH; q++) { lineH(i * cx, j * cy, 1, -1 + (2 * q + 1) / nH, q % every === 0); lineH(i * cx, j * cy, -1, -1 + (2 * q + 1) / nH, q % every === 0); }
+    }
+  }
+
+  function fieldLines(m, px, py, ink) {
+    var lp = new Path2D(), ap = new Path2D(), ppu = geo.P / (2 * L);
+    function arrowAt(u, v, du, dv) {
+      var nn = Math.sqrt(du * du + dv * dv);
+      if (!(nn > 0) || u < -L || u > L || v < -L || v > L) return;
+      var ex = du / nn, ey = -dv / nn, x = px(u), y = py(v), al = 4.4, aw = 3.2;   // screen y points down
+      ap.moveTo(x + ex * al, y + ey * al);
+      ap.lineTo(x - ex * al - ey * aw, y - ey * al + ex * aw);
+      ap.lineTo(x - ex * al + ey * aw, y - ey * al - ex * aw);
+      ap.closePath();
+    }
+    (st.plane === 'xy' ? xyLines : zLines)(m, lp, arrowAt, px, py, st.nLines, ppu);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(geo.mL, geo.mT, geo.P, geo.P); ctx.clip();
+    ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineJoin = 'round';
+    ctx.globalAlpha = 0.8; ctx.lineWidth = 1.1; ctx.stroke(lp);
+    ctx.globalAlpha = 1; ctx.fill(ap);
+    ctx.restore();
+  }
+
+  /* ---------- charge signs ---------- */
+  // Plus and minus badges where the sheet carries positive and negative charge: on the line z = 0 of a cut that
+  // contains z, closer together where the charge is denser.
+  function chargeMarks(m, px, py, ink, surface) {
+    var ppu = geo.P / (2 * L), R = 6.5, list = [], i, j, edge = L - R / ppu * 0.6;
+    function put(u, v, sign) { if (Math.abs(u) <= edge && Math.abs(v) <= edge) list.push([u, v, sign]); }
+    if (st.plane === 'xy') return;           // the view parallel to the sheet carries no charge marks
+    {
+      var isX = st.plane === 'xz', bu = isX ? st.bx : st.by, bc = isX ? st.by : st.bx;
+      var C = m.flat ? 1 : Math.cos(bc * m.c), sg = C >= 0 ? 1 : -1, aC = Math.abs(C);
+      if (aC < 0.06) return;                 // the cut runs along a line with no charge
+      if (bu < 1e-9) {
+        var cnt = Math.max(1, Math.round(geo.P / 44 * aC));
+        for (i = 0; i < cnt; i++) put(-L + (i + 0.5) * 2 * L / cnt, 0, sg);
+      } else {
+        var wp = Math.PI / bu * ppu, ng = Math.max(1, Math.min(9, Math.round(Math.floor(wp / 22) * aC)));
+        if (wp < 15) return;
+        for (j = Math.floor(-L * bu / Math.PI) - 1; j <= Math.ceil(L * bu / Math.PI) + 1; j++)
+          for (i = 0; i < ng; i++) put(j * Math.PI / bu + Math.asin(-1 + (2 * i + 1) / ng) / bu, 0, j % 2 === 0 ? sg : -sg);
+      }
+    }
+    var pos = token('--pos'), neg = token('--neg');
+    ctx.save();
+    ctx.lineCap = 'round';
+    list.forEach(function (c) {
+      var x = px(c[0]), y = py(c[1]);
+      ctx.beginPath(); ctx.arc(x, y, R, 0, 2 * Math.PI);
+      ctx.fillStyle = c[2] > 0 ? pos : neg; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 3.3, y); ctx.lineTo(x + 3.3, y);
+      if (c[2] > 0) { ctx.moveTo(x, y - 3.3); ctx.lineTo(x, y + 3.3); }
+      ctx.strokeStyle = surface; ctx.lineWidth = 1.8; ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!geo.P) return;
+    var m = cur = model(), dark = isDark(), lut = dark ? LUT.dark : LUT.light;
+    m.scale = st.frozen && st.frozenS ? st.frozenS : m.S;
+    var ink = token('--ink'), muted = token('--muted'), line = token('--line'), surface = token('--surface');
+    var body = getComputedStyle(document.body).fontFamily, math = token('--math');
+    var P = geo.P, mL = geo.mL, mT = geo.mT, i, j;
+    var py = function (v) { return mT + (L - v) / (2 * L) * P; };
+    var px = function (u) { return mL + (u + L) / (2 * L) * P; };
+
+    ctx.clearRect(0, 0, geo.W, geo.H);
+    ctx.direction = 'ltr';
+
+    // field map
+    heat(m, lut);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, mL, mT, P, P);
+
+    // equipotentials
+    if (st.cont) {
+      var M1 = M + 1, g = m.A / m.scale, gu = new Float32Array(M1), gv = new Float32Array(M1);
+      for (i = 0; i <= M; i++) { gu[i] = m.fu(-L + i * 2 * L / M); gv[i] = m.fv(L - i * 2 * L / M); }
+      for (j = 0; j <= M; j++) for (i = 0; i <= M; i++) grid[j * M1 + i] = g * gu[i] * gv[j];
+      ctx.save();
+      ctx.beginPath(); ctx.rect(mL, mT, P, P); ctx.clip();
+      ctx.beginPath();
+      levels(m).forEach(contour);
+      ctx.strokeStyle = ink; ctx.globalAlpha = st.lines ? 0.3 : 0.42; ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.restore();
+    }
+
+    if (st.lines) fieldLines(m, px, py, ink);
+
+    // the sheet and the 10 % distance (only where z is an axis of the map)
+    var zAxis = st.plane !== 'xy';
+    if (zAxis) {
+      if (st.decay && !m.flat) {
+        var dd = Math.LN10 / m.k;
+        if (dd < L) { hline(py(dd), ink, surface, 1.6, [7, 5]); hline(py(-dd), ink, surface, 1.6, [7, 5]); }
+      }
+      hline(py(0), ink, surface, 2.2);
+    }
+    if (st.marks) chargeMarks(m, px, py, ink, surface);
+
+    // frame, ticks, axis names
+    ctx.strokeStyle = muted; ctx.lineWidth = 1;
+    ctx.strokeRect(mL + 0.5, mT + 0.5, P - 1, P - 1);
+    ctx.fillStyle = muted; ctx.font = '12px ' + body;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.beginPath();
+    for (var t = -4; t <= 4; t += 2) {
+      var X = Math.round(px(t)) + 0.5, Y = Math.round(py(t)) + 0.5;
+      ctx.moveTo(X, mT + P); ctx.lineTo(X, mT + P + 5);
+      ctx.moveTo(mL, Y); ctx.lineTo(mL - 5, Y);
+    }
+    ctx.stroke();
+    for (t = -4; t <= 4; t += 2) ctx.fillText(num(t, 0), px(t), mT + P + 8);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (t = -4; t <= 4; t += 2) ctx.fillText(num(t, 0), mL - 8, py(t));
+    ctx.fillStyle = ink; ctx.font = 'italic 16px ' + math;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(st.plane[0] + ' / a', mL + P / 2, mT + P + 40);
+    ctx.save();
+    ctx.translate(9, mT + P / 2); ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(st.plane[1] + ' / a', 0, 0);
+    ctx.restore();
+
+    // colour bar: -Phi0 .. +Phi0, zero at the neutral midpoint
+    var cx = mL + P + 16, cw = 14;
+    for (j = 0; j < P; j++) {
+      var q = Math.round((1 - j / (P - 1)) * 255) * 3;
+      ctx.fillStyle = 'rgb(' + lut[q] + ',' + lut[q + 1] + ',' + lut[q + 2] + ')';
+      ctx.fillRect(cx, mT + j, cw, 1.5);
+    }
+    ctx.strokeStyle = muted; ctx.strokeRect(cx + 0.5, mT + 0.5, cw - 1, P - 1);
+    ctx.fillStyle = muted; ctx.font = '12px ' + body; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.beginPath();
+    var ticks = st.log ? [[1, 1], [2 / 3, 0.1], [1 / 3, 0.01], [0, 0], [-1 / 3, -0.01], [-2 / 3, -0.1], [-1, -1]]
+                       : [[1, 1], [0.5, 0.5], [0, 0], [-0.5, -0.5], [-1, -1]];
+    ticks.forEach(function (tk) {
+      var f = tk[0], Y = Math.round(mT + (1 - f) / 2 * (P - 1)) + 0.5;
+      ctx.moveTo(cx + cw, Y); ctx.lineTo(cx + cw + 4, Y);
+      var yy = f === 1 ? Y + 5 : f === -1 ? Y - 5 : Y;
+      ctx.fillText(st.log && f === 0 ? '≈ 0' : sig(tk[1] * m.scale), cx + cw + 7, yy);
+    });
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(geo.W - 7, mT + P / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = ink; ctx.font = '13px ' + math; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Φ  [η₀a / ε₀]', 0, 0);
+    ctx.restore();
+
+    readouts(m, zAxis);
+  }
+
+  /* ---------- text around the figure ---------- */
+  function readouts(m, zAxis) {
+    var unit = function (v, u) { return v + ' <small>' + u + '</small>'; };
+    $('bxOut').textContent = st.bx.toFixed(2) + ' / a';
+    $('byOut').textContent = st.by.toFixed(2) + ' / a';
+    var other = st.plane === 'xz' ? 'y' : st.plane === 'yz' ? 'x' : 'z';
+    $('cutLbl').textContent = other + '₀';
+    $('cutOut').textContent = num(m.c, 2) + ' a';
+    $('cutHint').innerHTML = st.plane === 'xy'
+      ? 'גובה המישור מעל המשטח. ב-<span dir="ltr" class="m">z₀ = 0</span> החתך הוא המשטח עצמו, והפוטנציאל עוקב אחרי צפיפות המטען.'
+      : 'מיקום החתך לאורך ציר <span dir="ltr" class="m">' + other + '</span>. החתך מוכפל ב-<span dir="ltr" class="m">cos(β<sub>' + other + '</sub>' + other + '₀)' +
+        (m.flat ? '' : ' = ' + num(Math.cos((other === 'y' ? st.by : st.bx) * m.c), 2)) + '</span>.';
+    $('rK').innerHTML = unit(m.k.toFixed(2), '1/a');
+    $('rS').innerHTML = m.flat ? '∞' : unit(sig(m.S), 'η₀a/ε₀');
+    $('rD').innerHTML = m.flat ? '∞' : unit((Math.LN10 / m.k).toFixed(2), 'a');
+    $('rLx').innerHTML = st.bx > 0 ? unit((2 * Math.PI / st.bx).toFixed(2), 'a') : '∞';
+    $('rLy').innerHTML = st.by > 0 ? unit((2 * Math.PI / st.by).toFixed(2), 'a') : '∞';
+    $('flatNote').hidden = !m.flat;
+    $('keySheet').hidden = !zAxis;
+    $('keyDecay').hidden = !(zAxis && st.decay && !m.flat && Math.LN10 / m.k < L);
+    $('keyCont').hidden = !st.cont;
+    $('keyContTxt').innerHTML = m.flat && !st.frozen
+      ? 'קווי שווי-פוטנציאל במרווחים שווים'
+      : 'קווי שווי-פוטנציאל: כל קו בחצי מהערך של קודמו' +
+        (zAxis && !m.flat ? ', ולכן המרווח ביניהם לאורך <span dir="ltr" class="m">z</span> קבוע: <span dir="ltr" class="m">ln 2 ⁄ k</span>' : '');
+    $('keyField').hidden = !st.lines;
+    $('keyMarks').hidden = !st.marks || !zAxis;
+    $('keyMarksTxt').textContent = 'סימן המטען על המשטח: צפופים יותר במקום שבו המטען צפוף יותר';
+    $('nLinesOut').textContent = st.nLines;
+    var lim = '<span dir="ltr" class="ltr">±' + sig(m.scale) + ' η₀a/ε₀</span>';
+    var logTxt = st.log ? ' הסקלה לוגריתמית ומכסה שלושה סדרי גודל, כך שדעיכה אקספוננציאלית נראית כמעבר צבע בקצב אחיד.' : '';
+    $('scaleCap').innerHTML = 'אדום: פוטנציאל חיובי, כחול: שלילי. ' + (st.frozen
+      ? 'סקלת הצבע קבועה על ' + lim + ' ואינה משתנה עם הפרמטרים.'
+      : 'סקלת הצבע נמתחת בין <span dir="ltr" class="m">−Φ₀</span> לבין <span dir="ltr" class="m">+Φ₀</span>, כאשר <span dir="ltr" class="m">Φ₀ = η₀ ⁄ 2ε₀k</span> הוא הערך המרבי על המשטח.') + logTxt;
+    $('scaleHint').innerHTML = st.frozen
+      ? 'הסקלה קבועה על ' + lim + '. שנו את <span dir="ltr" class="m">β</span> וראו איך מרחק הדעיכה משתנה.'
+      : 'הסקלה מתעדכנת ל-<span dir="ltr" class="m">±Φ₀</span> בכל שינוי של הפרמטרים.';
+    var capTxt = 'חתך במישור ' + st.plane + ', כאשר ' + other + '₀ = ' + num(m.c, 2) + 'a. ';
+    $('cap').innerHTML = 'חתך במישור <span dir="ltr" class="m">' + st.plane + '</span>, כאשר <span dir="ltr" class="m">' +
+      other + '₀ = ' + num(m.c, 2) + 'a</span>. ';
+    cv.setAttribute('aria-label', 'מפת צבע של הפוטנציאל. ' + capTxt + 'βx = ' + st.bx.toFixed(2) + ', βy = ' + st.by.toFixed(2) +
+      ', קבוע הדעיכה k = ' + m.k.toFixed(2) + '.');
+  }
+
+  function probe(e) {
+    var r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, el = $('probe');
+    if (!cur || X < geo.mL || X > geo.mL + geo.P || Y < geo.mT || Y > geo.mT + geo.P) return idle();
+    var u = -L + (X - geo.mL) / geo.P * 2 * L, v = L - (Y - geo.mT) / geo.P * 2 * L;
+    var other = st.plane === 'xz' ? 'y' : st.plane === 'yz' ? 'x' : 'z';
+    el.classList.remove('idle');
+    el.textContent = st.plane[0] + ' = ' + num(u, 2) + 'a    ' + st.plane[1] + ' = ' + num(v, 2) + 'a    ' +
+      other + ' = ' + num(cur.c, 2) + 'a    Φ = ' + num(cur.phi(u, v), 3) + ' η₀a/ε₀';
+  }
+  function idle() {
+    var el = $('probe'); el.classList.add('idle');
+    el.textContent = 'העבירו את הסמן על המפה כדי לקרוא את ערך הפוטנציאל בנקודה';
+  }
+
+  /* ---------- controls ---------- */
+  function sync() {
+    $('bx').value = st.bx; $('by').value = st.by; $('cut').value = st.cut[st.plane];
+    $('plane-' + st.plane).checked = true;
+    $('showCont').checked = st.cont; $('showDecay').checked = st.decay;
+    $('showMarks').checked = st.marks; $('showLines').checked = st.lines; $('nLines').value = st.nLines;
+    $('scale-' + (st.log ? 'log' : 'lin')).checked = true; $('freeze').checked = st.frozen;
+  }
+  $('bx').addEventListener('input', function () { st.bx = +this.value; draw(); });
+  $('by').addEventListener('input', function () { st.by = +this.value; draw(); });
+  $('cut').addEventListener('input', function () { st.cut[st.plane] = +this.value; draw(); });
+  ['xz', 'yz', 'xy'].forEach(function (p) {
+    $('plane-' + p).addEventListener('change', function () { st.plane = p; $('cut').value = st.cut[p]; draw(); });
+  });
+  $('showCont').addEventListener('change', function () { st.cont = this.checked; draw(); });
+  $('showDecay').addEventListener('change', function () { st.decay = this.checked; draw(); });
+  $('showMarks').addEventListener('change', function () { st.marks = this.checked; draw(); });
+  $('showLines').addEventListener('change', function () { st.lines = this.checked; draw(); });
+  $('nLines').addEventListener('input', function () { st.nLines = +this.value; draw(); });
+  $('scale-lin').addEventListener('change', function () { st.log = false; resize(); });
+  $('scale-log').addEventListener('change', function () { st.log = true; resize(); });
+  $('freeze').addEventListener('change', function () { st.frozen = this.checked; st.frozenS = this.checked ? model().S : null; draw(); });
+  $('reset').addEventListener('click', function () { st = JSON.parse(JSON.stringify(DEF)); sync(); resize(); });
+  cv.addEventListener('pointermove', probe);
+  cv.addEventListener('pointerdown', probe);
+  cv.addEventListener('pointerleave', idle);
+
+  if (window.ResizeObserver) { var rw1 = -1, rq1 = 0; new ResizeObserver(function (en) { var w = Math.round(en[0].contentRect.width); if (w === rw1 || rq1) return; rq1 = requestAnimationFrame(function () { rq1 = 0; rw1 = w; resize(); }); }).observe(wrap); } else window.addEventListener('resize', resize);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', draw);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  window.SP = { isDark: isDark, LUT: LUT, STOPS: STOPS, buildLut: buildLut, token: token, num: num, sig: sig };
+  sync(); resize();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SP, $ = function (id) { return document.getElementById(id); };
+  var G = 256;                 // samples per side of one period
+  var D = 10;                  // period, in units of a
+  var Kn = 24;                 // harmonics shown: m, n = -Kn..Kn
+  var ZMAX = 4;                // highest sampling plane, in units of a
+  var TWO_PI = 2 * Math.PI, DK = TWO_PI / D, GG = G * G;
+  var st = { s: 0.3, mode: 'phi', norm: true, outline: true, seed: 11, view: '3d', el: 60, az: -28 };
+
+  // one-hue ramp for the harmonic map; the light end is "no amplitude"
+  var SEQ = { light: ['#f1f2f2', '#a9d6d1', '#3f9f97', '#0c625d', '#062f2d'],
+              dark:  ['#1f2429', '#1c4a48', '#2a8a81', '#66d2c5', '#dafff9'] };
+  var SEQLUT = { light: S.buildLut(SEQ.light), dark: S.buildLut(SEQ.dark) };
+
+  /* ---------- FFT (radix 2) ---------- */
+  var rev = new Uint16Array(G), cosT = new Float64Array(G / 2), sinT = new Float64Array(G / 2);
+  (function () {
+    var bits = Math.round(Math.log(G) / Math.LN2), i, j, b;
+    for (i = 0; i < G; i++) { j = 0; for (b = 0; b < bits; b++) if (i & (1 << b)) j |= 1 << (bits - 1 - b); rev[i] = j; }
+    for (i = 0; i < G / 2; i++) { cosT[i] = Math.cos(TWO_PI * i / G); sinT[i] = Math.sin(TWO_PI * i / G); }
+  })();
+  function fft(re, im, inv) {
+    var i, j, k, len, half, step, a, b, wr, wi, xr, xi, t, sg = inv ? 1 : -1;
+    for (i = 0; i < G; i++) { j = rev[i]; if (j > i) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (len = 2; len <= G; len <<= 1) {
+      half = len >> 1; step = G / len;
+      for (i = 0; i < G; i += len) for (k = 0; k < half; k++) {
+        wr = cosT[k * step]; wi = sg * sinT[k * step]; a = i + k; b = a + half;
+        xr = re[b] * wr - im[b] * wi; xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+      }
+    }
+  }
+  var tr = new Float64Array(G), ti = new Float64Array(G);
+  function fft2(re, im, inv) {
+    var i, j;
+    for (j = 0; j < G; j++) fft(re.subarray(j * G, j * G + G), im.subarray(j * G, j * G + G), inv);
+    for (i = 0; i < G; i++) {
+      for (j = 0; j < G; j++) { tr[j] = re[j * G + i]; ti[j] = im[j * G + i]; }
+      fft(tr, ti, inv);
+      for (j = 0; j < G; j++) { re[j * G + i] = tr[j]; im[j * G + i] = ti[j]; }
+    }
+  }
+
+  /* ---------- the charge pattern ---------- */
+  var eta = new Float64Array(GG), Hr = new Float64Array(GG), Hi = new Float64Array(GG);
+  var mag = new Float64Array(GG), kmag = new Float64Array(GG);
+  var wr = new Float64Array(GG), wi = new Float64Array(GG);
+  var etaMax = 1, ref = { phi: 1, ez: 1 }, specRef = { phi: 1, ez: 1 }, outlinePts = [];
+  (function () {
+    for (var j = 0; j < G; j++) for (var i = 0; i < G; i++) {
+      var m = i < G / 2 ? i : i - G, n = j < G / 2 ? j : j - G;
+      kmag[j * G + i] = DK * Math.sqrt(m * m + n * n);
+    }
+  })();
+
+  function rng(seed) {
+    return function () {
+      seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function tanh(x) { if (x > 20) return 1; if (x < -20) return -1; var e = Math.exp(2 * x); return (e - 1) / (e + 1); }
+
+  // An amorphous cell: a wobbly body, a denser nucleus, and small positive and negative granules.
+  // Values are in units of eta0.
+  function makeCell(seed) {
+    var r = rng(seed), i, j, n, q;
+    var R0 = 2.3 + 0.4 * r(), cx = (r() - 0.5) * 0.8, cy = (r() - 0.5) * 0.8, hs = [];
+    for (n = 2; n <= 6; n++) hs.push([n, 0.34 * (0.5 + 0.5 * r()) / n, TWO_PI * r()]);
+    function rad(th) { var s = 1; for (var h = 0; h < hs.length; h++) s += hs[h][1] * Math.cos(hs[h][0] * th + hs[h][2]); return R0 * s; }
+    var blobs = [], th = TWO_PI * r(), rr = rad(th) * 0.3 * r();
+    blobs.push({ x: cx + rr * Math.cos(th), y: cy + rr * Math.sin(th), a: 0.75 + 0.2 * r(), b: 0.55 + 0.15 * r(), rot: Math.PI * r(), v: 0.5, w: 0.06 });
+    for (i = 0; i < 10; i++) {
+      th = TWO_PI * r(); rr = rad(th) * (0.25 + 0.55 * r()); var g = 0.10 + 0.12 * r();
+      blobs.push({ x: cx + rr * Math.cos(th), y: cy + rr * Math.sin(th), a: g, b: g, rot: 0, v: i < 6 ? 0.5 : -0.9, w: 0.05 });
+    }
+    for (q = 0; q < blobs.length; q++) { blobs[q].c = Math.cos(blobs[q].rot); blobs[q].s = Math.sin(blobs[q].rot); }
+    for (j = 0; j < G; j++) for (i = 0; i < G; i++) {
+      var x = -D / 2 + i * D / G, y = -D / 2 + j * D / G, dx = x - cx, dy = y - cy;
+      var v = 0.25 * (1 + tanh((rad(Math.atan2(dy, dx)) - Math.sqrt(dx * dx + dy * dy)) / 0.06));
+      for (q = 0; q < blobs.length; q++) {
+        var B = blobs[q], ux = x - B.x, uy = y - B.y;
+        if (Math.abs(ux) > 1.3 || Math.abs(uy) > 1.3) continue;
+        var p1 = (ux * B.c + uy * B.s) / B.a, p2 = (-ux * B.s + uy * B.c) / B.b;
+        v += B.v * 0.5 * (1 - tanh((Math.sqrt(p1 * p1 + p2 * p2) - 1) * Math.min(B.a, B.b) / B.w));
+      }
+      eta[j * G + i] = v;
+    }
+    outlinePts = [];
+    for (i = 0; i < 240; i++) { th = TWO_PI * i / 240; rr = rad(th); outlinePts.push([cx + rr * Math.cos(th), cy + rr * Math.sin(th)]); }
+  }
+
+  // Field on the plane z (result in wr), with the k = 0 term left out. Returns max |value|.
+  // phi is in units of eta0*a/eps0, Ez in units of eta0/eps0.
+  function field(mode, z) {
+    var i, k, h, mx = 0, v;
+    for (i = 0; i < GG; i++) {
+      k = kmag[i];
+      if (k === 0) { wr[i] = 0; wi[i] = 0; continue; }
+      h = Math.exp(-k * z) * (mode === 'phi' ? 0.5 / k : 0.5) / GG;
+      wr[i] = Hr[i] * h; wi[i] = Hi[i] * h;
+    }
+    fft2(wr, wi, true);
+    for (i = 0; i < GG; i++) { v = wr[i] < 0 ? -wr[i] : wr[i]; if (v > mx) mx = v; }
+    return mx;
+  }
+
+  function build() {
+    var i, mean = 0, a;
+    makeCell(st.seed);
+    etaMax = 0;
+    for (i = 0; i < GG; i++) { mean += eta[i]; a = Math.abs(eta[i]); if (a > etaMax) etaMax = a; }
+    mean /= GG;
+    for (i = 0; i < GG; i++) { Hr[i] = eta[i] - mean; Hi[i] = 0; }
+    fft2(Hr, Hi, false);
+    specRef.phi = 0; specRef.ez = 0;
+    for (i = 0; i < GG; i++) {
+      mag[i] = Math.sqrt(Hr[i] * Hr[i] + Hi[i] * Hi[i]) / GG;
+      if (kmag[i] > 0) {
+        if (mag[i] * 0.5 > specRef.ez) specRef.ez = mag[i] * 0.5;
+        if (mag[i] * 0.5 / kmag[i] > specRef.phi) specRef.phi = mag[i] * 0.5 / kmag[i];
+      }
+    }
+    ref.phi = field('phi', 0); ref.ez = field('ez', 0);
+  }
+
+  /* ---------- drawing ---------- */
+  var c1 = $('c1'), c2 = $('c2'), c3 = $('c3');
+  var off = document.createElement('canvas'); off.width = G; off.height = G;
+  var octx = off.getContext('2d'), img = octx.createImageData(G, G);
+  var NS = 2 * Kn + 1, soff = document.createElement('canvas'); soff.width = NS; soff.height = NS;
+  var sctx = soff.getContext('2d'), simg = sctx.createImageData(NS, NS);
+
+  function paint(cv, src, scale, lut) {
+    var d = img.data, p = 0, row, j, i, t, q;
+    if (!(scale > 0)) scale = 1;
+    for (row = 0; row < G; row++) {
+      j = G - 1 - row;                       // +y is up
+      for (i = 0; i < G; i++) {
+        t = src[j * G + i] / scale; if (t > 1) t = 1; else if (t < -1) t = -1;
+        q = Math.round((t + 1) * 127.5) * 3;
+        d[p++] = lut[q]; d[p++] = lut[q + 1]; d[p++] = lut[q + 2]; d[p++] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    var c = cv.getContext('2d');
+    c.imageSmoothingEnabled = true;
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.drawImage(off, 0, 0, cv.width, cv.height);
+  }
+
+  function outline(cv, ink) {
+    var c = cv.getContext('2d'), W = cv.width, i, p;
+    c.save(); c.beginPath();
+    for (i = 0; i < outlinePts.length; i++) {
+      p = outlinePts[i];
+      var X = (p[0] + D / 2) / D * W, Y = (D / 2 - p[1]) / D * W;
+      if (i) c.lineTo(X, Y); else c.moveTo(X, Y);
+    }
+    c.closePath();
+    c.strokeStyle = ink; c.globalAlpha = 0.6; c.lineWidth = Math.max(1, W / 300); c.stroke();
+    c.restore();
+  }
+
+  function spectrum(z, dark, ink, surface) {
+    var lut = dark ? SEQLUT.dark : SEQLUT.light, d = simg.data, p = 0, row, col, idx, k, a, t, q;
+    var r0 = specRef[st.mode] || 1;
+    for (row = 0; row < NS; row++) for (col = 0; col < NS; col++) {
+      idx = ((Kn - row + G) % G) * G + ((col - Kn + G) % G); k = kmag[idx];
+      a = k === 0 ? 0 : mag[idx] * Math.exp(-k * z) * (st.mode === 'phi' ? 0.5 / k : 0.5) / r0;
+      t = a > 0 ? 1 + Math.log(a) / Math.LN10 / 3 : 0; if (t < 0) t = 0; else if (t > 1) t = 1;
+      q = Math.round(t * 255) * 3;
+      d[p++] = lut[q]; d[p++] = lut[q + 1]; d[p++] = lut[q + 2]; d[p++] = 255;
+    }
+    sctx.putImageData(simg, 0, 0);
+    var c = c3.getContext('2d'), W = c3.width, lw = Math.max(1, W / 300);
+    c.imageSmoothingEnabled = false;
+    c.clearRect(0, 0, W, W);
+    c.drawImage(soff, 0, 0, W, W);
+    c.save();
+    c.strokeStyle = ink; c.globalAlpha = 0.22; c.lineWidth = lw;
+    c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, W); c.moveTo(0, W / 2); c.lineTo(W, W / 2); c.stroke();
+    c.restore();
+    if (z > 0) {
+      var rp = Math.LN10 / z / DK * (W / NS);
+      if (rp < W * 0.72) {
+        c.save();
+        c.beginPath(); c.arc(W / 2, W / 2, rp, 0, TWO_PI);
+        c.setLineDash([7 * lw, 5 * lw]);
+        c.strokeStyle = surface; c.globalAlpha = 0.75; c.lineWidth = 3.4 * lw; c.stroke();
+        c.strokeStyle = ink; c.globalAlpha = 1; c.lineWidth = 1.6 * lw; c.stroke();
+        c.restore();
+      }
+    }
+  }
+
+  function zNow() { return ZMAX * st.s * st.s; }
+
+  /* ---------- the two planes in perspective ---------- */
+  // The stage is a square in the plane of the sheet. The sampling plane is lifted along its normal by a height
+  // proportional to the slider position, i.e. to sqrt(z0), so that small heights are visible too; the ruler shows true z.
+  var scene = $('scene'), stage = $('stage'), hmax = 0;
+  function layout() {
+    var W = Math.floor(scene.parentNode.clientWidth - 32), w;
+    if (!(W > 0)) return;
+    if (st.view === 'flat') {
+      w = W >= 480 ? Math.min(380, Math.floor((W - 18) / 2)) : Math.min(380, W);
+      scene.style.height = '';
+    } else {
+      w = Math.max(150, Math.min(380, Math.floor((W - 176) / 1.5)));
+      hmax = Math.round(0.72 * w);
+      scene.style.height = Math.round(1.57 * w + 24) + 'px';          // room for the lifted plane above, the near corner below
+      stage.style.setProperty('--top', Math.round(1.09 * w + 14 - w / 2) + 'px');
+      stage.style.setProperty('--hmax', hmax + 'px');
+    }
+    scene.style.setProperty('--w', w + 'px');
+    scene.classList.toggle('flat', st.view === 'flat');
+  }
+  function pose() {
+    stage.style.setProperty('--el', st.el + 'deg');
+    stage.style.setProperty('--az', st.az + 'deg');
+  }
+
+  function draw() {
+    if (!c1.width) return;
+    var dark = S.isDark(), lut = dark ? S.LUT.dark : S.LUT.light;
+    var ink = S.token('--ink'), surface = S.token('--surface'), z = zNow();
+    paint(c1, eta, etaMax, lut);
+    var mx = field(st.mode, z), scale = st.norm ? mx : ref[st.mode];
+    paint(c2, wr, scale, lut);
+    if (st.outline) outline(c2, ink);
+    spectrum(z, dark, ink, surface);
+
+    var grad = 'linear-gradient(to right,' + S.STOPS[dark ? 'dark' : 'light'].join(',') + ')';
+    $('c1bar').style.background = grad; $('c2bar').style.background = grad;
+    $('c3bar').style.background = 'linear-gradient(to right,' + SEQ[dark ? 'dark' : 'light'].join(',') + ')';
+    var unit = st.mode === 'phi' ? ' η₀a/ε₀' : ' η₀/ε₀';
+    $('c1lo').textContent = S.sig(-etaMax) + ' η₀'; $('c1hi').textContent = '+' + S.sig(etaMax) + ' η₀';
+    $('c2lo').textContent = S.sig(-scale) + unit; $('c2hi').textContent = '+' + S.sig(scale) + unit;
+    $('c2title').innerHTML = (st.mode === 'phi' ? 'הפוטנציאל <span dir="ltr" class="m">Φ</span>' : 'השדה <span dir="ltr" class="m">E<sub>z</sub></span>') +
+      ' במישור <span dir="ltr" class="m">z₀ = ' + z.toFixed(2) + 'a</span>';
+    $('z0Out').textContent = 'z₀ = ' + z.toFixed(2) + ' a';
+    stage.style.setProperty('--h', (hmax * st.s).toFixed(1) + 'px');
+    $('zFlag').textContent = 'z₀ = ' + z.toFixed(2) + 'a';
+    $('plTagS').innerHTML = $('c2title').innerHTML;
+    $('sceneCap').innerHTML = st.view === 'flat'
+      ? 'שני המישורים במבט ישר מלמעלה, זה לצד זה. '
+      : 'למטה: מישור המטען. מעליו: מישור הדגימה, שעולה ויורד עם המחוון. הציר האנכי אינו בקנה מידה: הגובה מצויר לפי <span dir="ltr" class="m">√z₀</span>, כדי שגם גבהים קטנים ייראו, והסרגל מראה את הגובה האמיתי. גררו את התמונה כדי לסובב אותה. ';
+    var sm = function (v, u) { return v + ' <small>' + u + '</small>'; };
+    $('sKc').innerHTML = z > 0 ? sm((Math.LN10 / z).toFixed(2), '1/a') : '∞';
+    $('sLam').innerHTML = sm((TWO_PI / Math.LN10 * z).toFixed(2), 'a');
+    var ratio = ref[st.mode] > 0 ? mx / ref[st.mode] * 100 : 0;
+    $('sAmp').textContent = (ratio >= 10 ? ratio.toFixed(0) : ratio >= 1 ? ratio.toFixed(1) : ratio.toFixed(2)) + '%';
+    c2.setAttribute('aria-label', 'מפת צבע של ' + (st.mode === 'phi' ? 'הפוטנציאל' : 'השדה האנכי') + ' במישור בגובה ' + z.toFixed(2) +
+      'a מעל המשטח. המשרעת המרבית היא ' + $('sAmp').textContent + ' מערכה על המשטח.');
+  }
+
+  function size() {
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    layout();
+    [c1, c2, c3].forEach(function (c) {
+      var w = Math.round(c.clientWidth * dpr);
+      if (w && c.width !== w) { c.width = w; c.height = w; }
+    });
+    draw();
+  }
+
+  /* ---------- harmonic probe ---------- */
+  var IDLE = 'העבירו את הסמן על מפת ההרמוניות כדי לראות את התדר והניחות של כל הרמוניה';
+  function probe(e) {
+    var r = c3.getBoundingClientRect(), cell = r.width / NS;
+    var m = Math.floor((e.clientX - r.left) / cell) - Kn, n = Kn - Math.floor((e.clientY - r.top) / cell);
+    if (Math.abs(m) > Kn || Math.abs(n) > Kn) return idle();
+    var k = DK * Math.sqrt(m * m + n * n), z = zNow(), el = $('p2probe');
+    el.classList.add('on');
+    el.innerHTML = 'הרמוניה <span dir="ltr" class="m">(m, n) = (' + S.num(m, 0) + ', ' + S.num(n, 0) + ')</span>: ' +
+      (k === 0 ? 'הרכיב הממוצע, אינו מוצג'
+        : 'תדר מרחבי <span dir="ltr" class="m">k = ' + k.toFixed(2) + '/a</span>, אורך גל <span dir="ltr" class="m">' + (TWO_PI / k).toFixed(2) +
+          'a</span>, ניחות בגובה הנוכחי <span dir="ltr" class="m">e<sup>−kz₀</sup> = ' + Math.exp(-k * z).toPrecision(2) + '</span>');
+  }
+  function idle() { var el = $('p2probe'); el.classList.remove('on'); el.textContent = IDLE; }
+
+  /* ---------- controls ---------- */
+  $('z0').addEventListener('input', function () { st.s = +this.value; draw(); });
+  $('mode-phi').addEventListener('change', function () { st.mode = 'phi'; draw(); });
+  $('mode-ez').addEventListener('change', function () { st.mode = 'ez'; draw(); });
+  $('p2norm').addEventListener('change', function () { st.norm = this.checked; draw(); });
+  $('p2outline').addEventListener('change', function () { st.outline = this.checked; draw(); });
+  $('p2new').addEventListener('click', function () { st.seed = (st.seed * 7 + 13) % 9973; build(); draw(); });
+  $('view-3d').addEventListener('change', function () { st.view = '3d'; size(); });
+  $('view-flat').addEventListener('change', function () { st.view = 'flat'; size(); });
+  var grab = null;
+  scene.addEventListener('pointerdown', function (e) {
+    if (st.view !== '3d') return;
+    grab = { x: e.clientX, y: e.clientY, az: st.az, el: st.el };
+    scene.classList.add('drag');
+    try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  scene.addEventListener('pointermove', function (e) {
+    if (!grab) return;
+    st.az = Math.max(-75, Math.min(75, grab.az - (e.clientX - grab.x) * 0.35));
+    st.el = Math.max(48, Math.min(74, grab.el - (e.clientY - grab.y) * 0.25));
+    pose();
+  });
+  var drop = function () { grab = null; scene.classList.remove('drag'); };
+  scene.addEventListener('pointerup', drop);
+  scene.addEventListener('pointercancel', drop);
+  c3.addEventListener('pointermove', probe);
+  c3.addEventListener('pointerdown', probe);
+  c3.addEventListener('pointerleave', idle);
+
+  build(); pose();
+  if (window.ResizeObserver) { var rw2 = -1, rq2 = 0; new ResizeObserver(function (en) { var w = Math.round(en[0].contentRect.width); if (w === rw2 || rq2) return; rq2 = requestAnimationFrame(function () { rq2 = 0; rw2 = w; size(); }); }).observe($('p2grid')); } else window.addEventListener('resize', size);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', draw);
+  }
+  size();
+})();
+</script>
+</body>
+</html>
