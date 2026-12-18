@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרון מודרך – תרגיל בית 6, שאלה 1: קופסה מלבנית עם דופן במתח</title>
+<meta name="claude:search" content="Guided step-by-step solution in Hebrew, built as a slide deck, for a homework problem on Laplace&#x27;s equation in a rectangular box with all faces grounded except one held at a uniform voltage, solved by separation of variables with a double Fourier series. It keeps a running summary column and ends with an interactive potential map with a slider for the number of series terms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#14171f,#e8ebf2);--mut:light-dark(#5a6170,#9aa3b5);--pec:light-dark(#2340b8,#8ea0ff);--chg:light-dark(#c8341c,#ff8466);--gnd:light-dark(#6b7385,#8a93a8);--soft:light-dark(#f1f3fa,#182034);--line:light-dark(#d9deea,#2c3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--pec)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+svg{direction:ltr}
+svg text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--soft:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.05));--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+html body{background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+html header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb);box-shadow:var(--sh);position:relative;z-index:3}
+html header b{letter-spacing:-.01em}
+html .bar{height:7px;background:light-dark(rgb(58 72 140/.12),rgb(255 255 255/.08));border-radius:99px}
+html .bar i{background:var(--grad);border-radius:99px;box-shadow:0 0 12px light-dark(rgb(58 75 214/.45),rgb(120 140 255/.5))}
+html header a.home{background:var(--card);border:1px solid var(--gb);border-radius:99px;box-shadow:var(--sh)}
+html header a.home:hover{background:light-dark(#fff,rgb(255 255 255/.12))}
+html .slide{padding:22px clamp(12px,3vw,40px) 34px}
+html .slide>.in{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,42px)}
+html h1{letter-spacing:-.015em}
+html h2{letter-spacing:-.01em;color:var(--pec)}
+html h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--grad);margin-top:12px}
+html .box{background:var(--card);border:1px solid var(--gb);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html .key{border:2px solid transparent;border-radius:18px;background:linear-gradient(light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92)),light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92))) padding-box,var(--grad) border-box;box-shadow:0 10px 28px -16px light-dark(rgb(58 75 214/.55),rgb(80 100 255/.5))}
+html details{background:var(--card);border:1px solid var(--gb);border-inline-start:4px solid var(--chg);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html summary{border-radius:12px}
+html .steps>li::before{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px light-dark(rgb(58 75 214/.7),rgb(0 0 0/.8))}
+html .part{background:var(--grad);color:#fff;border-radius:8px;box-shadow:0 4px 10px -5px rgb(58 75 214/.6)}
+html figure{background:var(--card);border:1px solid var(--gb);border-radius:20px;padding:16px 14px 12px;box-shadow:0 8px 22px -16px light-dark(rgb(36 48 130/.35),rgb(0 0 0/.6))}
+html .opt>*{border-bottom-color:var(--line)}
+html aside{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-inline-start:1px solid var(--gb)}
+html aside h3{color:var(--pec)}
+html .it{background:var(--card);border:1px solid var(--gb);border-inline-start:3px solid light-dark(rgb(58 72 140/.18),rgb(255 255 255/.12));border-radius:14px;box-shadow:0 6px 16px -12px light-dark(rgb(36 48 130/.3),rgb(0 0 0/.6))}
+html .it.new{border-inline-start-color:var(--chg);box-shadow:0 0 0 3px light-dark(rgb(226 85 58/.12),rgb(255 144 119/.12)),0 8px 20px -12px rgb(226 85 58/.45)}
+html footer{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--gb);position:relative;z-index:3}
+html footer button{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:8px 22px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+html footer button.go{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px light-dark(rgb(58 75 214/.7),rgb(80 100 255/.6))}
+html footer button:not(:disabled):hover{transform:translateY(-1px)}
+html .seg{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:3px;gap:2px;box-shadow:var(--sh)}
+html .seg button{border-radius:99px}
+html .seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px rgb(58 75 214/.8)}
+html .play{background:var(--grad);border:0;border-radius:99px;color:#fff;box-shadow:0 10px 24px -10px rgb(58 75 214/.7)}
+html .map{box-shadow:0 16px 36px -20px light-dark(rgb(36 48 130/.55),rgb(0 0 0/.8))}
+html .num{color:var(--pec)}
+html input[type=range]{accent-color:var(--pec)}
+@media(max-width:900px){html aside{background:light-dark(rgb(246 248 255/.9),rgb(14 19 38/.9))}}
+</style>
+<style>
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.map{position:relative;width:100%;max-width:460px;margin:0 auto}
+.map canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{width:min(200px,100%);accent-color:var(--pec);height:44px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pec);font-size:19px;direction:ltr;unicode-bidi:isolate}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pec);color:#fff}
+.play{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:0;cursor:pointer}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);direction:ltr;justify-content:center;margin-top:8px}
+.scale b{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+.scale.seq b{background:linear-gradient(90deg,#f7f7f7,#fddbc7,#f4a582,#d6604d,#b2182b)}
+.legend{font-size:15px;color:var(--mut);margin:4px 0}
+details.proof{border-inline-start-color:var(--pec)!important}
+details.proof summary::before{content:"הוכחה · ";color:var(--pec)}
+details.proof summary::after{content:"  (לחצו להצגה)"}
+details.more summary::before{content:"פירוט · ";color:var(--pec)}
+details.more summary::after{content:"  (לחצו להצגה)"}
+details.more{border-inline-start-color:var(--pec)!important}
+.fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+table.t{border-collapse:collapse;margin:10px 0}table.t td,table.t th{padding:6px 12px;border-bottom:1px solid var(--line);text-align:start}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line)}
+header span{color:var(--mut);font-size:15px}
+header a.home{color:var(--pec);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+header a.home:hover{background:var(--soft)}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pec);transition:width .3s}
+@media(max-width:600px){header span{display:none}}
+</style>
+<header><a class="home" href="index.html">→ כל הפתרונות</a><b>שדות אלקטרומגנטיים</b><span>פתרון מודרך · תרגיל בית 6 · שאלה 1</span><div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:26px clamp(16px,3.5vw,48px) 40px;direction:rtl}
+.in{max-width:940px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.box>b:first-child{color:var(--pec)}
+.key{border:2px solid var(--pec);border-radius:12px;padding:8px 18px;margin:14px 0}
+details{border-inline-start:4px solid var(--chg);background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"נסו בעצמכם · ";color:var(--chg);font-weight:700}
+summary::after{content:"  (לחצו להצגת הפתרון)";color:var(--mut);font-weight:400;font-size:14px}
+details[open] summary::after{content:""}
+details>div{border-top:1px dashed var(--line);padding:10px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:18px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pec);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.part{display:inline-block;background:var(--pec);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-end:6px}
+figure{margin:0;text-align:center}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+</style>
+
+<style>
+aside{border-inline-start:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:18px 16px 30px;font-size:15px;line-height:1.5}
+aside h3{margin:0 0 4px;font-size:17px;color:var(--pec)}
+aside>p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.it{display:none;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;border-inline-start:3px solid var(--line)}
+.it.on{display:block}.it.new{border-inline-start-color:var(--chg)}
+.it b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.it .katex{font-size:1em}.it .katex-display{margin:.3em 0}
+#empty{color:var(--mut);font-size:14px}
+#sumBtn{display:none}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;position:fixed;inset:60px 0 70px 0;z-index:5;border:0;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+ aside.open{display:block}
+ #sumBtn{display:inline-block}
+}
+</style>
+<main>
+<div class="deck" id="deck">
+
+<section class="slide"><div class="in">
+<p style="color:var(--chg);font-weight:700;margin:0 0 8px">פתרון מודרך · הפרדת משתנים בקואורדינטות קרטזיות</p>
+<h1 style="font-size:clamp(30px,4.2vw,46px)">שאלה 1: קופסה מלבנית עם דופן במתח</h1>
+<div class="two"><div>
+<p>נתונה קופסה מלבנית בממדים \(a\times b\times c\). כל הפאות מוארקות, פרט לפאה \(y=b\), שמחוברת למקור מתח אחיד \(V\).</p>
+<p><span class="part">א</span>איזו משוואה דיפרנציאלית ואילו תנאי שפה מקיים הפוטנציאל בתוך הקופסה?</p>
+<p><span class="part">ב</span>מצאו את קבוצת הפתרונות שמקיימים את כל תנאי השפה, פרט לתנאי השפה ב-\(y=b\).</p>
+<p><span class="part">ג</span>עכשיו מצאו את הפתרון שמקיים גם את תנאי השפה ב-\(y=b\).</p>
+</div>
+<figure>
+<svg viewBox="0 0 380 280" style="width:100%;max-width:400px" aria-label="קופסה מלבנית עם הפאה העליונה במתח V">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>
+<path d="M80,230H280L330,190H130Z" fill="var(--pec)" fill-opacity=".14" stroke="var(--pec)" stroke-width="2"/>
+<path d="M80,230V100M280,230V100M330,190V60" fill="none" stroke="var(--pec)" stroke-width="2"/>
+<path d="M130,190V60" fill="none" stroke="var(--pec)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M80,100H280L330,60H130Z" fill="var(--chg)" fill-opacity=".32" stroke="var(--chg)" stroke-width="3"/>
+<text x="196" y="88" font-size="18" style="fill:var(--chg)">V</text>
+<line x1="80" y1="230" x2="360" y2="230" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)" opacity=".7"/><text x="352" y="250" font-size="17">x</text>
+<line x1="80" y1="230" x2="80" y2="30" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)" opacity=".7"/><text x="66" y="38" font-size="17">y</text>
+<line x1="80" y1="230" x2="44" y2="262" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)" opacity=".7"/><text x="30" y="270" font-size="17">z</text>
+<text x="174" y="250" font-size="16">a</text><text x="60" y="170" font-size="16">b</text><text x="306" y="226" font-size="16">c</text>
+</svg>
+<figcaption>קופסה בממדים \(a\times b\times c\). כל הפאות מוארקות, והפאה \(y=b\) (אדום) במתח \(V\).</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף א: המשוואה ותנאי השפה</h2>
+<p>בתוך הקופסה יש ריק והבעיה סטטית, ולכן הפוטנציאל מקיים את משוואת לפלס, \(\nabla^2\phi=0\). נתחיל בכתיבת תנאי השפה:</p>
+\[\phi\Big|_{x=0}=\phi\Big|_{x=a}=0\tag{S1.1}\]
+\[\phi\Big|_{y=0}=0,\qquad\phi\Big|_{y=b}=V\tag{S1.2}\]
+\[\phi\Big|_{z=0}=\phi\Big|_{z=c}=0\tag{S1.3}\]
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב: בחירת הפונקציות</h2>
+<p>מתנאי השפה (S1.1) ו-(S1.3) רואים שאי אפשר להשתמש בפתרון הטריוויאלי ובפתרון ההיפרבולי בצירים \(x\) ו-\(z\), כי הפוטנציאל מתאפס בשתי נקודות בכל אחד מהצירים האלה. פונקציה לינארית שמתאפסת בשתי נקודות היא אפס בכל מקום, וזה היה מאפס את כל הפתרון; אותו דבר נכון לפונקציות ההיפרבוליות. לכן נבחר:</p>
+\[X(x)=A\cos k_xx+B\sin k_xx\tag{S1.4}\]
+\[Z(z)=E\cos k_zz+F\sin k_zz\tag{S1.5}\]
+<p>כלומר \(k_x^2&gt;0\) ו-\(k_z^2&gt;0\), ו-\(k_x^2+k_y^2+k_z^2=0\). כדי שהשוויון יתקיים, צריך \(k_y^2&lt;0\), כלומר בציר \(y\) יש פונקציות היפרבוליות:</p>
+\[Y(y)=C\cosh k_yy+D\sinh k_yy\tag{S1.6}\]
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב: התנאים על \(x=0,a\) ועל \(z=0,c\)</h2>
+<ol class="steps">
+<li><b>התנאי ב-\(x=0\).</b>
+\[\phi(x=0)=A\big(E\cos k_zz+F\sin k_zz\big)\big(C\cosh k_yy+D\sinh k_yy\big)=0\tag{S1.7}\]
+השוויון צריך להתקיים לכל \(y\) ו-\(z\) על הפאה הזו, ולכן \(A=0\). אפשר גם לקבוע \(B=1\), כי זה קבוע שמכפיל את כל הפתרון, ויש לנו מספיק דרגות חופש בשאר הקבועים:
+\[\phi=\sin(k_xx)\big(E\cos k_zz+F\sin k_zz\big)\big(C\cosh k_yy+D\sinh k_yy\big)\tag{S1.8}\]</li>
+<li><b>התנאי ב-\(x=a\).</b>
+<details><summary>הציבו \(x=a\) ומצאו את ערכי \(k_x\) המותרים.</summary><div>
+<p>צריך לאפס את פונקציית הסינוס (S1.9):</p>
+\[k_xa=\pi n\ \Rightarrow\ k_{x_n}=\frac{\pi n}a\quad n\in\mathbb N\tag{S1.10}\]
+<p>לא מרשים \(n=0\), כי \(\sin0=0\), וזה היה מאפס את כל הפתרון.</p>
+</div></details></li>
+<li><b>הציר \(z\).</b> המצב דומה, ולכן \(E=0\), אפשר לקבוע \(F=1\), ו:
+\[\sin k_zc=0\ \Rightarrow\ k_{z_m}=\frac{\pi m}c\quad m\in\mathbb N\tag{S1.11}\]</li>
+<li><b>הציר \(y\).</b> מ-\(k_x^2+k_y^2+k_z^2=0\):
+\[k_{y_{mn}}=\sqrt{k_{x_n}^2+k_{z_m}^2}=\sqrt{\Big(\frac{\pi n}a\Big)^2+\Big(\frac{\pi m}c\Big)^2}\tag{S1.12}\]
+והפתרון: \(\phi=\sin k_{x_n}x\,\big(C\cosh k_{y_{mn}}y+D\sinh k_{y_{mn}}y\big)\sin k_{z_m}z\) (S1.13).</li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב: התנאי ב-\(y=0\)</h2>
+<p>נציב את הפתרון בתנאי השפה ב-\(y=0\):</p>
+\[\phi\Big|_{y=0}=\sin k_{x_n}x\,(C\cdot1+D\cdot0)\sin k_{z_m}z=C\sin k_{x_n}x\sin k_{z_m}z=0\ \Rightarrow\ C=0\tag{S1.14–S1.15}\]
+<p>לכן קבוצת הפתרונות המבוקשת היא (כל זוג שלמים \(n,m&gt;0\) נותן פתרון אפשרי):</p>
+<div class="key">\[\phi=D\sin k_{x_n}x\,\sinh k_{y_{mn}}y\,\sin k_{z_m}z\tag{S1.16}\]</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ג: סכימת הפתרונות</h2>
+<p>לפתרון יש פונקציות טריגונומטריות ב-\(x\) וב-\(z\) ופונקציה היפרבולית ב-\(y\), אבל הפוטנציאל על \(y=b\) אחיד. לכן, כדי לקיים את תנאי השפה האחרון, נסכום את הפתרונות שקיבלנו:</p>
+<div class="key">\[\phi=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}D_{mn}\sin k_{x_n}x\,\sinh k_{y_{mn}}y\,\sin k_{z_m}z\tag{S1.17}\]</div>
+<p>כאשר \(D_{mn}\) הם המקדמים של כל פתרון.</p>
+<div class="box"><b>הערה:</b> מותר לסכום את הפתרונות שמצאנו עד כה, כי הם מקיימים את משוואת לפלס, וכל תנאי השפה שהם מקיימים שווים ל-0. לכן גם הסכום שלהם יקיים את משוואת לפלס, ויתאפס על השפות שבהן כבר טיפלנו עד לנקודה זו.</div>
+<div class="box"><b>הערה:</b> סוכמים רק על שלמים חיוביים, כי פונקציות הסינוס אי-זוגיות (והקוסינוס זוגיות). לכן עבור שלמים שליליים מקבלים בדיוק אותן פונקציות, עם סימן זהה או הפוך. אפשר לאחד את המקדמים של האיברים החיוביים והשליליים למקדם אחד ולסכום רק על האינדקסים החיוביים, וזה מה שעשינו כאן. בנוסף, כאן יש לנו רק פונקציות סינוס, ולכן אין צורך באיבר \(n=0\), שהוא פשוט אפס.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ג: המקדמים</h2>
+<ol class="steps">
+<li><b>התנאי ב-\(y=b\)</b>, עם הקבועים החדשים \(A_{mn}=D_{mn}\sinh k_{y_{mn}}b\) (S1.19):
+\[\phi\Big|_{y=b}=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}A_{mn}\sin k_{x_n}x\sin k_{z_m}z=V\tag{S1.18, S1.20}\]</li>
+<li><b>כפל ב-\(\sin k_{x_{n'}}x\sin k_{z_{m'}}z\) ואינטגרציה פעמיים</b>, על \(dx\) ועל \(dz\). מהאורתוגונליות נשאר רק האיבר \(n=n',m=m'\):
+\[\frac a2\frac c2A_{m'n'}=\int_0^adx\int_0^cdz\,V\sin k_{x_{n'}}x\sin k_{z_{m'}}z=V\int_0^a\sin k_{x_{n'}}x\,dx\int_0^c\sin k_{z_{m'}}z\,dz\tag{S1.21–S1.22}\]</li>
+<li><b>האינטגרלים.</b>
+<details><summary>חשבו את \(\int_0^a\sin\frac{\pi n'x}a\,dx\). מה קורה עבור \(n'\) זוגי ואי-זוגי?</summary><div>
+\[\int_0^a\sin k_{x_{n'}}x\,dx=\begin{cases}\frac{2a}{\pi n'} & n'\ \text{odd}\\0 & n'\ \text{even}\end{cases}\tag{S1.23}\]
+<p>והאינטגרל על \(dz\) נותן תוצאה דומה, עם \(\frac{2c}{\pi m'}\) עבור \(m'\) אי-זוגי (S1.24). לכן:</p>
+\[\frac a2\frac c2A_{m'n'}=V\frac{2a}{\pi n'}\frac{2c}{\pi m'}\quad\text{if both }m',n'\text{ are odd}\tag{S1.25}\]
+<div class="key">\[A_{mn}=\begin{cases}V\frac4{\pi m}\frac4{\pi n} & m,n\ \text{both odd}\\0 & \text{else}\end{cases}\tag{S1.26}\]</div>
+</div></details></li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ג: הפתרון</h2>
+<p>נחזור ל-\(D_{mn}=A_{mn}/\sinh k_{y_{mn}}b\). הפתרון של הבעיה:</p>
+<div class="key">\[\phi=\sum_{\substack{n=1\\\text{odd}}}^{\infty}\sum_{\substack{m=1\\\text{odd}}}^{\infty}V\frac4{\pi m}\frac4{\pi n}\frac1{\sinh k_{y_{mn}}b}\sin k_{x_n}x\,\sinh k_{y_{mn}}y\,\sin k_{z_m}z\tag{S1.27}\]</div>
+<p>עם \(k_{x_n}=\frac{\pi n}a\), \(k_{z_m}=\frac{\pi m}c\) ו-\(k_{y_{mn}}=\sqrt{k_{x_n}^2+k_{z_m}^2}\).</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>לראות את הפתרון</h2>
+<p>המפה מציגה את הפוטנציאל (S1.27) במישור האמצע \(z=c/2\), ביחידות של \(V\), כשהטור נקטע אחרי \(N\) איברים בכל אחד מהאינדקסים (\(n,m\le N\)). הגרף מציג את הפוטנציאל על הפאה \(y=b\) לאורך \(x\) (ב-\(z=c/2\)), לעומת הערך הנדרש \(V\).</p>
+<div class="ctl">
+<label for="nIn">מספר איברים \(N=\) <span class="num" id="nInOut"></span><input type="range" id="nIn" min="1" max="41" step="2" value="5"></label>
+<label for="bIn">\(b/a\): <span class="num" id="bInOut"></span><input type="range" id="bIn" min="0.4" max="2" step="0.1" value="1"></label>
+<label for="cIn">\(c/a\): <span class="num" id="cInOut"></span><input type="range" id="cIn" min="0.4" max="2" step="0.1" value="1"></label>
+</div>
+<div class="lab">
+<div><div class="map" id="mw" style="max-width:380px;border:4px solid var(--pec);border-top-color:var(--chg)"><canvas id="cv"></canvas></div><div class="scale seq">0<b></b>\(V\)</div></div>
+<div><svg id="bp" style="width:100%;height:230px" aria-label="הפוטנציאל על הפאה y=b"></svg>
+<p class="legend"><span style="color:var(--chg)">━</span> הערך הנדרש \(V\) &nbsp; <span style="color:var(--pec)">━</span> הטור הקטוע ב-\(y=b\)</p>
+<p>הפוטנציאל במרכז הקופסה: <span class="num" id="pc"></span> \(V\)</p></div>
+</div>
+</div></section>
+</div>
+<aside id="aside" aria-label="סיכום ביניים">
+<h3>מה יש לנו עד כה</h3>
+<p>התוצאות החשובות מהשלבים הקודמים</p>
+<div id="empty">כאן יצטברו התוצאות החשובות ככל שנתקדם בפתרון.</div>
+<div class="it" data-from="2"><b>תנאי השפה (S1.1–S1.3)</b>\[\phi=0\ \text{on all faces except}\ \phi\big|_{y=b}=V\]</div>
+<div class="it" data-from="3"><b>הפונקציות (S1.4–S1.6)</b>טריגונומטרי ב-\(x\) וב-\(z\), היפרבולי ב-\(y\).</div>
+<div class="it" data-from="4"><b>ערכי k (S1.10–S1.12)</b>\[k_{x_n}=\frac{\pi n}a,\quad k_{z_m}=\frac{\pi m}c\]\[k_{y_{mn}}=\sqrt{k_{x_n}^2+k_{z_m}^2}\]</div>
+<div class="it" data-from="5"><b>קבוצת הפתרונות (S1.16)</b>\[\phi=D\sin k_{x_n}x\sinh k_{y_{mn}}y\sin k_{z_m}z\]</div>
+<div class="it" data-from="6"><b>הטור (S1.17)</b>\[\phi=\sum_{n,m\ge1}D_{mn}\sin k_{x_n}x\sinh k_{y_{mn}}y\sin k_{z_m}z\]</div>
+<div class="it" data-from="7"><b>המקדמים (S1.26)</b>\[A_{mn}=D_{mn}\sinh k_{y_{mn}}b=\frac{16V}{\pi^2mn}\]עבור \(m,n\) אי-זוגיים.</div>
+</aside>
+</main>
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line)}
+footer button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+footer button.go{background:var(--pec);color:var(--bg);border-color:var(--pec)}
+footer button:disabled{opacity:.4;cursor:default}
+footer div{display:flex;align-items:center;gap:12px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+<footer><button id="prev">→ הקודם</button><div><span id="cnt" dir="ltr">1 / 9</span><button id="sumBtn" aria-controls="aside">סיכום ביניים</button></div><button id="next" class="go">הבא ←</button></footer>
+<script>
+/* shared helpers for interactive slides */
+window.G=(()=>{
+const stops=[[-1,[33,102,172]],[-.5,[146,197,222]],[0,[247,247,247]],[.5,[244,165,130]],[1,[178,24,43]]];
+const cmap=v=>{v=Math.max(-1,Math.min(1,v));for(let s=1;s<stops.length;s++)if(v<=stops[s][0]){const[a0,c0]=stops[s-1],[a1,c1]=stops[s],t=(v-a0)/(a1-a0);return c0.map((c,q)=>c+(c1[q]-c)*t)}return stops[4][1]};
+/* heat(canvas, V(Float64Array, row-major, row 0 = top), W, H, {vmax, step, mask(Uint8Array: 1=masked), maskColor, clip, seq}) */
+function heat(cv,V,W,H,o={}){cv.width=W;cv.height=H;const cx=cv.getContext('2d'),img=cx.createImageData(W,H),d=img.data;
+ const vm=o.vmax||1,st=o.step||.1,cl=o.clip??1.2,mc=o.maskColor||[120,128,150];
+ const lv=v=>Math.abs(v)>cl||!isFinite(v)?NaN:Math.floor(v/st+1e-9);
+ for(let p=0;p<W*H;p++){const i=p%W,j=(p/W)|0;if(o.mask&&o.mask[p]){d[4*p]=mc[0];d[4*p+1]=mc[1];d[4*p+2]=mc[2];d[4*p+3]=255;continue}
+  const v=V[p]/vm;let c=o.seq?cmap(Math.max(0,Math.min(1,v))):cmap(v);
+  if(o.contours!==false){const a=lv(v),r=i<W-1&&!(o.mask&&o.mask[p+1])?lv(V[p+1]/vm):a,b=j<H-1&&!(o.mask&&o.mask[p+W])?lv(V[p+W]/vm):a;
+   if(a==a&&((a!==r&&r==r)||(a!==b&&b==b)))c=[40,40,48]}
+  d[4*p]=c[0];d[4*p+1]=c[1];d[4*p+2]=c[2];d[4*p+3]=255}
+ cx.putImageData(img,0,0);return cx}
+/* plot(svg,{x:[lo,hi],y:[lo,hi],xt:[[v,label]],yt:[[v,label]],xl:'label',curves:[{fn|pts,col,w,dash,op,n}],dots:[{x,y,col}],vlines:[{x,col,dash}],shade:[{x0,x1,col,op}],logy:bool}) */
+function plot(svg,o){const W=svg.clientWidth||400,H=svg.clientHeight||230,l=o.l||50,r=14,t=12,b=34;
+ const ly=o.logy,tr=v=>ly?Math.log10(v):v,[x0,x1]=o.x,[y0,y1]=o.y.map(tr);
+ const X=x=>l+(x-x0)/(x1-x0)*(W-l-r),Y=v=>{const q=tr(v);return Math.max(t-4,Math.min(H-b+4,t+(y1-q)/(y1-y0)*(H-t-b)))};
+ let s='';for(const sh of o.shade||[])s+=`<rect x="${X(sh.x0)}" y="${t}" width="${X(sh.x1)-X(sh.x0)}" height="${H-t-b}" fill="${sh.col||'var(--gnd)'}" fill-opacity="${sh.op||.12}"/>`;
+ for(const[v,lb]of o.yt||[])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" style="font-style:normal">${lb}</text>`;
+ for(const[v,lb]of o.xt||[])s+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle" font-size="13">${lb}</text>`;
+ if(o.xl)s+=`<text x="${W-r}" y="${H-26}" text-anchor="end" font-size="13">${o.xl}</text>`;
+ for(const vl of o.vlines||[])s+=`<line x1="${X(vl.x)}" x2="${X(vl.x)}" y1="${t}" y2="${H-b}" stroke="${vl.col||'var(--ink)'}" stroke-dasharray="${vl.dash||'5 4'}" stroke-opacity="${vl.op||.7}"/>`;
+ for(const c of o.curves||[]){let d='',pen=false;const pts=c.pts||Array.from({length:(c.n||400)+1},(_,k)=>{const x=x0+(x1-x0)*k/(c.n||400);return[x,c.fn(x)]});
+  for(const[x,y]of pts){if(y==null||!isFinite(y)||(ly&&y<=0)){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);pen=true}
+  s+=`<path d="${d}" fill="none" stroke="${c.col||'var(--pec)'}" stroke-width="${c.w||2.2}" stroke-opacity="${c.op||1}" ${c.dash?`stroke-dasharray="${c.dash}"`:''}/>`}
+ for(const p of o.dots||[])s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5}" fill="${p.col||'var(--pec)'}" stroke="var(--bg)" stroke-width="2"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+const $=id=>document.getElementById(id);
+/* bind range: returns getter; out element id = id+'Out' */
+function range(id,cb,fmt=v=>v){const e=$(id),o=$(id+'Out');const f=()=>{if(o)o.textContent=fmt(+e.value);cb&&cb()};e.addEventListener('input',f);return{get:()=>+e.value,set:v=>{e.value=v;if(o)o.textContent=fmt(+e.value)},el:e,refresh:()=>{if(o)o.textContent=fmt(+e.value)}}}
+function seg(sel,cb){const bs=[...document.querySelectorAll(sel+' button')];let m=bs.find(b=>b.getAttribute('aria-pressed')=='true')?.dataset.m;
+ const set=v=>{m=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==v))};bs.forEach(b=>b.onclick=()=>{set(b.dataset.m);cb&&cb()});return{get:()=>m,set}}
+function onResize(el,cb){const ro=new ResizeObserver(()=>cb());ro.observe(el);return ro}
+return{cmap,heat,plot,range,seg,onResize,$};
+})();
+</script>
+<script>
+{
+const cv=G.$('cv'),bp=G.$('bp'),mw=G.$('mw');
+const NN=G.range('nIn',draw,v=>v.toFixed(0)),Bb=G.range('bIn',draw,v=>v.toFixed(1)),Cc=G.range('cIn',draw,v=>v.toFixed(1));
+const rat=(k,y,b)=>Math.exp(k*(y-b))*(1-Math.exp(-2*k*y))/(1-Math.exp(-2*k*b));/* sinh(ky)/sinh(kb) */
+function draw(){const N=NN.get(),b=Bb.get(),c=Cc.get(),W=260,H=Math.max(60,Math.round(W*b));mw.style.aspectRatio=(1/b).toFixed(3);
+ const terms=[];for(let n=1;n<=N;n+=2)for(let m=1;m<=N;m+=2){const ky=Math.PI*Math.hypot(n,m/c),A=16/(Math.PI**2*m*n)*Math.sin(m*Math.PI/2);terms.push([n,ky,A])}
+ const V=new Float64Array(W*H);const sx=[];for(let i=0;i<W;i++)sx.push((i+.5)/W);
+ for(let j=0;j<H;j++){const y=b-b*(j+.5)/H;const R=terms.map(t=>t[2]*rat(t[1],y,b));for(let i=0;i<W;i++){let s=0;for(let k=0;k<terms.length;k++)s+=R[k]*Math.sin(terms[k][0]*Math.PI*sx[i]);V[j*W+i]=s}}
+ G.heat(cv,V,W,H,{vmax:1,seq:true,step:.1,clip:1.2});
+ const top=x=>{let s=0;for(const[n,,A]of terms)s+=A*Math.sin(n*Math.PI*x);return s};
+ G.plot(bp,{x:[0,1],y:[0,1.3],xt:[[0,'0'],[.5,'a/2'],[1,'a']],yt:[[0,'0'],[.5,'0.5V'],[1,'V']],xl:'x',curves:[{fn:()=>1,col:'var(--chg)',w:4,op:.5},{fn:top,col:'var(--pec)',w:2,n:800}]});
+ let pc=0;for(const[n,ky,A]of terms)pc+=A*rat(ky,b/2,b)*Math.sin(n*Math.PI/2);G.$('pc').textContent=pc.toFixed(4)}
+G.onResize(bp,draw);
+window.Q={init(s){if(s.n)NN.set(s.n);if(s.b)Bb.set(s.b);if(s.c)Cc.set(s.c);NN.refresh();Bb.refresh();Cc.refresh();draw()},state:()=>({n:NN.get(),b:Bb.get(),c:Cc.get()})};
+}
+</script>
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')],prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const items=[...document.querySelectorAll('.it')],empty=document.getElementById('empty'),aside=document.getElementById('aside');
+let cur=0;
+const show=i=>{cur=i;prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i==0;nx.disabled=i==S.length-1;
+ let any=false;items.forEach(e=>{const f=+e.dataset.from;e.classList.toggle('on',f<=i);e.classList.toggle('new',f==i);any||=f<=i});
+ empty.style.display=any?'none':'block';const nw=items.find(e=>+e.dataset.from==i);if(nw)nw.scrollIntoView({block:'nearest',behavior:'smooth'});
+ window.Q?.slide?.(i,S[i])};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});show(i)};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.getElementById('sumBtn').onclick=()=>aside.classList.toggle('open');
+aside.onclick=e=>{if(e.target==aside&&matchMedia('(max-width:900px)').matches)aside.classList.remove('open')};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&S.indexOf(e.target)!=cur)show(S.indexOf(e.target))},{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key=='ArrowLeft'||e.key=='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key=='Escape')aside.classList.remove('open')});
+window.NAV={start(st){const D=document.querySelectorAll('details');(st?.open||[]).forEach((o,k)=>{if(D[k])D[k].open=o});try{window.Q?.init?.(st?.q||{})}catch(e){console.error(e)}show(0);go(st?.i|0,false)},
+ state:()=>({i:cur,open:[...document.querySelectorAll('details')].map(x=>x.open),q:window.Q?.state?.()||{}})};
+}
+</script>
+<script>
+{const hot=window.claude?.hot;hot?.snapshot(()=>window.NAV.state());
+hot?.ready?hot.ready(d=>window.NAV.start(d)):window.NAV.start(hot?.data??{});}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

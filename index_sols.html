@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות מודרכים – שדות אלקטרומגנטיים</title>
+<meta name="claude:search" content="A Hebrew portal page that gathers guided step-by-step homework solutions for an electromagnetic fields course. Homework sets appear as sections, and each question is a frosted-glass card with a small diagram, a one-line description and a link to its guided slide-deck solution, over a soft colored background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh;background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+h1,h2,h3{line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);box-shadow:var(--sh)}
+svg text{font-family:"Times New Roman",serif;font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.jump{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.jump a{text-decoration:none;font-size:15px;font-weight:500;background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:6px 14px;box-shadow:var(--sh)}.jump a:hover{color:var(--pec)}html{scroll-behavior:smooth}section.hw{scroll-margin-top:16px}</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(24px,5vw,56px) 0 8px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(26px,4.5vw,54px)}
+.hero>*{position:relative}
+.hero .deco{position:absolute;inset-inline-end:clamp(20px,4vw,54px);top:50%;transform:translateY(-50%);width:min(36%,360px);opacity:.9;pointer-events:none}
+.chip{display:inline-block;background:var(--grad);color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:4px 14px;margin-bottom:16px;box-shadow:0 8px 20px -10px rgb(58 75 214/.8)}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05;max-width:13em;margin-bottom:16px}
+.hero .lead{max-width:52ch;font-size:18px;color:var(--mut);margin:0}
+.how{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:640px}
+.how span{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:7px 16px 7px 14px;font-size:15px;font-weight:500}
+.how i{width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none;box-shadow:0 0 10px rgb(58 75 214/.6)}
+@media(max-width:760px){.hero .deco{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<div class="hero glass">
+<svg class="deco" viewBox="0 0 400 400" aria-hidden="true">
+<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pec)"/><stop offset="1" stop-color="var(--teal)"/></linearGradient>
+<radialGradient id="dw"><stop offset="0" stop-color="var(--chg)" stop-opacity=".55"/><stop offset="1" stop-color="var(--chg)" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="url(#dg)" stroke-width="2">
+<circle cx="200" cy="200" r="34" opacity=".9"/><circle cx="200" cy="200" r="62" opacity=".75"/>
+<rect x="110" y="110" width="180" height="180" rx="58" opacity=".6"/><rect x="82" y="82" width="236" height="236" rx="34" opacity=".45"/>
+<rect x="56" y="56" width="288" height="288" rx="10" opacity=".3"/></g>
+<rect x="40" y="40" width="320" height="320" fill="none" stroke="var(--pec)" stroke-width="7" opacity=".55"/>
+<circle cx="200" cy="200" r="40" fill="url(#dw)"/><circle cx="200" cy="200" r="8" fill="var(--chg)"/>
+</svg>
+<span class="chip">שדות אלקטרומגנטיים</span>
+<h1>פתרונות מודרכים לתרגילי הבית</h1>
+<p class="lead">פתרונות שלב אחר שלב לשאלות מתרגילי הבית, לפי הפתרון הרשמי ומספור המשוואות שלו. בחרו תרגיל בית ושאלה כדי לפתוח את הפתרון המודרך.</p>
+<div class="how">
+<span><i></i>מצגת שעוברים בה שקף אחר שקף</span>
+<span><i></i>עמודת סיכום שמצטברת בה התוצאות החשובות</span>
+<span><i></i>משימות "נסו בעצמכם" לאורך הדרך</span>
+<span><i></i>שקף אינטראקטיבי בסוף כל פתרון</span>
+</div>
+</div>
+</div></header>
+
+<style>
+section.hw{padding:34px 0 6px}
+.hwh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:22px}
+.hwh h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.01em}
+.hwh h2 small{display:block;font-size:15px;font-weight:700;color:var(--pec);letter-spacing:0;margin-bottom:6px}
+.hwh span{margin-inline-start:auto;background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--mut);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 0 0 2px light-dark(rgb(58 75 214/.35),rgb(158 171 255/.4)),0 24px 44px -20px light-dark(rgb(58 75 214/.55),rgb(0 0 0/.85));outline:none}
+.card:focus-visible{box-shadow:0 0 0 3px var(--chg)}
+.card .fig{margin:10px 10px 0;border-radius:16px;padding:14px;display:grid;place-items:center;background:linear-gradient(135deg,light-dark(rgb(58 75 214/.09),rgb(158 171 255/.08)),light-dark(rgb(13 151 163/.09),rgb(83 211 200/.07)));border:1px solid var(--gb)}
+.card .fig svg{width:100%;max-width:200px;height:auto;display:block}
+.card .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card b{align-self:flex-start;font-size:13px;font-weight:700;color:var(--chg);background:light-dark(rgb(226 85 58/.1),rgb(255 144 119/.12));border-radius:99px;padding:2px 11px}
+.card h3{font-size:20px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:15px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transition:letter-spacing .2s}
+.card:hover .go{letter-spacing:.02em}
+.more{color:var(--mut);font-size:15px;margin:30px 0 56px;text-align:center}
+</style>
+<main class="wrap">
+
+<nav class="jump" aria-label="תרגילי בית"><a href="#hw03">תרגיל 3</a><a href="#hw04">תרגיל 4</a><a href="#hw05">תרגיל 5</a><a href="#hw06">תרגיל 6</a><a href="#hw07">תרגיל 7</a><a href="#hw08">תרגיל 8</a><a href="#hw09">תרגיל 9</a><a href="#hw10">תרגיל 10</a><a href="#hw11">תרגיל 11</a></nav>
+
+<section class="hw" id="hw03">
+<div class="hwh"><h2><small>תרגיל בית 3</small>משפט פוינטינג</h2><span>3 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW03_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='70' y1='12' x2='70' y2='98' stroke='var(--pec)' stroke-width='5'/><line x1='130' y1='12' x2='130' y2='98' stroke='var(--chg)' stroke-width='5'/><g stroke='var(--teal)' stroke-width='2'><line x1='122' y1='35' x2='80' y2='35'/><line x1='122' y1='55' x2='80' y2='55'/><line x1='122' y1='75' x2='80' y2='75'/></g><g fill='var(--teal)'><path d='M78,35l8,-4v8z'/><path d='M78,55l8,-4v8z'/><path d='M78,75l8,-4v8z'/></g></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>קבל לוחות אינסופי</h3><p>השדה של מישור טעון, סופרפוזיציה של שני מישורים, הקשר למתח והאנרגיה האגורה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW03_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='44' fill='var(--teal)' fill-opacity='.12' stroke='var(--pec)' stroke-width='4'/><circle cx='100' cy='55' r='14' fill='var(--chg)' fill-opacity='.5' stroke='var(--chg)' stroke-width='3'/><g fill='none' stroke='var(--teal)' stroke-width='1.5' opacity='.8'><circle cx='100' cy='55' r='22'/><circle cx='100' cy='55' r='31'/></g></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>הספק בכבל קואקסיאלי</h3><p>שטף וקטור פוינטינג דרך חתך הכבל, וההספק הממוצע במחזור.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW03_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='40' fill='var(--chg)' fill-opacity='.22' stroke='var(--chg)' stroke-width='4'/><g stroke='var(--teal)' stroke-width='2'><line x1='100' y1='55' x2='126' y2='55'/><line x1='100' y1='55' x2='82' y2='37'/><line x1='100' y1='55' x2='82' y2='73'/></g><g fill='var(--teal)'><path d='M130,55l-8,-4v8z'/></g></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>פיזור מטען בכדור מוליך</h3><p>דעיכת המטען הנפחי, זרם ומטען משטחי, השדה, והשוואת ההספק המתבזבז לאנרגיה שאבדה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw04">
+<div class="hwh"><h2><small>תרגיל בית 4</small>קוואזיסטטיקה</h2><span>5 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW04_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><path d='M40,30H160L140,48H20Z' fill='var(--chg)' fill-opacity='.3' stroke='var(--chg)' stroke-width='2.5'/><path d='M40,80H160L140,98H20Z' fill='var(--pec)' fill-opacity='.3' stroke='var(--pec)' stroke-width='2.5'/><g stroke='var(--teal)' stroke-width='2'><line x1='60' y1='42' x2='60' y2='84'/><line x1='95' y1='42' x2='95' y2='84'/><line x1='130' y1='42' x2='130' y2='84'/></g><circle cx='30' cy='64' r='8' fill='var(--bg)' stroke='var(--ink)' stroke-width='1.5'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>קבל לוחות בקירוב קוואזי-סטטי</h3><p>שדות מסדר 0, 1 ו-2, הקיבול, תנאי התקפות, וסכימת כל הסדרים לפתרון המדויק.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW04_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><path d='M40,30H160L140,48H20Z' fill='var(--pec)' fill-opacity='.3' stroke='var(--pec)' stroke-width='2.5'/><path d='M40,80H160L140,98H20Z' fill='var(--pec)' fill-opacity='.3' stroke='var(--pec)' stroke-width='2.5'/><path d='M160,30V80L140,98V48Z' fill='var(--pec)' fill-opacity='.45' stroke='var(--pec)' stroke-width='2.5'/><path d='M70,39H130' stroke='var(--chg)' stroke-width='2'/><path d='M126,35l8,4l-8,4z' fill='var(--chg)'/><circle cx='30' cy='64' r='8' fill='var(--bg)' stroke='var(--ink)' stroke-width='1.5'/></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>סליל לוחות בקירוב קוואזי-סטטי</h3><p>שדות מסדר 0 ו-1, ההשראות, התיקון מסדר 2, תנאי התקפות, וסכימת כל הסדרים.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW04_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx='100' cy='60' rx='78' ry='22' fill='none' stroke='var(--pec)' stroke-width='4'/><ellipse cx='100' cy='60' rx='40' ry='11' fill='none' stroke='var(--chg)' stroke-width='4'/><line x1='100' y1='100' x2='100' y2='8' stroke='var(--mut)' stroke-dasharray='4 3'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>שתי טבעות טעונות</h3><p>השדה על הציר מסופרפוזיציה, השדה מסדר 0 כשהמטען מתנודד, והתיקון המגנטי מסדר 1 ליד הציר.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW04_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx='100' cy='55' rx='26' ry='40' fill='var(--pec)' fill-opacity='.15' stroke='var(--pec)' stroke-width='3'/><g fill='none' stroke='var(--chg)' stroke-width='2'><ellipse cx='100' cy='55' rx='16' ry='25'/><ellipse cx='100' cy='55' rx='8' ry='12'/></g><g stroke='var(--teal)' stroke-width='2'><line x1='20' y1='20' x2='60' y2='20'/><line x1='20' y1='90' x2='60' y2='90'/><line x1='140' y1='20' x2='180' y2='20'/><line x1='140' y1='90' x2='180' y2='90'/></g></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>זרמי מערבולת בגליל מוליך</h3><p>השדה החשמלי והזרם מסדר 1, התיקון המגנטי, התיקון מסדר 2, ועומק החדירה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW04_Q5_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x='30' y='22' width='140' height='66' rx='6' fill='var(--pec)' fill-opacity='.12' stroke='var(--pec)' stroke-width='3'/><rect x='30' y='47' width='140' height='16' fill='var(--chg)' fill-opacity='.4' stroke='var(--chg)' stroke-width='2'/><line x1='170' y1='22' x2='170' y2='88' stroke='var(--teal)' stroke-width='5'/><circle cx='22' cy='35' r='7' fill='var(--bg)' stroke='var(--ink)' stroke-width='1.5'/><circle cx='22' cy='75' r='7' fill='var(--bg)' stroke='var(--ink)' stroke-width='1.5'/></svg></div>
+<div class="txt"><b>שאלה 5</b><h3>כבל קואקסיאלי עם מוליך משטחי</h3><p>שדות מסדר 0 ו-1, קיבול, השראות והתנגדות, והמעגל השקול של ההתקן במקרי הקצה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw05">
+<div class="hwh"><h2><small>תרגיל בית 5</small>שיטת השיקופים</h2><span>4 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW05_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='10' y1='80' x2='190' y2='80' stroke='var(--pec)' stroke-width='5'/><line x1='70' y1='80' x2='130' y2='80' stroke='var(--teal)' stroke-width='5'/><line x1='70' y1='74' x2='70' y2='86' stroke='var(--bg)' stroke-width='2'/><line x1='130' y1='74' x2='130' y2='86' stroke='var(--bg)' stroke-width='2'/><circle cx='100' cy='28' r='7' fill='var(--chg)'/><line x1='100' y1='38' x2='100' y2='76' stroke='var(--mut)' stroke-dasharray='3 3'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>מטען נקודתי מעל דסקה במישור מוליך</h3><p>שיטת השיקופים, צפיפות המטען על הדסקה, והזרם בחוט ההארקה כשגובה המטען משתנה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW05_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='40' y1='10' x2='40' y2='100' stroke='var(--pec)' stroke-width='5'/><line x1='120' y1='25' x2='120' y2='85' stroke='var(--chg)' stroke-width='5'/><path d='M44,55C70,20 150,10 150,55C150,100 70,90 44,55Z' fill='none' stroke='var(--teal)' stroke-width='2.5'/><line x1='44' y1='55' x2='190' y2='55' stroke='var(--mut)' stroke-dasharray='3 3'/></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>דסקה טעונה מול מישור מוארק</h3><p>הפוטנציאל על הציר מסופרפוזיציה ושיקוף, משטחים שווי פוטנציאל, והקיבול של מוליך בצורת משטח שווה פוטנציאל.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW05_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='40' y1='95' x2='190' y2='95' stroke='var(--pec)' stroke-width='5'/><line x1='40' y1='95' x2='40' y2='5' stroke='var(--pec)' stroke-width='5'/><circle cx='120' cy='45' r='7' fill='var(--chg)'/><line x1='40' y1='95' x2='120' y2='45' stroke='var(--mut)' stroke-dasharray='3 3'/><path d='M120,45l-14,16' stroke='var(--teal)' stroke-width='2.5'/><path d='M103,64l2,-9l6,6z' fill='var(--teal)'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>מטען ליד שני מישורים ניצבים</h3><p>שלושה מטענים משוקפים, השדה שכל אחד יוצר במקום המטען, והכוח הכולל.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW05_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='40' y1='8' x2='40' y2='102' stroke='var(--pec)' stroke-width='5'/><line x1='160' y1='8' x2='160' y2='102' stroke='var(--pec)' stroke-width='5'/><circle cx='100' cy='55' r='22' fill='var(--chg)' fill-opacity='.25' stroke='var(--chg)' stroke-width='3'/><circle cx='8' cy='55' r='6' fill='var(--pec)' opacity='.5'/><circle cx='192' cy='55' r='6' fill='var(--pec)' opacity='.5'/></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>כדור טעון בין שני מישורים מוארקים</h3><p>שרשרת אינסופית של שיקופים, טור לסירוגין שמתכנס ל-ln 2, והפוטנציאל במרכז הכדור.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw06">
+<div class="hwh"><h2><small>תרגיל בית 6</small>הפרדת משתנים בקואורדינטות קרטזיות</h2><span>6 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW06_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><path d='M40,35H140V100H40Z' fill='var(--pec)' fill-opacity='.08' stroke='var(--pec)' stroke-width='3'/><path d='M40,35L70,12H170L140,35Z' fill='var(--chg)' fill-opacity='.4' stroke='var(--chg)' stroke-width='3'/><path d='M170,12V77L140,100' fill='none' stroke='var(--pec)' stroke-width='3'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>קופסה מלבנית עם דופן במתח</h3><p>בחירת פונקציות בכל ציר, ערכי k בדידים, וטור פורייה כפול לדופן במתח אחיד.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW06_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x='45' y='15' width='110' height='80' fill='var(--teal)' fill-opacity='.08'/><line x1='45' y1='15' x2='155' y2='15' stroke='var(--chg)' stroke-width='5'/><line x1='155' y1='15' x2='155' y2='95' stroke='var(--pec)' stroke-width='4'/><line x1='45' y1='95' x2='155' y2='95' stroke='var(--pec)' stroke-width='4'/><line x1='45' y1='15' x2='45' y2='95' stroke='var(--teal)' stroke-width='4' stroke-dasharray='6 5'/></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>מלבן עם תנאי נוימן בדופן אחת</h3><p>תנאי שפה מעורבים (דיריכלה ונוימן), טור קוסינוסים עם (2n+1), שדה ומטען מושרה על הדפנות.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW06_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true">
+<rect x="55" y="10" width="90" height="90" fill="var(--pec)" fill-opacity=".06" stroke="var(--pec)" stroke-width="4"/>
+<circle cx="100" cy="55" r="12" fill="var(--chg)" fill-opacity=".25"/><circle cx="100" cy="55" r="5" fill="var(--chg)"/><text x="108" y="49" font-size="13" fill="var(--chg)">λ</text></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>תיל טעון במעטפת ריבועית מוארקת</h3><p>פתרון פרטי והומוגני, פירוק לשתי בעיות וטור פורייה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW06_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true">
+<line x1="20" y1="25" x2="160" y2="25" stroke="var(--chg)" stroke-width="4"/><path d="M20,90H160V30" fill="none" stroke="var(--pec)" stroke-width="4"/>
+<line x1="6" y1="25" x2="16" y2="25" stroke="var(--chg)" stroke-width="4" stroke-dasharray="4 3"/><line x1="6" y1="90" x2="16" y2="90" stroke="var(--pec)" stroke-width="4" stroke-dasharray="4 3"/>
+<text x="166" y="29" font-size="13" fill="var(--chg)">V</text></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>קבל חצי-אינסופי</h3><p>קבל לוחות מקבילים ועוד תיקון בגלל הקצה, וקווים שווי פוטנציאל.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW06_Q5_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true">
+<line x1="15" y1="18" x2="185" y2="18" stroke="var(--pec)" stroke-width="4"/><line x1="15" y1="92" x2="185" y2="92" stroke="var(--pec)" stroke-width="4"/>
+<line x1="15" y1="55" x2="185" y2="55" stroke="var(--chg)" stroke-width="1.5"/>
+<g fill="var(--chg)"><ellipse cx="35" cy="55" rx="9" ry="4"/><ellipse cx="70" cy="55" rx="9" ry="4"/><ellipse cx="105" cy="55" rx="9" ry="4"/><ellipse cx="140" cy="55" rx="9" ry="4"/><ellipse cx="175" cy="55" rx="9" ry="4"/></g>
+<rect x="95" y="14" width="18" height="8" fill="#e08a1e"/></svg></div>
+<div class="txt"><b>שאלה 5</b><h3>אלומת אלקטרונים בין שני לוחות מוארקים</h3><p>קירוב קוואזי-סטטי, המטען המושרה על פס, הזרם וההספק בנגד.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW06_Q6_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true">
+<defs><radialGradient id="p1"><stop offset="0" stop-color="#d0432a" stop-opacity=".75"/><stop offset="1" stop-color="#d0432a" stop-opacity="0"/></radialGradient><radialGradient id="n1"><stop offset="0" stop-color="#2f62b8" stop-opacity=".75"/><stop offset="1" stop-color="#2f62b8" stop-opacity="0"/></radialGradient><clipPath id="hc"><rect x="10" y="50" width="180" height="55"/></clipPath></defs>
+<rect x="10" y="50" width="180" height="55" fill="var(--gnd)" fill-opacity=".18"/>
+<g clip-path="url(#hc)"><ellipse cx="30" cy="50" rx="16" ry="13" fill="url(#p1)"/><ellipse cx="70" cy="50" rx="16" ry="13" fill="url(#n1)"/><ellipse cx="110" cy="50" rx="16" ry="13" fill="url(#p1)"/><ellipse cx="150" cy="50" rx="16" ry="13" fill="url(#n1)"/><ellipse cx="190" cy="50" rx="16" ry="13" fill="url(#p1)"/>
+<ellipse cx="30" cy="85" rx="16" ry="13" fill="url(#n1)"/><ellipse cx="70" cy="85" rx="16" ry="13" fill="url(#p1)"/><ellipse cx="110" cy="85" rx="16" ry="13" fill="url(#n1)"/><ellipse cx="150" cy="85" rx="16" ry="13" fill="url(#p1)"/><ellipse cx="190" cy="85" rx="16" ry="13" fill="url(#n1)"/></g>
+<line x1="5" y1="50" x2="195" y2="50" stroke="var(--ink)" stroke-dasharray="5 4"/></svg></div>
+<div class="txt"><b>שאלה 6</b><h3>חומר עם צפיפות מטען נתונה</h3><p>פתרון פרטי בחומר, פתרונות הומוגניים משני צדי הממשק.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw07">
+<div class="hwh"><h2><small>תרגיל בית 7</small>הפרדת משתנים בקואורדינטות גליליות</h2><span>4 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW07_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='45' fill='var(--teal)' fill-opacity='.08' stroke='var(--chg)' stroke-width='4'/><circle cx='100' cy='55' r='18' fill='var(--pec)' fill-opacity='.15' stroke='var(--pec)' stroke-width='4'/><g stroke='var(--mut)' stroke-width='1.5'><line x1='120' y1='55' x2='143' y2='55'/><line x1='86' y1='41' x2='70' y2='25'/><line x1='86' y1='69' x2='70' y2='85'/><line x1='100' y1='35' x2='100' y2='12'/></g></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>שתי קליפות גליליות קונצנטריות</h3><p>הפתרון הטריוויאלי בקואורדינטות גליליות: פוטנציאל לוגריתמי ושדה שדועך כמו 1/r.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW07_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke='var(--mut)' stroke-width='1.6' fill='none'><path d='M10,20C70,20 80,35 100,35S130,20 190,20'/><path d='M10,90C70,90 80,75 100,75S130,90 190,90'/><path d='M10,45C60,45 75,55 78,55'/><path d='M122,55C125,55 140,45 190,45'/><path d='M10,65C60,65 75,55 78,55'/><path d='M122,55C125,55 140,65 190,65'/></g><circle cx='100' cy='55' r='22' fill='var(--pec)' fill-opacity='.25' stroke='var(--pec)' stroke-width='4'/></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>גליל PEC בשדה חיצוני אחיד</h3><p>פתרון לא טריוויאלי עם ν=1, תנאי שפה באינסוף, והעיוות של השדה האחיד סביב הגליל.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW07_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='45' fill='var(--teal)' fill-opacity='.06' stroke='var(--pec)' stroke-width='4'/><circle cx='112' cy='55' r='6' fill='var(--chg)'/><circle cx='88' cy='55' r='6' fill='var(--pec)'/><line x1='90' y1='55' x2='108' y2='55' stroke='var(--ink)' stroke-width='2'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>דיפול דו-ממדי בתוך קליפה גלילית</h3><p>פוטנציאל של תיל, סופרפוזיציה, קירוב שדה רחוק (p·r̂/2πε₀r), ופתרון פרטי + הומוגני בתוך קליפה מוארקת.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW07_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><path d='M55,55A45,45 0 0 1 145,55' fill='none' stroke='var(--chg)' stroke-width='5'/><path d='M55,55A45,45 0 0 0 145,55' fill='none' stroke='var(--pec)' stroke-width='5'/><circle cx='100' cy='55' r='15' fill='var(--gnd)' fill-opacity='.2' stroke='var(--gnd)' stroke-width='3'/></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>קליפה חיצונית מפוצלת לשני חצאים</h3><p>טור פורייה בסינוסים ב-φ, מקדמים רדיאליים שנוח להתאים לתנאי r=a, וסופרפוזיציה לבעיה עם חצי מוארק.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw08">
+<div class="hwh"><h2><small>תרגיל בית 8</small>הפרדת משתנים בקואורדינטות כדוריות</h2><span>2 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW08_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke='var(--teal)' stroke-width='1.6' opacity='.7'><line x1='20' y1='8' x2='20' y2='100'/><line x1='40' y1='8' x2='40' y2='100'/><line x1='160' y1='8' x2='160' y2='100'/><line x1='180' y1='8' x2='180' y2='100'/></g><circle cx='90' cy='55' r='30' fill='var(--pec)' fill-opacity='.22' stroke='var(--pec)' stroke-width='4'/><circle cx='150' cy='55' r='7' fill='var(--chg)'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>כדור PEC נייטרלי: שדה חיצוני ומטען נקודתי</h3><p>סופרפוזיציה של שתי בעיות מוכרות: כדור בשדה אחיד, וכדור נייטרלי ליד מטען נקודתי (שני שיקופים).</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW08_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='40' fill='none' stroke='var(--mut)' stroke-width='2'/><path d='M60,55A40,40 0 0 1 140,55' fill='none' stroke='var(--chg)' stroke-width='5'/><path d='M60,55A40,40 0 0 0 140,55' fill='none' stroke='var(--pec)' stroke-width='5'/><g stroke='var(--teal)' stroke-width='2'><line x1='85' y1='35' x2='85' y2='75'/><line x1='100' y1='30' x2='100' y2='80'/><line x1='115' y1='35' x2='115' y2='75'/></g></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>קליפה כדורית עם מטען η₀cosθ</h3><p>פתרון עם l=1 בשני האזורים, קפיצה בנגזרת הרדיאלית, שדה אחיד בפנים ושדה דיפול בחוץ.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw09">
+<div class="hwh"><h2><small>תרגיל בית 9</small>מגנטוסטטיקה</h2><span>4 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW09_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><g fill='none' stroke='var(--chg)' stroke-width='3'><ellipse cx='100' cy='22' rx='34' ry='7'/><ellipse cx='100' cy='36' rx='34' ry='7'/><ellipse cx='100' cy='50' rx='34' ry='7'/><ellipse cx='100' cy='64' rx='34' ry='7'/><ellipse cx='100' cy='78' rx='34' ry='7'/></g><line x1='30' y1='100' x2='170' y2='100' stroke='var(--pec)' stroke-width='5'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>השדה המגנטי על ציר של סליל</h3><p>צפיפות זרם משטחית שקולה, ביו-סבר על ציר הסליל, סליל אינסופי, ושיקוף סליל מעל מישור PEC.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW09_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><path d='M30,55L170,10A150,150 0 0 1 170,100Z' fill='var(--teal)' fill-opacity='.1' stroke='none'/><line x1='38' y1='52' x2='170' y2='10' stroke='var(--pec)' stroke-width='4'/><line x1='38' y1='58' x2='170' y2='100' stroke='var(--pec)' stroke-width='4'/><path d='M170,10A150,150 0 0 1 170,100' fill='none' stroke='var(--pec)' stroke-width='4'/><circle cx='34' cy='55' r='6' fill='none' stroke='var(--chg)' stroke-width='2.5'/></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>השראות של מבנה בצורת טריז</h3><p>פוטנציאל מגנטי סקלרי עם תנאי נוימן, שדה אחיד, השראות מהשטף, והשדה החשמלי מסדר ראשון שנותן את אותה השראות.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW09_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='40' fill='var(--chg)' fill-opacity='.1' stroke='var(--chg)' stroke-width='4'/><ellipse cx='100' cy='55' rx='40' ry='9' fill='none' stroke='var(--chg)' stroke-width='2' stroke-dasharray='5 4'/><path d='M80,14A22,6 0 1 0 120,14' fill='none' stroke='var(--teal)' stroke-width='2.5'/><line x1='100' y1='100' x2='100' y2='4' stroke='var(--mut)' stroke-dasharray='4 4'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>כדור טעון מסתובב</h3><p>זרם משטחי K=ηv, פוטנציאל מגנטי סקלרי עם l=1, שדה אחיד בפנים ושדה דיפול מגנטי בחוץ.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW09_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1='10' y1='55' x2='190' y2='55' stroke='var(--chg)' stroke-width='3'/><g fill='none' stroke='var(--pec)' stroke-width='2'><path d='M20,55C20,25 70,25 70,55'/><path d='M70,55C70,85 120,85 120,55'/><path d='M120,55C120,25 170,25 170,55'/><path d='M32,55C32,38 58,38 58,55'/><path d='M82,55C82,72 108,72 108,55'/><path d='M132,55C132,38 158,38 158,55'/></g><ellipse cx='95' cy='18' rx='14' ry='4' fill='none' stroke='var(--teal)' stroke-width='2.5'/></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>יריעת זרם מחזורית וטבעת נעה</h3><p>פוטנציאל מגנטי סקלרי מעל ומתחת ליריעה, שטף דרך טבעת קטנה, כא"מ מושרה, אופטימום ב-α, והשפעת ההשראות העצמית.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw10">
+<div class="hwh"><h2><small>תרגיל בית 10</small>פולריזציה</h2><span>4 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW10_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='40' fill='var(--teal)' fill-opacity='.12' stroke='var(--teal)' stroke-width='4'/><g stroke='var(--teal)' stroke-width='2.5'><line x1='85' y1='78' x2='85' y2='34'/><line x1='100' y1='82' x2='100' y2='28'/><line x1='115' y1='78' x2='115' y2='34'/></g><path d='M80,34l5,-8l5,8M95,28l5,-8l5,8M110,34l5,-8l5,8' fill='var(--teal)'/></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>כדור עם קיטוב קבוע</h3><p>מטעני קיטוב משטחיים P₀cosθ, פתרון l=1, שדה אחיד בפנים ושדה דיפול בחוץ, ומומנט הדיפול בשתי דרכים.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW10_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke='var(--teal)' stroke-width='1.6' opacity='.7' fill='none'><path d='M30,105C30,70 70,70 72,55'/><path d='M170,105C170,70 130,70 128,55'/><path d='M30,5C30,40 70,40 72,55'/><path d='M170,5C170,40 130,40 128,55'/></g><circle cx='100' cy='55' r='32' fill='var(--chg)' fill-opacity='.15' stroke='var(--chg)' stroke-width='3'/><g stroke='var(--teal)' stroke-width='2'><line x1='90' y1='30' x2='90' y2='80'/><line x1='110' y1='30' x2='110' y2='80'/></g></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>כדור דיאלקטרי בשדה חיצוני אחיד</h3><p>לפלס בשני האזורים, רציפות D הנורמלי, שדה מוחלש בפנים, והקשר לכדור עם קיטוב קבוע.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW10_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x='10' y='45' width='180' height='20' fill='var(--teal)' fill-opacity='.15' stroke='var(--teal)' stroke-width='2'/><g stroke='var(--teal)' stroke-width='2'><line x1='30' y1='62' x2='30' y2='48'/><line x1='120' y1='48' x2='120' y2='62'/><line x1='75' y1='55' x2='75' y2='55'/><line x1='165' y1='62' x2='165' y2='48'/></g><path d='M10,30C40,10 50,10 75,30S110,50 140,30S170,10 190,30' fill='none' stroke='var(--chg)' stroke-width='2'/><line x1='100' y1='92' x2='140' y2='92' stroke='var(--ink)' stroke-width='2'/><path d='M140,88l8,4l-8,4z' fill='var(--ink)'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>סרט הקלטה אלקטרוסטטי</h3><p>מטעני קיטוב משטחיים על סרט נע, פוטנציאל בשלושה אזורים, שדה מגנטי מסדר ראשון, וגששים חשמלי ומגנטי מעל הסרט.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW10_Q4_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='100' cy='55' r='46' fill='none' stroke='var(--pec)' stroke-width='4'/><circle cx='100' cy='55' r='26' fill='var(--teal)' fill-opacity='.15' stroke='var(--teal)' stroke-width='3'/><line x1='86' y1='67' x2='114' y2='43' stroke='var(--teal)' stroke-width='3'/><path d='M114,43l-9,2l5,5z' fill='var(--teal)'/></svg></div>
+<div class="txt"><b>שאלה 4</b><h3>כדור מקוטב בתוך קליפת PEC</h3><p>פתרון l=1, m=1 עבור קיטוב בכיוון x, סיבוב הפתרון בזווית α, ומטען מושרה על הקליפה.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<section class="hw" id="hw11">
+<div class="hwh"><h2><small>תרגיל בית 11</small>מגנטיזציה</h2><span>3 פתרונות מודרכים</span></div>
+<div class="grid">
+<a class="card" href="EMF_HW11_Q1_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x='10' y='30' width='180' height='50' fill='var(--teal)' fill-opacity='.15' stroke='var(--teal)' stroke-width='2'/><rect x='92' y='30' width='16' height='50' fill='var(--bg)' stroke='var(--chg)' stroke-width='2'/><g stroke='var(--teal)' stroke-width='2'><line x1='35' y1='72' x2='35' y2='40'/><line x1='65' y1='72' x2='65' y2='40'/><line x1='135' y1='72' x2='135' y2='40'/><line x1='165' y1='72' x2='165' y2='40'/></g></svg></div>
+<div class="txt"><b>שאלה 1</b><h3>שכבה ממוגנטת עם חור</h3><p>B=0 בשכבה אינסופית, סופרפוזיציה עם גליל במגנוט הפוך, והחור כדיפול מגנטי: מודל המטענים המגנטיים ומודל זרמי אמפר.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW11_Q2_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><g stroke='var(--teal)' stroke-width='1.6' opacity='.7' fill='none'><path d='M30,5C30,40 82,40 86,55'/><path d='M170,5C170,40 118,40 114,55'/><path d='M30,105C30,70 82,70 86,55'/><path d='M170,105C170,70 118,70 114,55'/></g><circle cx='100' cy='55' r='32' fill='var(--pec)' fill-opacity='.15' stroke='var(--pec)' stroke-width='3'/><g stroke='var(--teal)' stroke-width='2.4'><line x1='90' y1='26' x2='90' y2='84'/><line x1='100' y1='24' x2='100' y2='86'/><line x1='110' y1='26' x2='110' y2='84'/></g></svg></div>
+<div class="txt"><b>שאלה 2</b><h3>כדור מגנטי בשדה חיצוני אחיד</h3><p>פוטנציאל מגנטי סקלרי, רציפות B הנורמלי, דיפול מגנטי שקול, וקיטוביות מגנטית של כדור.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+
+<a class="card" href="EMF_HW11_Q3_guided.html">
+<div class="fig"><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx='90' cy='55' r='36' fill='var(--teal)' fill-opacity='.12' stroke='var(--teal)' stroke-width='3'/><line x1='90' y1='75' x2='90' y2='32' stroke='var(--teal)' stroke-width='3'/><path d='M84,36l6,-9l6,9z' fill='var(--teal)'/><ellipse cx='165' cy='55' rx='5' ry='13' fill='none' stroke='var(--chg)' stroke-width='3'/><path d='M60,100A40,8 0 0 0 120,100' fill='none' stroke='var(--mut)' stroke-width='2'/></svg></div>
+<div class="txt"><b>שאלה 3</b><h3>כדור ממוגנט מסתובב וטבעת</h3><p>מטענים מגנטיים M₀sinθsinφ, פתרון l=1, m=1, סיבוב הפתרון בזמן, והכא"מ בטבעת קטנה ליד הכדור.</p><span class="go">לפתרון המודרך ←</span></div>
+</a>
+</div>
+</section>
+
+<p class="more">פתרונות מודרכים לתרגילי בית נוספים יתווספו כאן בהמשך.</p>
+</main>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

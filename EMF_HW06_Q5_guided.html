@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרון מודרך – שאלה 5: אלומת אלקטרונים בין לוחות</title>
+<meta name="claude:search" content="Guided step-by-step solution in Hebrew, built as a slide deck, for a homework problem on separation of variables: a periodically charged electron beam between two grounded plates, and the current induced in isolated strips of the upper plate. It follows the official solution's steps and equation numbers, keeps a running summary column of key results on the left, and ends with an animated potential map with sliders for plate spacing and a plot of average power.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#14171f,#e8ebf2);--mut:light-dark(#5a6170,#9aa3b5);--pec:light-dark(#2340b8,#8ea0ff);--chg:light-dark(#c8341c,#ff8466);--gnd:light-dark(#6b7385,#8a93a8);--soft:light-dark(#f1f3fa,#182034);--line:light-dark(#d9deea,#2c3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--pec)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+svg{direction:ltr}
+svg text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--soft:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.05));--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+html body{background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+html header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb);box-shadow:var(--sh);position:relative;z-index:3}
+html header b{letter-spacing:-.01em}
+html .bar{height:7px;background:light-dark(rgb(58 72 140/.12),rgb(255 255 255/.08));border-radius:99px}
+html .bar i{background:var(--grad);border-radius:99px;box-shadow:0 0 12px light-dark(rgb(58 75 214/.45),rgb(120 140 255/.5))}
+html header a.home{background:var(--card);border:1px solid var(--gb);border-radius:99px;box-shadow:var(--sh)}
+html header a.home:hover{background:light-dark(#fff,rgb(255 255 255/.12))}
+html .slide{padding:22px clamp(12px,3vw,40px) 34px}
+html .slide>.in{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,42px)}
+html h1{letter-spacing:-.015em}
+html h2{letter-spacing:-.01em;color:var(--pec)}
+html h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--grad);margin-top:12px}
+html .box{background:var(--card);border:1px solid var(--gb);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html .key{border:2px solid transparent;border-radius:18px;background:linear-gradient(light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92)),light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92))) padding-box,var(--grad) border-box;box-shadow:0 10px 28px -16px light-dark(rgb(58 75 214/.55),rgb(80 100 255/.5))}
+html details{background:var(--card);border:1px solid var(--gb);border-inline-start:4px solid var(--chg);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html summary{border-radius:12px}
+html .steps>li::before{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px light-dark(rgb(58 75 214/.7),rgb(0 0 0/.8))}
+html .part{background:var(--grad);color:#fff;border-radius:8px;box-shadow:0 4px 10px -5px rgb(58 75 214/.6)}
+html figure{background:var(--card);border:1px solid var(--gb);border-radius:20px;padding:16px 14px 12px;box-shadow:0 8px 22px -16px light-dark(rgb(36 48 130/.35),rgb(0 0 0/.6))}
+html .opt>*{border-bottom-color:var(--line)}
+html aside{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-inline-start:1px solid var(--gb)}
+html aside h3{color:var(--pec)}
+html .it{background:var(--card);border:1px solid var(--gb);border-inline-start:3px solid light-dark(rgb(58 72 140/.18),rgb(255 255 255/.12));border-radius:14px;box-shadow:0 6px 16px -12px light-dark(rgb(36 48 130/.3),rgb(0 0 0/.6))}
+html .it.new{border-inline-start-color:var(--chg);box-shadow:0 0 0 3px light-dark(rgb(226 85 58/.12),rgb(255 144 119/.12)),0 8px 20px -12px rgb(226 85 58/.45)}
+html footer{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--gb);position:relative;z-index:3}
+html footer button{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:8px 22px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+html footer button.go{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px light-dark(rgb(58 75 214/.7),rgb(80 100 255/.6))}
+html footer button:not(:disabled):hover{transform:translateY(-1px)}
+html .seg{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:3px;gap:2px;box-shadow:var(--sh)}
+html .seg button{border-radius:99px}
+html .seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px rgb(58 75 214/.8)}
+html .play{background:var(--grad);border:0;border-radius:99px;color:#fff;box-shadow:0 10px 24px -10px rgb(58 75 214/.7)}
+html .map{box-shadow:0 16px 36px -20px light-dark(rgb(36 48 130/.55),rgb(0 0 0/.8))}
+html .num{color:var(--pec)}
+html input[type=range]{accent-color:var(--pec)}
+@media(max-width:900px){html aside{background:light-dark(rgb(246 248 255/.9),rgb(14 19 38/.9))}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line)}
+header span{color:var(--mut);font-size:15px}
+header a.home{color:var(--pec);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+header a.home:hover{background:var(--soft)}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pec);transition:width .3s}
+@media(max-width:600px){header span{display:none}}
+</style>
+<header><a class="home" href="index.html">→ כל הפתרונות</a><b>שדות אלקטרומגנטיים</b><span>פתרון מודרך · תרגיל בית 6 · שאלה 5</span><div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:26px clamp(16px,3.5vw,48px) 40px;direction:rtl}
+.in{max-width:940px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.box>b:first-child{color:var(--pec)}
+.key{border:2px solid var(--pec);border-radius:12px;padding:8px 18px;margin:14px 0}
+details{border-inline-start:4px solid var(--chg);background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"נסו בעצמכם · ";color:var(--chg);font-weight:700}
+summary::after{content:"  (לחצו להצגת הפתרון)";color:var(--mut);font-weight:400;font-size:14px}
+details[open] summary::after{content:""}
+details>div{border-top:1px dashed var(--line);padding:10px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:18px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pec);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.part{display:inline-block;background:var(--pec);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-end:6px}
+figure{margin:0;text-align:center}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+</style>
+
+<style>
+aside{border-inline-start:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:18px 16px 30px;font-size:15px;line-height:1.5}
+aside h3{margin:0 0 4px;font-size:17px;color:var(--pec)}
+aside>p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.it{display:none;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;border-inline-start:3px solid var(--line)}
+.it.on{display:block}.it.new{border-inline-start-color:var(--chg)}
+.it b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.it .katex{font-size:1em}.it .katex-display{margin:.3em 0}
+#empty{color:var(--mut);font-size:14px}
+#sumBtn{display:none}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;position:fixed;inset:60px 0 70px 0;z-index:5;border:0;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+ aside.open{display:block}
+ #sumBtn{display:inline-block}
+}
+</style>
+<main>
+<div class="deck" id="deck">
+
+<!-- 0: question -->
+<section class="slide"><div class="in">
+<p style="color:var(--chg);font-weight:700;margin:0 0 8px">פתרון מודרך · הפרדת משתנים בקואורדינטות קרטזיות</p>
+<h1 style="font-size:clamp(30px,4.2vw,46px)">שאלה 5: אלומת אלקטרונים בין שני לוחות מוארקים</h1>
+<p>אלומת אלקטרונים נעה בכיוון \(x\) החיובי במהירות \(u\). האלומה ממודלת כמישור, אינסופי בכיוון \(x\) וברוחב \(l\) בכיוון \(z\), הטעון במטען משטחי בצפיפות \(\eta=\eta_0+\eta_1\cos\big[\tfrac{2\pi}{L}(x-ut)\big]\). אפשר להניח ש-\(l\) גדול מספיק כך שניתן להזניח אפקטי שפה. במרחק \(d\) מעל האלומה ומתחתיה מוצבים שני לוחות PEC אינסופיים ומוארקים (בממדים דומים לאלה של האלומה), מקבילים לאלומה. תחת ההנחה \(u\ll c\) אפשר "להקפיא" את הזמן ולפתור את הבעיה כבעיה סטטית.</p>
+<p><span class="part">א</span>מצאו את הפוטנציאל החשמלי ואת השדה החשמלי בין הלוחות.</p>
+<p><span class="part">ב*</span>מהלוח העליון מבודדים פסי מתכת ברוחב \(W\) ובמחזור \(L\) (כלומר כל קטע באורך \(L\) של הלוח מחולק לשני חלקים: אחד באורך \(W\) והשני באורך \(L-W\)). הפסים מחוברים דרך נגד קטן. מכיוון שההתנגדות קטנה, הניחו שכל לוחות המתכת מוארקים. מצאו את המטען המושרה על הפס, את הזרם דרך הנגד ואת ההספק שמתבזבז בו. אפשר להניח ש-\(W\ll L\) ולקרב את התשובות עד סדר ראשון ב-\(W/L\).</p>
+<div class="two" style="margin-top:10px">
+<figure>
+<svg viewBox="0 0 470 250" style="width:100%;max-width:470px" aria-label="אלומת אלקטרונים בין שני לוחות מוארקים">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker>
+<marker id="ub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chg)"/></marker>
+<marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+<line x1="60" y1="240" x2="60" y2="12" stroke="var(--mut)" marker-end="url(#ar)"/><text x="68" y="20" font-size="17">y</text>
+<line x1="60" y1="128" x2="458" y2="128" stroke="var(--mut)" stroke-dasharray="4 4" marker-end="url(#ar)"/><text x="452" y="148" font-size="17">x</text>
+<line x1="60" y1="48" x2="390" y2="48" stroke="var(--pec)" stroke-width="6"/><line x1="398" y1="48" x2="440" y2="48" stroke="var(--pec)" stroke-width="6" stroke-dasharray="7 7"/>
+<line x1="60" y1="208" x2="390" y2="208" stroke="var(--pec)" stroke-width="6"/><line x1="398" y1="208" x2="440" y2="208" stroke="var(--pec)" stroke-width="6" stroke-dasharray="7 7"/>
+<path d="M200,45V28M188,28h24M193,22h14M198,16h4M200,211v17M188,228h24M193,234h14M198,240h4" stroke="var(--gnd)" stroke-width="2" fill="none"/>
+<style>@keyframes drift{to{transform:translateX(50px)}}.bunch{animation:drift 1.6s linear infinite}</style>
+<clipPath id="bc"><rect x="62" y="110" width="318" height="36"/></clipPath>
+<line x1="62" y1="128" x2="380" y2="128" stroke="var(--chg)" stroke-width="2"/>
+<g clip-path="url(#bc)"><g class="bunch" fill="var(--chg)"><ellipse cx="45" cy="128" rx="12" ry="5"/><ellipse cx="95" cy="128" rx="12" ry="5"/><ellipse cx="145" cy="128" rx="12" ry="5"/><ellipse cx="195" cy="128" rx="12" ry="5"/><ellipse cx="245" cy="128" rx="12" ry="5"/><ellipse cx="295" cy="128" rx="12" ry="5"/><ellipse cx="345" cy="128" rx="12" ry="5"/><ellipse cx="395" cy="128" rx="12" ry="5"/><ellipse cx="445" cy="128" rx="12" ry="5"/></g></g>
+<line x1="300" y1="110" x2="350" y2="110" stroke="var(--chg)" stroke-width="2" marker-end="url(#ub)"/><text x="356" y="114" font-size="17" style="fill:var(--chg)">u</text>
+<line x1="145" y1="104" x2="195" y2="104" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="164" y="98" font-size="16">L</text>
+<line x1="30" y1="52" x2="30" y2="204" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="8" y="134" font-size="16">2d</text>
+<line x1="24" y1="48" x2="56" y2="48" stroke="var(--line)"/><line x1="24" y1="208" x2="56" y2="208" stroke="var(--line)"/>
+</svg>
+<figcaption>(א) אלומת האלקטרונים (אדום) בין שני לוחות מוארקים ב-\(y=\pm d\)</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 470 250" style="width:100%;max-width:470px" aria-label="פסים מבודדים בלוח העליון המחוברים דרך נגד">
+<defs><marker id="dm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker>
+<marker id="ub2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chg)"/></marker></defs>
+<rect x="10" y="100" width="128" height="14" fill="var(--pec)"/>
+<rect x="148" y="100" width="34" height="14" fill="#e08a1e"/>
+<rect x="192" y="100" width="228" height="14" fill="var(--pec)"/>
+<rect x="430" y="100" width="34" height="14" fill="#e08a1e"/>
+<path d="M165,100V60H215l6,-10l10,20l10,-20l10,20l10,-20l10,20l6,-10H310V100" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="165" cy="100" r="3.5" fill="var(--ink)"/><circle cx="310" cy="100" r="3.5" fill="var(--ink)"/>
+<text x="250" y="40" font-size="17">R</text>
+<path d="M60,100V84M48,84h24M53,78h14M58,72h4" stroke="var(--gnd)" stroke-width="2" fill="none"/>
+<line x1="148" y1="132" x2="182" y2="132" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#dm2)" marker-end="url(#dm2)"/><text x="158" y="152" font-size="16">W</text>
+<line x1="148" y1="172" x2="430" y2="172" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#dm2)" marker-end="url(#dm2)"/><text x="284" y="166" font-size="16">L</text>
+<line x1="148" y1="118" x2="148" y2="178" stroke="var(--line)"/><line x1="430" y1="118" x2="430" y2="178" stroke="var(--line)"/>
+<line x1="10" y1="222" x2="464" y2="222" stroke="var(--chg)" stroke-width="2"/>
+<line x1="330" y1="208" x2="380" y2="208" stroke="var(--chg)" stroke-width="2" marker-end="url(#ub2)"/><text x="386" y="212" font-size="17" style="fill:var(--chg)">u</text>
+<text x="14" y="214" font-size="13" style="font-style:normal;fill:var(--chg);font-family:Heebo,sans-serif">האלומה</text>
+</svg>
+<figcaption>(ב) חתך של הלוח העליון: פסים ברוחב \(W\) (כתום) במחזור \(L\), מחוברים דרך נגד \(R\)</figcaption>
+</figure>
+</div>
+</div></section>
+
+<!-- 1: static + problem -->
+<section class="slide"><div class="in">
+<h2>הקירוב הסטטי והבעיה שנפתור</h2>
+<p>צפיפות המטען המשטחי של האלומה היא \(\eta=\eta_0+\eta_1\cos\big[\tfrac{2\pi}{L}(x-ut)\big]\). אם המהירות קטנה יחסית, אפשר "להקפיא" את האלומה ולפתור בעיה סטטית. התנאי לקירוב הסטטי הוא \(u\ll c\), כאשר \(c\) היא מהירות האור.</p>
+<div class="box"><b>מה בעצם עושים כשמקפיאים את הזמן?</b> אנחנו פותרים כאן את הפתרון מסדר 0 בטור הקוואזי-סטטי. אפשר לפתח את השדות לטור לפי הפרמטר הקטן \(u/c\). בסדר 0 משוואות מקסוול הופכות למשוואות של אלקטרוסטטיקה: השדה החשמלי בכל רגע נקבע רק לפי פילוג המטען באותו רגע, כאילו המטען היה סטטי. הזמן נכנס לפתרון רק כפרמטר, דרך \(\tilde t\) בפילוג המטען. האיברים מהסדרים הבאים (למשל השדה המגנטי שיוצר זרם האלומה, והשדה החשמלי שהוא משרה כשהוא משתנה בזמן) קטנים בחזקות של \(u/c\), ולכן אנחנו מזניחים אותם.</div>
+<p>בזמן המוקפא \(\tilde t\) צפיפות המטען היא \(\eta=\eta_0+\eta_1\cos\big[\tfrac{2\pi}{L}(x-u\tilde t)\big]\). צריך לפתור את משוואת לפלס עם תנאי השפה הבאים:</p>
+\[\nabla^2\phi=0\tag{S5.1a}\]
+\[\phi\big|_{y=\pm d}=0\tag{S5.1b}\]
+\[\phi\big|_{y=0^+}=\phi\big|_{y=0^-}\tag{S5.1c}\]
+\[\eta(x)=\varepsilon_0\Big(E_y\big|_{y=0^+}-E_y\big|_{y=0^-}\Big)=-\varepsilon_0\left(\frac{\partial\phi}{\partial y}\Big|_{y=0^+}-\frac{\partial\phi}{\partial y}\Big|_{y=0^-}\right)\tag{S5.1d}\]
+<div class="box"><b>הערה:</b> למעשה אנחנו פותרים את הפוטנציאל בשני תחומים, \(y&gt;0\) ו-\(y&lt;0\), ואז מוצאים את הקבועים בעזרת תנאי השפה ב-\(y=0\). צריך לפתור בשני תחומים, כי משוואת לפלס אינה מוגדרת ב-\(y=0\): הפונקציה אינה הרמונית ב-\(y=0\) בגלל אי-הרציפות של הנגזרת הראשונה שלה.</div>
+</div></section>
+
+<!-- 2: form -->
+<style>
+details.proof{border-inline-start-color:var(--pec)}
+details.proof summary::before{content:"הוכחה · ";color:var(--pec)}
+details.proof summary::after{content:"  (לחצו להצגה)"}
+</style>
+<section class="slide"><div class="in">
+<h2>סעיף א': בחירת צורת הפתרון</h2>
+<p>צורת צפיפות המטען של האלומה:</p>
+\[\eta=\underbrace{\eta_0}_{(*)}+\underbrace{\eta_1\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]}_{(**)}\tag{S5.2}\]
+<p>כדי לקיים את תנאי השפה, הפתרון צריך לכלול:</p>
+<ul>
+<li>איבר לינארי ב-\(y\), שייתן קבוע שמתאים ל-(*).</li>
+<li>פונקציית קוסינוס ב-\(x\) (ולכן פונקציה היפרבולית ב-\(y\)), שמתאימה ל-(**).</li>
+</ul>
+<p>לכן נבחר פתרונות מהצורה:</p>
+<div class="key">\[y&gt;0:\quad \phi^{(1)}=A^{(1)}(y-d)+B^{(1)}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big[\frac{2\pi}{L}(y-d)\Big]\tag{S5.3a}\]
+\[y&lt;0:\quad \phi^{(2)}=A^{(2)}(y+d)+B^{(2)}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big[\frac{2\pi}{L}(y+d)\Big]\tag{S5.3b}\]</div>
+<h3>איך בנינו את הפתרון</h3>
+<ul>
+<li>בחרנו פונקציה לינארית ב-\(y\) והזזנו אותה כך שתקיים בקלות את תנאי השפה על הלוחות.</li>
+<li>בחרנו איבר שהוא קוסינוס ב-\(x\) וסינוס היפרבולי ב-\(y\), ושניהם מוזזים. בחרנו \(|k_x|=|k_y|=k=\frac{2\pi}{L}\), כי זה מתאים לתדירות המרחבית של אלומת האלקטרונים. הזזנו את הפתרון ב-\(u\tilde t\) ב-\(x\), וב-\(\pm d\) ב-\(y\) בתחום העליון והתחתון בהתאמה, כדי לקיים בקלות את תנאי השפה על הלוחות.</li>
+</ul>
+<p>מותר לנו להזיז את הפתרונות, כי הזזת מערכת הקואורדינטות לא משנה את משוואת לפלס:</p>
+<details class="proof"><summary>הזזה של פתרון של משוואת לפלס היא עדיין פתרון</summary><div>
+<p>נניח ש-\(\phi(x,y)\) פתרון של משוואת לפלס:</p>
+\[\Big(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\Big)\phi(x,y)=0\ \Rightarrow\ \phi_{xx}(x,y)+\phi_{yy}(x,y)=0\tag{S5.4}\]
+<p>כאן \(\phi_{xx}(x,y)\) ו-\(\phi_{yy}(x,y)\) הן הנגזרות השניות של \(\phi\) בנקודה \((x,y)\). נזיז את הפתרון ב-\(s_x\) ב-\(x\) וב-\(s_y\) ב-\(y\), ונבדוק אם הפתרון המוזז</p>
+\[\phi'(x,y)=\phi(x-s_x,y-s_y)\tag{S5.5}\]
+<p>מקיים את משוואת לפלס. נתחיל מהנגזרת הראשונה, למשל לפי \(x\), בעזרת כלל השרשרת:</p>
+\[\frac{\partial\phi'}{\partial x}=\frac{\partial\phi'(x,y)}{\partial(x-s_x)}\underbrace{\frac{\partial(x-s_x)}{\partial x}}_{1}=\phi_x(x-s_x,y-s_y)\tag{S5.6}\]
+<p>גזירה פעם שנייה נותנת את אותה תוצאה, ובאופן זהה לפי \(y\):</p>
+\[\frac{\partial^2\phi'}{\partial x^2}=\phi_{xx}(x-s_x,y-s_y)\tag{S5.7}\]
+\[\frac{\partial^2\phi'}{\partial y^2}=\phi_{yy}(x-s_x,y-s_y)\tag{S5.8}\]
+\[\Big(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\Big)\phi'(x,y)=\phi_{xx}(x-s_x,y-s_y)+\phi_{yy}(x-s_x,y-s_y)=0\tag{S5.9}\]
+<p>השוויון ל-0 נכון כי (S5.4) מתקיים בכל נקודה \((x,y)\), ולכן גם בנקודה \((x-s_x,y-s_y)\). כלומר, הפתרון המוזז מקיים גם הוא את משוואת לפלס.</p>
+</div></details>
+</div></section>
+
+<!-- 3: continuity -->
+<section class="slide"><div class="in">
+<h2>סעיף א': רציפות הפוטנציאל ב-\(y=0\)</h2>
+<p>הפתרונות (S5.3) כבר מקיימים את תנאי השפה על הלוחות \(y=\pm d\). נשתמש בתנאי הרציפות של \(\phi\) ב-\(y=0\), \(\phi^{(1)}\big|_{y=0^+}=\phi^{(2)}\big|_{y=0^-}\):</p>
+\[-dA^{(1)}+B^{(1)}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big(-\frac{2\pi}{L}d\Big)=dA^{(2)}+B^{(2)}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big(\frac{2\pi}{L}d\Big)\tag{S5.10}\]
+<details><summary>השוויון צריך להתקיים לכל \(x\). מה אפשר להסיק על הקבועים?</summary><div>
+<p>כיוון שהשוויון צריך להתקיים לכל \(x\), נדרוש שוויון בנפרד בין האיברים החופשיים ובין המקדמים של פונקציית הקוסינוס:</p>
+\[-dA^{(1)}=dA^{(2)},\quad B^{(1)}\sinh\Big(-\frac{2\pi}{L}d\Big)=B^{(2)}\sinh\Big(\frac{2\pi}{L}d\Big)\ \Rightarrow\ A^{(1)}=-A^{(2)},\quad B^{(1)}=-B^{(2)}\tag{S5.11}\]
+</div></details>
+<p>עם \(A\equiv A^{(1)}\) ו-\(B\equiv B^{(1)}\) אפשר לכתוב את הפוטנציאל בצורה מקוצרת לשני התחומים יחד:</p>
+<div class="key">\[\phi=A\big(|y|-d\big)+B\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big[\frac{2\pi}{L}\big(|y|-d\big)\Big]\tag{S5.12}\]</div>
+<p>ברור שהפתרון הזה מקיים את תנאי השפה ב-\(y=\pm d\) ורציף ב-\(y=0\). את הקבועים \(A\) ו-\(B\) נמצא מאי-הרציפות של \(\frac{\partial\phi}{\partial y}\) ב-\(y=0\).</p>
+</div></section>
+
+<!-- 4: jump -->
+<section class="slide"><div class="in">
+<h2>סעיף א': קפיצת הנגזרת ב-\(y=0\)</h2>
+<ol class="steps">
+<li><b>הנגזרת לפי \(y\).</b>
+\[\frac{\partial\phi}{\partial y}=\mathrm{sgn}(y)\cdot\left(A+B\frac{2\pi}{L}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\cosh\Big[\frac{2\pi}{L}\big(|y|-d\big)\Big]\right)\tag{S5.13}\]
+כאן \(\mathrm{sgn}(y)=1\) עבור \(y&gt;0\), \(0\) עבור \(y=0\), ו-\(-1\) עבור \(y&lt;0\).</li>
+<li><b>הקפיצה ב-\(y=0\)</b>, לפי תנאי (S5.1d):
+\[\frac{\partial\phi}{\partial y}\Big|_{y=0^+}-\frac{\partial\phi}{\partial y}\Big|_{y=0^-}=2\left(A+B\frac{2\pi}{L}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\cosh\frac{2\pi d}{L}\right)=-\frac1{\varepsilon_0}\left(\eta_0+\eta_1\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\right)\tag{S5.14}\]</li>
+<li><b>השוואת מקדמים.</b>
+<details><summary>השוו את האיברים החופשיים ואת מקדמי הקוסינוס בשני האגפים ומצאו את \(A\) ו-\(B\).</summary><div>
+\[A=-\frac{\eta_0}{2\varepsilon_0}\tag{S5.15}\]
+\[B=-\frac{\eta_1}{2\varepsilon_0\,\frac{2\pi}{L}\cosh\frac{2\pi d}{L}}\tag{S5.16}\]
+</div></details></li>
+</ol>
+</div></section>
+
+<!-- 5: result -->
+<section class="slide"><div class="in">
+<h2>סעיף א': הפוטנציאל והשדה</h2>
+<p>נציב את \(A\) ו-\(B\) ב-(S5.12):</p>
+<div class="key">\[\phi=-\frac1{2\varepsilon_0}\left\{\eta_0\big(|y|-d\big)+\frac{\eta_1}{\frac{2\pi}{L}\cosh\frac{2\pi d}{L}}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big[\frac{2\pi}{L}\big(|y|-d\big)\Big]\right\}\tag{S5.17}\]</div>
+<p>השדה החשמלי מתקבל מ-\(\mathbf E=-\nabla\phi\):</p>
+<div class="key">\[\begin{aligned}\mathbf E=-\nabla\phi=\;&\hat{\mathbf y}\,\mathrm{sgn}(y)\frac1{2\varepsilon_0}\left\{\eta_0+\frac{\eta_1}{\cosh\frac{2\pi d}{L}}\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\cosh\Big[\frac{2\pi}{L}\big(|y|-d\big)\Big]\right\}\\&-\hat{\mathbf x}\,\frac{\eta_1}{2\varepsilon_0}\frac1{\cosh\frac{2\pi d}{L}}\sin\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]\sinh\Big[\frac{2\pi}{L}\big(|y|-d\big)\Big]\end{aligned}\tag{S5.18}\]</div>
+</div></section>
+
+<!-- 6: B charge -->
+<section class="slide"><div class="in">
+<h2>סעיף ב': המטען המושרה על הפס</h2>
+<p>בקירוב הקוואזי-סטטי, צפיפות המטען המשטחי על הלוח העליון היא:</p>
+\[\eta=-\varepsilon_0E_y\Big|_{y=d}=\varepsilon_0\frac{\partial\phi}{\partial y}\Big|_{y=d}\tag{S5.19}\]
+<p>המטען הכולל על הפס מתקבל מאינטגרציה על שטח הפס (רוחב \(W\) ב-\(x\), ואורך \(l\) ב-\(z\)):</p>
+\[\begin{aligned}Q&=\int\eta\,ds=l\int_0^W\varepsilon_0\frac{\partial\phi}{\partial y}\Big|_{y=d}dx=-\frac{\eta_0lW}2-\frac{\eta_1l}{2\cosh\frac{2\pi d}{L}}\int_0^W\cos\Big[\frac{2\pi}{L}(x-u\tilde t)\Big]dx\\
+&=-\frac{\eta_0lW}2-\frac{\eta_1l}{2\cosh\frac{2\pi d}{L}}\frac{L}{2\pi}\left[\sin\Big(\frac{2\pi}{L}(W-u\tilde t)\Big)-\sin\Big(-\frac{2\pi}{L}u\tilde t\Big)\right]\\
+&=-\frac{\eta_0lW}2-\frac{\eta_1l}{2\cosh\frac{2\pi d}{L}}\frac{L}{2\pi}\Big[\underbrace{\sin\frac{2\pi W}{L}}_{\approx\frac{2\pi}{L}W}\cos\frac{2\pi u\tilde t}{L}-\underbrace{\cos\frac{2\pi W}{L}}_{\approx1}\sin\frac{2\pi u\tilde t}{L}+\sin\frac{2\pi u\tilde t}{L}\Big]\end{aligned}\]
+<p>בקירוב מסדר ראשון ב-\(W/L\), ועם \(\omega\equiv\frac{2\pi u}{L}\):</p>
+<div class="key">\[Q=-\frac{\eta_0lW}2-\frac{\eta_1lW}{2\cosh\frac{2\pi d}{L}}\cos(\omega\tilde t)\tag{S5.20}\]</div>
+</div></section>
+
+<!-- 7: B current & power -->
+<section class="slide"><div class="in">
+<h2>סעיף ב': הזרם וההספק</h2>
+<p>את הזרם מקבלים מחוק שימור המטען (אפשר להשתמש, למשל, במעטפת שמקיפה את הפס ולהפעיל עליה את חוק שימור המטען):</p>
+<div class="key">\[I=-\frac{dQ}{dt}=-\frac{\omega\eta_1lW}{2\cosh\frac{2\pi d}{L}}\sin(\omega t)\tag{S5.21}\]</div>
+<p>וההספק הממוצע שמתבזבז בנגד:</p>
+<div class="key">\[\langle P\rangle=\frac12I_{peak}^2R=\frac12R\left(\frac{\omega\eta_1lW}{2\cosh\frac{2\pi d}{L}}\right)^2\underset{\frac{2\pi d}{L}\gg1}{\approx}\frac12R\,(\omega\eta_1lW)^2e^{-\frac{4\pi d}{L}}\tag{S5.22}\]</div>
+<div class="box"><b>מסקנה:</b> ההספק הממוצע \(\langle P\rangle\) דועך אקספוננציאלית עבור \(d\) גדול (\(d&gt;L\)), ולכן מומלץ להשתמש ב-\(d\sim L\). מכיוון ש-\(L\ll\lambda\), רואים את הקושי בייצור מוליכי גל לגלים מילימטריים.</div>
+</div></section>
+
+<!-- 8: interactive -->
+<style>
+.map{position:relative;width:100%;max-width:560px;margin:0 auto;border-top:5px solid var(--pec);border-bottom:5px solid var(--pec)}
+.map canvas{width:100%;height:100%;display:block}
+.map .strip{position:absolute;top:-5px;left:0;width:2.5%;height:5px;background:#e08a1e}
+.map .beam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--chg);opacity:.85}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{width:min(200px,100%);accent-color:var(--pec);height:44px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pec);font-size:19px}
+.play{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--pec);background:var(--pec);color:var(--bg);cursor:pointer}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);direction:ltr;justify-content:center;margin-top:8px}
+.scale b{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start;margin-top:18px}
+</style>
+<section class="slide"><div class="in">
+<h2>לראות את הפתרון</h2>
+<p>המפה מציגה את הפוטנציאל (S5.17) בין הלוחות לאורך שני מחזורים (\(0\le x\le2L\)), והקווים השחורים הם קווים שווי פוטנציאל. כפתור ההפעלה מזיז את האלומה בזמן. הפס הכתום על הלוח העליון הוא הפס מסעיף ב' (\(W=0.05L\)). הצבעים מנורמלים לערך המקסימלי של \(|\phi|\).</p>
+<div class="ctl">
+<label for="dIn">\(d/L\): <span class="num" id="dOut">0.25</span><input type="range" id="dIn" min="0.05" max="1" step="0.01" value="0.25"></label>
+<label for="rIn">\(\eta_0/\eta_1\): <span class="num" id="rOut">0</span><input type="range" id="rIn" min="0" max="2" step="0.1" value="0"></label>
+<button class="play" id="play" aria-pressed="false">▶ הפעלה</button>
+</div>
+<div class="map" id="map"><canvas id="cv" aria-label="מפת צבע של הפוטנציאל בין הלוחות"></canvas><div class="beam"></div><div class="strip"></div></div>
+<div class="scale">\(-|\phi|_{max}\)<b></b>\(+|\phi|_{max}\)</div>
+<div class="lab">
+<div>
+<h3 style="margin-top:0">ההספק הממוצע כפונקציה של \(d/L\)</h3>
+<svg id="pplot" style="width:100%;height:230px" aria-label="ההספק הממוצע כפונקציה של d חלקי L"></svg>
+<p style="font-size:15px;color:var(--mut);margin:4px 0"><span style="color:var(--pec)">━</span> הביטוי המדויק (S5.22) &nbsp; <span style="color:var(--chg)">┅</span> הקירוב \(e^{-4\pi d/L}\) &nbsp; (מנורמל ל-\(\langle P\rangle\) עבור \(d\to0\))</p>
+</div>
+<div>
+<p>משרעת החלק המחזורי של המטען המושרה על הלוח העליון, ביחס ל-\(d\to0\):</p>
+<p>\(1/\cosh(2\pi d/L)=\) <span class="num" id="amp"></span></p>
+<p>ההספק הממוצע בנגד, ביחס ל-\(d\to0\):</p>
+<p>\(1/\cosh^2(2\pi d/L)=\) <span class="num" id="pw"></span></p>
+<ul>
+<li>ליד האלומה הקווים שווי הפוטנציאל עוקבים אחרי המחזוריות שלה, וליד הלוחות החלק המחזורי דועך.</li>
+<li>ככל ש-\(d/L\) גדל, הלוחות "רואים" פחות את החלק המחזורי של המטען, ולכן הזרם וההספק בנגד קטנים.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+</div>
+
+<aside id="aside" aria-label="סיכום ביניים">
+<h3>מה יש לנו עד כה</h3>
+<p>התוצאות החשובות מהשלבים הקודמים</p>
+<div id="empty">כאן יצטברו התוצאות החשובות ככל שנתקדם בפתרון.</div>
+<div class="it" data-from="1"><b>הבעיה</b>אלומה ב-\(y=0\), לוחות מוארקים ב-\(y=\pm d\):\[\eta=\eta_0+\eta_1\cos\Big[\tfrac{2\pi}{L}(x-ut)\Big]\]\(u\ll c\): מקפיאים את הזמן ב-\(\tilde t\).</div>
+<div class="it" data-from="2"><b>המשוואה ותנאי השפה (S5.1)</b>\[\nabla^2\phi=0\ \ (y\neq0),\qquad\phi\big|_{y=\pm d}=0\]\(\phi\) רציף ב-\(y=0\), וקפיצת הנגזרת:\[\frac{\partial\phi}{\partial y}\Big|_{0^+}-\frac{\partial\phi}{\partial y}\Big|_{0^-}=-\frac{\eta}{\varepsilon_0}\]</div>
+<div class="it" data-from="3"><b>צורת הפתרון (S5.3)</b>\[\phi^{(1,2)}=A^{(1,2)}(y\mp d)\]\[\quad+B^{(1,2)}\cos\big[k(x-u\tilde t)\big]\sinh\big[k(y\mp d)\big]\]\(k=2\pi/L\)</div>
+<div class="it" data-from="4"><b>אחרי רציפות (S5.12)</b>\[\phi=A(|y|-d)\]\[\quad+B\cos\big[k(x-u\tilde t)\big]\sinh\big[k(|y|-d)\big]\]</div>
+<div class="it" data-from="5"><b>הקבועים (S5.15, S5.16)</b>\[A=-\frac{\eta_0}{2\varepsilon_0},\qquad B=-\frac{\eta_1}{2\varepsilon_0k\cosh kd}\]</div>
+<div class="it" data-from="6"><b>הפוטנציאל (S5.17)</b>\[\phi=-\frac1{2\varepsilon_0}\Big\{\eta_0(|y|-d)\]\[+\frac{\eta_1\cos[k(x-u\tilde t)]\sinh[k(|y|-d)]}{k\cosh kd}\Big\}\]</div>
+<div class="it" data-from="7"><b>המטען על הפס (S5.20)</b>\[Q=-\frac{\eta_0lW}2-\frac{\eta_1lW}{2\cosh kd}\cos\omega\tilde t\]\(\omega=2\pi u/L\)</div>
+<div class="it" data-from="8"><b>הזרם וההספק (S5.21, S5.22)</b>\[I=-\frac{\omega\eta_1lW}{2\cosh kd}\sin\omega t\]\[\langle P\rangle=\frac12R\Big(\frac{\omega\eta_1lW}{2\cosh kd}\Big)^2\]</div>
+</aside>
+</main>
+
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line)}
+footer button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+footer button.go{background:var(--pec);color:var(--bg);border-color:var(--pec)}
+footer button:disabled{opacity:.4;cursor:default}
+footer div{display:flex;align-items:center;gap:12px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+<footer><button id="prev">→ הקודם</button><div><span id="cnt" dir="ltr">1 / 9</span><button id="sumBtn" aria-controls="aside">סיכום ביניים</button></div><button id="next" class="go">הבא ←</button></footer>
+
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')],prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const items=[...document.querySelectorAll('.it')],empty=document.getElementById('empty'),aside=document.getElementById('aside');
+let cur=0;
+const show=i=>{cur=i;prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i==0;nx.disabled=i==S.length-1;
+ let any=false;items.forEach(e=>{const f=+e.dataset.from;e.classList.toggle('on',f<=i);e.classList.toggle('new',f==i);any||=f<=i});
+ empty.style.display=any?'none':'block';const nw=items.find(e=>+e.dataset.from==i);if(nw)nw.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});show(i)};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.getElementById('sumBtn').onclick=()=>aside.classList.toggle('open');
+aside.onclick=e=>{if(e.target==aside&&matchMedia('(max-width:900px)').matches)aside.classList.remove('open')};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&S.indexOf(e.target)!=cur)show(S.indexOf(e.target))},{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
+ if(e.key=='ArrowLeft'||e.key=='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key=='Escape')aside.classList.remove('open')});
+
+/* ---- interactive: L=1, eta in units of eta1, phi in units of eta1*L/eps0 ---- */
+const TP=2*Math.PI,GX=400;
+const stops=[[-1,[33,102,172]],[-.5,[146,197,222]],[0,[247,247,247]],[.5,[244,165,130]],[1,[178,24,43]]];
+const cmap=v=>{v=Math.max(-1,Math.min(1,v));for(let s=1;s<stops.length;s++)if(v<=stops[s][0]){const[a0,c0]=stops[s-1],[a1,c1]=stops[s],t=(v-a0)/(a1-a0);return c0.map((c,q)=>c+(c1[q]-c)*t)}return stops[4][1]};
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),map=document.getElementById('map');
+const dIn=document.getElementById('dIn'),rIn=document.getElementById('rIn'),dOut=document.getElementById('dOut'),rOut=document.getElementById('rOut'),amp=document.getElementById('amp'),pw=document.getElementById('pw'),pb=document.getElementById('play'),pp=document.getElementById('pplot');
+let d,r,GY,img,lin,shp,vmax,s=0,run=false,raf=0;
+function setup(){d=+dIn.value;r=+rIn.value;dOut.textContent=d.toFixed(2);rOut.textContent=r.toFixed(1);
+ GY=Math.max(16,Math.round(GX*d));cv.width=GX;cv.height=GY;img=cx.createImageData(GX,GY);map.style.aspectRatio=(1/d).toFixed(4);
+ const c=1/(TP*Math.cosh(TP*d));lin=new Float64Array(GY);shp=new Float64Array(GY);
+ for(let j=0;j<GY;j++){const y=d-2*d*(j+.5)/GY,u=Math.abs(y)-d;lin[j]=-.5*r*u;shp[j]=-.5*c*Math.sinh(TP*u)}
+ vmax=0;for(let j=0;j<GY;j++)vmax=Math.max(vmax,Math.abs(lin[j])+Math.abs(shp[j]));vmax=vmax||1;
+ const ch=Math.cosh(TP*d);amp.textContent=(1/ch).toFixed(4);pw.textContent=(1/ch/ch).toPrecision(3);
+ drawP();drawMap()}
+function drawMap(){
+ const C=new Float64Array(GX);for(let i=0;i<GX;i++)C[i]=Math.cos(TP*(2*(i+.5)/GX-s));
+ const V=new Float64Array(GX*GY);for(let j=0;j<GY;j++)for(let i=0;i<GX;i++)V[j*GX+i]=(lin[j]+shp[j]*C[i])/vmax;
+ const dd=img.data,lv=v=>Math.floor(v/.1+1e-9);
+ for(let p=0;p<GX*GY;p++){const v=V[p];let c=cmap(v);const i=p%GX,j=(p/GX)|0;
+  const a=lv(v),rr=i<GX-1?lv(V[p+1]):a,b=j<GY-1?lv(V[p+GX]):a;
+  if(a!==rr||a!==b)c=[40,40,48];
+  dd[4*p]=c[0];dd[4*p+1]=c[1];dd[4*p+2]=c[2];dd[4*p+3]=255}
+ cx.putImageData(img,0,0)}
+function drawP(){
+ const W=pp.clientWidth||400,H=pp.clientHeight||230,l=50,rt=12,t=12,b=34,lo=-6,hi=.3;
+ const X=x=>l+x*(W-l-rt),Y=v=>t+(hi-Math.log10(v))/(hi-lo)*(H-t-b);
+ let o='';
+ for(let e=0;e>=-6;e-=2)o+=`<line x1="${l}" x2="${W-rt}" y1="${Y(10**e)}" y2="${Y(10**e)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(10**e)+4}" text-anchor="end" font-size="12" style="font-style:normal">10${e?'<tspan dy="-6" font-size="9">'+e+'</tspan>':'<tspan dy="-6" font-size="9">0</tspan>'}</text>`;
+ for(const x of[0,.25,.5,.75,1])o+=`<text x="${X(x)}" y="${H-10}" text-anchor="middle" font-size="12" style="font-style:normal">${x}</text>`;
+ o+=`<text x="${W-rt}" y="${H-22}" text-anchor="end" font-size="13">d/L</text>`;
+ const path=(fn,dash,col,w)=>{let q='';for(let k=0;k<=300;k++){const x=k/300;q+=(k?'L':'M')+X(x).toFixed(1)+','+Math.max(t,Y(fn(x))).toFixed(1)}return `<path d="${q}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''}/>`};
+ o+=path(x=>4*Math.exp(-2*TP*x),1,'var(--chg)',2)+path(x=>1/Math.cosh(TP*x)**2,0,'var(--pec)',2.5);
+ const pv=1/Math.cosh(TP*d)**2;o+=`<circle cx="${X(d)}" cy="${Y(pv)}" r="6" fill="var(--pec)" stroke="var(--bg)" stroke-width="2"/>`;
+ pp.setAttribute('viewBox',`0 0 ${W} ${H}`);pp.innerHTML=o}
+const tick=()=>{s=(s+.006)%1;drawMap();raf=run?requestAnimationFrame(tick):0};
+const setRun=v=>{run=v;pb.textContent=run?'❚❚ עצירה':'▶ הפעלה';pb.setAttribute('aria-pressed',run);if(run&&!raf)raf=requestAnimationFrame(tick)};
+pb.onclick=()=>setRun(!run);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)pb.title='תנועה מופחתת: לחצו כדי להפעיל';
+dIn.addEventListener('input',setup);rIn.addEventListener('input',setup);
+const ro=new ResizeObserver(drawP);ro.observe(pp);
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({i:cur,d:+dIn.value,r:+rIn.value,open:[...document.querySelectorAll('details')].map(x=>x.open)}));
+const start=st=>{if(st?.d)dIn.value=st.d;if(st?.r!=null)rIn.value=st.r;
+ (st?.open||[]).forEach((o,k)=>{const el=document.querySelectorAll('details')[k];if(el)el.open=o});
+ setup();show(0);go(st?.i|0,false)};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

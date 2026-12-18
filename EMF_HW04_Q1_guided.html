@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרון מודרך – תרגיל בית 4, שאלה 1: קבל לוחות בקירוב קוואזי-סטטי</title>
+<meta name="claude:search" content="Guided step-by-step solution in Hebrew, built as a slide deck, for a homework problem on a parallel-plate capacitor driven by an AC source, solved order by order in the quasistatic expansion: zeroth-order fields, first-order magnetic field and capacitance, second-order correction and validity condition, and the summed series. It keeps a running summary column and ends with an interactive plot comparing partial sums of the quasistatic series with the exact transmission-line solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#14171f,#e8ebf2);--mut:light-dark(#5a6170,#9aa3b5);--pec:light-dark(#2340b8,#8ea0ff);--chg:light-dark(#c8341c,#ff8466);--gnd:light-dark(#6b7385,#8a93a8);--soft:light-dark(#f1f3fa,#182034);--line:light-dark(#d9deea,#2c3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--pec)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+svg{direction:ltr}
+svg text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--soft:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.05));--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+html body{background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+html header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb);box-shadow:var(--sh);position:relative;z-index:3}
+html header b{letter-spacing:-.01em}
+html .bar{height:7px;background:light-dark(rgb(58 72 140/.12),rgb(255 255 255/.08));border-radius:99px}
+html .bar i{background:var(--grad);border-radius:99px;box-shadow:0 0 12px light-dark(rgb(58 75 214/.45),rgb(120 140 255/.5))}
+html header a.home{background:var(--card);border:1px solid var(--gb);border-radius:99px;box-shadow:var(--sh)}
+html header a.home:hover{background:light-dark(#fff,rgb(255 255 255/.12))}
+html .slide{padding:22px clamp(12px,3vw,40px) 34px}
+html .slide>.in{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,42px)}
+html h1{letter-spacing:-.015em}
+html h2{letter-spacing:-.01em;color:var(--pec)}
+html h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--grad);margin-top:12px}
+html .box{background:var(--card);border:1px solid var(--gb);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html .key{border:2px solid transparent;border-radius:18px;background:linear-gradient(light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92)),light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92))) padding-box,var(--grad) border-box;box-shadow:0 10px 28px -16px light-dark(rgb(58 75 214/.55),rgb(80 100 255/.5))}
+html details{background:var(--card);border:1px solid var(--gb);border-inline-start:4px solid var(--chg);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html summary{border-radius:12px}
+html .steps>li::before{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px light-dark(rgb(58 75 214/.7),rgb(0 0 0/.8))}
+html .part{background:var(--grad);color:#fff;border-radius:8px;box-shadow:0 4px 10px -5px rgb(58 75 214/.6)}
+html figure{background:var(--card);border:1px solid var(--gb);border-radius:20px;padding:16px 14px 12px;box-shadow:0 8px 22px -16px light-dark(rgb(36 48 130/.35),rgb(0 0 0/.6))}
+html .opt>*{border-bottom-color:var(--line)}
+html aside{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-inline-start:1px solid var(--gb)}
+html aside h3{color:var(--pec)}
+html .it{background:var(--card);border:1px solid var(--gb);border-inline-start:3px solid light-dark(rgb(58 72 140/.18),rgb(255 255 255/.12));border-radius:14px;box-shadow:0 6px 16px -12px light-dark(rgb(36 48 130/.3),rgb(0 0 0/.6))}
+html .it.new{border-inline-start-color:var(--chg);box-shadow:0 0 0 3px light-dark(rgb(226 85 58/.12),rgb(255 144 119/.12)),0 8px 20px -12px rgb(226 85 58/.45)}
+html footer{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--gb);position:relative;z-index:3}
+html footer button{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:8px 22px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+html footer button.go{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px light-dark(rgb(58 75 214/.7),rgb(80 100 255/.6))}
+html footer button:not(:disabled):hover{transform:translateY(-1px)}
+html .seg{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:3px;gap:2px;box-shadow:var(--sh)}
+html .seg button{border-radius:99px}
+html .seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px rgb(58 75 214/.8)}
+html .play{background:var(--grad);border:0;border-radius:99px;color:#fff;box-shadow:0 10px 24px -10px rgb(58 75 214/.7)}
+html .map{box-shadow:0 16px 36px -20px light-dark(rgb(36 48 130/.55),rgb(0 0 0/.8))}
+html .num{color:var(--pec)}
+html input[type=range]{accent-color:var(--pec)}
+@media(max-width:900px){html aside{background:light-dark(rgb(246 248 255/.9),rgb(14 19 38/.9))}}
+</style>
+<style>
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.map{position:relative;width:100%;max-width:460px;margin:0 auto}
+.map canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{width:min(200px,100%);accent-color:var(--pec);height:44px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pec);font-size:19px;direction:ltr;unicode-bidi:isolate}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pec);color:#fff}
+.play{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:0;cursor:pointer}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);direction:ltr;justify-content:center;margin-top:8px}
+.scale b{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+.scale.seq b{background:linear-gradient(90deg,#f7f7f7,#fddbc7,#f4a582,#d6604d,#b2182b)}
+.legend{font-size:15px;color:var(--mut);margin:4px 0}
+details.proof{border-inline-start-color:var(--pec)!important}
+details.proof summary::before{content:"הוכחה · ";color:var(--pec)}
+details.proof summary::after{content:"  (לחצו להצגה)"}
+details.more summary::before{content:"פירוט · ";color:var(--pec)}
+details.more summary::after{content:"  (לחצו להצגה)"}
+details.more{border-inline-start-color:var(--pec)!important}
+.fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+table.t{border-collapse:collapse;margin:10px 0}table.t td,table.t th{padding:6px 12px;border-bottom:1px solid var(--line);text-align:start}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line)}
+header span{color:var(--mut);font-size:15px}
+header a.home{color:var(--pec);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+header a.home:hover{background:var(--soft)}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pec);transition:width .3s}
+@media(max-width:600px){header span{display:none}}
+</style>
+<header><a class="home" href="index.html">→ כל הפתרונות</a><b>שדות אלקטרומגנטיים</b><span>פתרון מודרך · תרגיל בית 4 · שאלה 1</span><div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:26px clamp(16px,3.5vw,48px) 40px;direction:rtl}
+.in{max-width:940px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.box>b:first-child{color:var(--pec)}
+.key{border:2px solid var(--pec);border-radius:12px;padding:8px 18px;margin:14px 0}
+details{border-inline-start:4px solid var(--chg);background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"נסו בעצמכם · ";color:var(--chg);font-weight:700}
+summary::after{content:"  (לחצו להצגת הפתרון)";color:var(--mut);font-weight:400;font-size:14px}
+details[open] summary::after{content:""}
+details>div{border-top:1px dashed var(--line);padding:10px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:18px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pec);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.part{display:inline-block;background:var(--pec);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-end:6px}
+figure{margin:0;text-align:center}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+</style>
+
+<style>
+aside{border-inline-start:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:18px 16px 30px;font-size:15px;line-height:1.5}
+aside h3{margin:0 0 4px;font-size:17px;color:var(--pec)}
+aside>p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.it{display:none;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;border-inline-start:3px solid var(--line)}
+.it.on{display:block}.it.new{border-inline-start-color:var(--chg)}
+.it b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.it .katex{font-size:1em}.it .katex-display{margin:.3em 0}
+#empty{color:var(--mut);font-size:14px}
+#sumBtn{display:none}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;position:fixed;inset:60px 0 70px 0;z-index:5;border:0;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+ aside.open{display:block}
+ #sumBtn{display:inline-block}
+}
+</style>
+<main>
+<div class="deck" id="deck">
+<style>table.ord{border-collapse:collapse;font-size:15px;margin:8px 0;width:100%}table.ord td,table.ord th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}table.ord th{color:var(--mut);font-weight:500}</style>
+<section class="slide"><div class="in">
+<p style="color:var(--chg);font-weight:700;margin:0 0 8px">פתרון מודרך · קוואזיסטטיקה</p>
+<h1 style="font-size:clamp(30px,4.2vw,46px)">שאלה 1: קבל לוחות בקירוב קוואזי-סטטי</h1>
+<div class="two"><div>
+<p>קבל לוחות עשוי משני לוחות PEC דקים ומקבילים, במרחק \(d\) זה מזה. האורך \(l\) והרוחב \(w\) של הלוחות גדולים בהרבה מהמרחק ביניהם, \(l,w\gg d\). מקור מתח אחיד מחובר בין הלוחות לאורך הקו \(z=-l\), ומקיים ביניהם את המתח \(V(t)=V_0\cos\omega t\). אפשר להניח שהשדות מעל הלוח העליון (\(x&gt;d\)) ומתחת ללוח התחתון (\(x&lt;0\)) הם אפס.</p>
+<p><span class="part">א</span>מצאו את השדות מסדר 0 בין הלוחות: (א.1) את \(\mathbf E^{(0)}\) ואת \(\eta^{(0)}\); (א.2) את \(\mathbf H^{(0)}\) ואת \(\mathbf K^{(0)}\).</p>
+<p><span class="part">ב</span>מצאו את השדה המגנטי מסדר 1, \(\mathbf H^{(1)}\), ואת צפיפות הזרם המשטחית מסדר 1, \(\mathbf K^{(1)}\).</p>
+<p><span class="part">ג</span>מצאו את הקיבול של המבנה עד תיקונים מסדר 1.</p>
+<p><span class="part">ד</span>(ד.1) מצאו את התיקון מסדר 2 לשדה החשמלי. (ד.2) מצאו את התנאי לתקפות הפתרון הקוואזי-סטטי.</p>
+<p><span class="part">ה**</span>מצאו את התיקונים מסדר 3 לשדות, והסיקו את התיקונים מסדר \(n\). סכמו את כל התיקונים ומצאו לאיזה שדה הפתרון מתכנס.</p>
+</div>
+<figure>
+<svg viewBox="0 0 440 280" style="width:100%;max-width:440px" aria-label="קבל לוחות עם מקור מתח לאורך z=-l">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>
+<line x1="300" y1="200" x2="425" y2="200" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="418" y="222" font-size="17">z</text>
+<line x1="300" y1="200" x2="300" y2="22" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="308" y="28" font-size="17">x</text>
+<line x1="300" y1="200" x2="214" y2="262" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="204" y="272" font-size="17">y</text>
+<path d="M80,200H300L245,240H25Z" fill="var(--pec)" fill-opacity=".28" stroke="var(--pec)" stroke-width="2.5"/>
+<g stroke="var(--ink)" stroke-width="1.3"><line x1="80" y1="200" x2="80" y2="120"/><line x1="52" y1="220" x2="52" y2="140"/><line x1="25" y1="240" x2="25" y2="160"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"><circle cx="80" cy="160" r="11"/><circle cx="52" cy="180" r="11"/><circle cx="25" cy="200" r="11"/></g>
+<g font-size="10" style="font-style:normal"><text x="71" y="164">V(t)</text><text x="43" y="184">V(t)</text><text x="16" y="204">V(t)</text></g>
+<path d="M80,120H300L245,160H25Z" fill="var(--chg)" fill-opacity=".22" stroke="var(--chg)" stroke-width="2.5"/>
+<text x="306" y="124" font-size="15">x = d</text><text x="92" y="150" font-size="15">z = −l</text><text x="250" y="258" font-size="15">y = w</text>
+</svg>
+<figcaption>קבל לוחות: הלוחות ב-\(x=0\) וב-\(x=d\), והמקור מחובר לאורך הקו \(z=-l\)</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף א.1: השדה החשמלי מסדר 0</h2>
+<p>הלוחות קרובים מאוד זה לזה ביחס לממדים שלהם, ולכן אפשר להזניח אפקטי שפה (להתייחס ללוחות כאילו הם אינסופיים בנקודות מסוימות לאורך הפתרון).</p>
+<ol class="steps">
+<li><b>בעיה סטטית.</b> עבור השדות מסדר 0 פותרים בעיה סטטית: \(t\) הוא רק פרמטר, ומקור המתח קבוע בזמן (החלק \(\cos\omega t\) של המתח הוא פשוט קבוע). לכן המתח אחיד על כל אחד מהלוחות (הם עשויים מ-PEC).</li>
+<li><b>צורת השדה.</b> אם מזניחים אפקטי שפה, לשדה החשמלי יש רק רכיב \(x\) (הבעיה אינסופית ואינה משתנה ב-\(z\) וב-\(y\)). גם הרוטור וגם הדיברגנץ של השדה החשמלי מסדר 0 מתאפסים (הדיברגנץ מתאפס כי בין הלוחות יש ריק), ולכן רכיב ה-\(x\) שלו חייב להיות קבוע. כדי להבין זאת, פשוט חשבו את הרוטור ואת הדיברגנץ של השדה תחת ההנחות שהנחנו עד כה.</li>
+<li><b>שימוש במתח הנתון.</b>
+\[-\int_{x=0}^{d}E_x^{(0)}\,dx=-E_x^{(0)}d=V_0\cos\omega t\ \Rightarrow\ E_x^{(0)}=-\frac{V_0}d\cos\omega t\ \Rightarrow\ \mathbf E^{(0)}=-\frac{V(t)}d\hat{\mathbf x}\tag{S1.1}\]</li>
+<li><b>צפיפות המטען המשטחית מסדר 0.</b>
+\[\eta^{(0)}\Big|_{x=0}=\hat{\mathbf x}\cdot\varepsilon_0\mathbf E^{(0)}(x=0)-0=-\varepsilon_0\frac{V_0}d\cos\omega t\tag{S1.2}\]
+ובאותו אופן:
+\[\eta^{(0)}\Big|_{x=d}=\varepsilon_0\frac{V_0}d\cos\omega t\tag{S1.3}\]</li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף א.2: השדה המגנטי מסדר 0</h2>
+<p>בבעיה הזו יש רק מקור מתח שמחובר בין שני מוליכי PEC שאינם מחוברים זה לזה. לכן, אם מקור המתח סטטי, לא אמורים לזרום זרמים במערכת.</p>
+<p>אם אין זרמים, והשדה החשמלי לא משתנה בזמן (וזה נכון תחת ההנחה של מקור סטטי), לשדה המגנטי אין מקורות, ולכן הוא שווה לאפס:</p>
+<div class="key">\[\mathbf H^{(0)}=0,\qquad\mathbf K^{(0)}=0\]</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב: השדה המגנטי והזרם מסדר 1</h2>
+<ol class="steps">
+<li><b>חוק אמפר לסדר 1.</b> נתחיל מהצורה הדיפרנציאלית של חוק אמפר עבור השדות מסדר 1, בלי איבר הזרם, כי אין זרם נפחי במערכת:
+\[\nabla\times\mathbf H^{(1)}=\frac\partial{\partial t}\varepsilon_0\mathbf E^{(0)}\tag{S1.4}\]
+מעכשיו נשתמש במתח הנתון ובנגזרות שלו בזמן, \(V(t),V'(t),V''(t),\dots\), כדי לקצר את הביטויים (אף שאפשר לחשב אותם בקלות). אגף ימין:
+\[\frac\partial{\partial t}\varepsilon_0\mathbf E^{(0)}=-\varepsilon_0\frac{V'(t)}d\hat{\mathbf x}\tag{S1.5}\]</li>
+<li><b>השוואת רכיבי \(x\).</b> האיבר הראשון באגף שמאל מתאפס, כי הבעיה אינה תלויה ב-\(y\) ולכן הנגזרות לפי \(y\) מתאפסות:
+\[\underbrace{\frac\partial{\partial y}H_z^{(1)}}_{0}-\frac\partial{\partial z}H_y^{(1)}=-\varepsilon_0\frac{V'(t)}d\ \Rightarrow\ H_y^{(1)}(z)=\varepsilon_0\frac{V'(t)}dz+C\tag{S1.6–S1.7}\]</li>
+<li><b>קביעת הקבוע מתנאי השפה לזרם המשטחי.</b> ב-\(z=0\) רכיב ה-\(z\) של הזרם המשטחי חייב להתאפס (זרם לא יכול לזרום מה-PEC לריק). רכיב ה-\(z\) של הזרם המשטחי קשור לרכיב ה-\(y\) של השדה המגנטי:
+\[\mathbf K^{(1)}\Big|_{z=0}=-\hat{\mathbf x}\times\big(\mathbf H^{(1)}(z=0)-0\big)=-\hat{\mathbf x}\times H_y^{(1)}(z=0)\hat{\mathbf y}=-H_y^{(1)}(z=0)\hat{\mathbf z}\ \Rightarrow\ -H_y^{(1)}(z=0)=K_z^{(1)}\Big|_{z=0}=0\tag{S1.8}\]</li>
+<li><b>התוצאה.</b>
+<details><summary>הציבו את התנאי ב-(S1.7) ומצאו את \(\mathbf H^{(1)}\) ואת \(\mathbf K^{(1)}\).</summary><div>
+<p>מקבלים \(C=0\), ולכן:</p>
+<div class="key">\[\mathbf H^{(1)}=\varepsilon_0\frac{V'(t)}dz\,\hat{\mathbf y}\tag{S1.9}\]
+\[\mathbf K^{(1)}(z)=-\hat{\mathbf x}\times\mathbf H^{(1)}-0=-\varepsilon_0\frac{V'(t)}dz\,\hat{\mathbf z}\tag{S1.10}\]</div>
+</div></details></li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ג: הקיבול</h2>
+<p>המתח שהמקור מספק עד תיקונים מסדר 1:</p>
+\[V_t(t)=V^{(0)}(t)+\cancel{V^{(1)}(t)}=V_0\cos\omega t\tag{S1.11}\]
+<p>נחשב את הזרם שהמקור מספק עד סדר 1:</p>
+\[I_t(t)=I^{(0)}(t)+I^{(1)}(t)=\int_{y=0}^{w}\underbrace{\mathbf K^{(0)}(z=-l)\cdot\hat{\mathbf z}}_{0}\,dy+\int_{y=0}^{w}\mathbf K^{(1)}(z=-l)\cdot\hat{\mathbf z}\,dy=\int_{y=0}^{w}\varepsilon_0\frac{V'(t)}dl\,\hat{\mathbf z}\cdot\hat{\mathbf z}\,dy=\varepsilon_0\frac{wl}dV'(t)\tag{S1.12}\]
+<p>הקיבול מוגדר על ידי \(I=C\frac{\partial}{\partial t}V\), ולכן לפי (S1.12):</p>
+<div class="key">\[C=\varepsilon_0\frac{wl}d\tag{S1.13}\]</div>
+<p>וזה הביטוי המוכר לקיבול של קבל לוחות.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ד.1: התיקון מסדר 2 לשדה החשמלי</h2>
+<ol class="steps">
+<li><b>חוק פאראדיי.</b>
+\[\nabla\times\mathbf E^{(2)}=-\frac\partial{\partial t}\mu_0\mathbf H^{(1)}=-\mu_0\varepsilon_0\frac{V''(t)}dz\,\hat{\mathbf y}\tag{S1.14}\]
+נשווה את רכיבי \(y\):
+\[\underbrace{\frac\partial{\partial z}E_x^{(2)}}_{1}-\underbrace{\frac\partial{\partial x}E_z^{(2)}}_{2}=-\mu_0\varepsilon_0\frac{V''(t)}dz\tag{S1.15}\]</li>
+<li><b>איזה איבר מתאפס?</b> באגף שמאל יש שני איברים, ופתרון ישיר יכול להיות קשה, ולכן נשתמש בהנחות: אם תחת ההנחות נמצא פתרון שמקיים גם את המשוואה וגם את תנאי השפה, נדע שההנחות נכונות וזה הפתרון הנכון.
+<br>נניח קודם שהאיבר הראשון מתאפס והשני לא. אז רכיב ה-\(z\) של השדה לינארי ב-\(x\) (אגף ימין לא תלוי ב-\(x\)). אבל תנאי השפה הוא שרכיב ה-\(z\) מתאפס ב-\(x=0\) וב-\(x=d\), כי הוא מקביל ל-PEC. פונקציה לינארית שמתאפסת בשתי נקודות היא אפס. לכן ההנחה שגויה, והאיבר השני הוא שמתאפס:
+\[\frac\partial{\partial z}E_x^{(2)}=-\mu_0\varepsilon_0\frac{V''(t)}dz\ \Rightarrow\ E_x^{(2)}=-\mu_0\varepsilon_0\frac{V''(t)}d\frac{z^2}2+C\tag{S1.16}\]</li>
+<li><b>קביעת הקבוע.</b> המקור קובע את המתח במקום שבו הוא מחובר (\(z=-l\)), ולכן אסור לתקן את המתח שם:
+\[V^{(0)}\Big|_{z=-l}=V(t)=V_0\cos\omega t,\qquad V^{(n)}\Big|_{z=-l}=0\quad\forall n&gt;0\tag{S1.17}\]
+השדה לא תלוי ב-\(x\), ולכן אינטגרל על שדה שאינו אפס היה נותן תיקון למתח. לכן \(E_x^{(2)}(z=-l)=0\), ומכאן \(C=\mu_0\varepsilon_0\frac{V''(t)}d\frac{l^2}2\):
+<div class="key">\[\mathbf E^{(2)}=-\mu_0\varepsilon_0\frac{V''(t)}d\Big(\frac{z^2}2-\frac{l^2}2\Big)\hat{\mathbf x}\tag{S1.18}\]</div></li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ד.2: התנאי לתקפות הקירוב</h2>
+<p>כדי שהפתרון הקוואזי-סטטי יהיה תקף, נדרוש שהמשרעת של התיקון מסדר 2 תהיה קטנה בהרבה מזו של השדה מסדר 0:</p>
+\[\frac{\big|\mathbf E^{(2)}\big|}{\big|\mathbf E^{(0)}\big|}\ll1\tag{S1.19}\]
+<p>ראשית:</p>
+\[V''(t)=-\omega^2V_0\cos\omega t\tag{S1.20}\]
+<p>לכן המשרעת של \(\mathbf E^{(2)}\) היא \(\omega^2\mu_0\varepsilon_0V_0\frac{l^2-z^2}{2d}\), והמשרעת של \(\mathbf E^{(0)}\) היא \(\frac{V_0}d\). נציב ב-(S1.19):</p>
+\[\frac12\omega^2\mu_0\varepsilon_0\big(l^2-z^2\big)\ll1\tag{S1.21}\]
+<p>הביטוי תלוי ב-\(z\), ולכן ניקח את ה-\(z\) שממקסם אותו (המקרה הגרוע ביותר), כלומר \(z=0\). נשתמש גם ב-\(\omega^2\mu_0\varepsilon_0=k^2\):</p>
+<div class="key">\[k^2l^2\ll1\ \Rightarrow\ \frac{2\pi}\lambda l\ll1\ \Rightarrow\ \lambda\gg l\tag{S1.22}\]</div>
+<p>וזה התנאי המוכר לתקפות הקירוב הקוואזי-סטטי.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ה**: כל הסדרים</h2>
+<p>לשאר הסדרים פועלים באותה שיטה כמו בסעיפים הקודמים:</p>
+\[\nabla\times\mathbf H^{(2n+1)}=\frac\partial{\partial t}\varepsilon_0\mathbf E^{(2n)}\Rightarrow\frac\partial{\partial z}H_y^{(2n+1)}=-\frac\partial{\partial t}\varepsilon_0E_x^{(2n)},\quad n=0,1,2,\dots\tag{S1.23a}\]
+\[\nabla\times\mathbf E^{(2n)}=-\frac\partial{\partial t}\mu_0\mathbf H^{(2n-1)}\Rightarrow\frac\partial{\partial z}E_x^{(2n)}=-\frac\partial{\partial t}\mu_0H_y^{(2n-1)},\quad n=1,2,\dots\tag{S1.23b}\]
+<p>עם תנאי השפה \(H_y^{(2n+1)}(z=0)=0\) (S1.24a) ו-\(E_x^{(2n)}(z=-l)=0\) (S1.24b), ושאר הסדרים מתאפסים: \(\mathbf E^{(2n-1)}=0\), \(\mathbf H^{(2n)}=0\) (S1.25). פתרון איטרטיבי של כמה סדרים נותן:</p>
+<table class="ord"><tr><th>\(n\)</th><th>השדה החשמלי \(E_x^{(n)}\)</th><th>השדה המגנטי \(H_y^{(n)}\)</th></tr>
+<tr><td>0</td><td>\(-\frac{V_0}d\cos\omega t\)</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>\(-\varepsilon_0\omega\frac{V_0}d\sin(\omega t)\,z\)</td></tr>
+<tr><td>2</td><td>\(\mu_0\varepsilon_0\omega^2\frac{V_0}d\cos(\omega t)\Big[\frac{z^2}2-\frac{l^2}2\Big]\)</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>\(\mu_0\varepsilon_0^2\omega^3\frac{V_0}d\sin(\omega t)\Big[\frac{z^3}{3!}-\frac{l^2}2z\Big]\)</td></tr>
+<tr><td>4</td><td>\(-\mu_0^2\varepsilon_0^2\omega^4\frac{V_0}d\cos(\omega t)\Big[\frac{z^4}{4!}-\frac{l^2}{2!}\frac{z^2}{2!}+\frac5{4!}l^4\Big]\)</td><td>0</td></tr>
+<tr><td>5</td><td>0</td><td>\(-\mu_0^2\varepsilon_0^3\omega^5\frac{V_0}d\sin(\omega t)\Big[\frac{z^5}{5!}-\frac{l^2}{2!}\frac{z^3}{3!}+\frac5{4!}l^4z\Big]\)</td></tr></table>
+<p>ושאר הסדרים מתקבלים באופן דומה.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ה**: סכימת כל הסדרים</h2>
+<p>נשתמש ב-\(\mu_0\varepsilon_0\omega^2=\frac{\omega^2}{c^2}=k_0^2\) (S1.26a) ו-\(\varepsilon_0\omega=\varepsilon_0\frac{\omega}c c=\frac{k_0}{\eta_0}\) (S1.26b). אז אפשר לכתוב את השדות כך (הצבעים מסמנים קבוצות של איברים):</p>
+<table class="ord"><tr><th>\(n\)</th><th>\(E_x^{(n)}\) ביחידות \(-\frac{V_0}d\cos\omega t\)</th><th>\(H_y^{(n)}\) ביחידות \(-\frac{V_0}d\frac1{\eta_0}\sin\omega t\)</th></tr>
+<tr><td>0</td><td>\(\color{#3a4bd6}{1}\)</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>\(\color{#3a4bd6}{(k_0z)}\)</td></tr>
+<tr><td>2</td><td>\(\color{#3a4bd6}{-\frac{(k_0z)^2}{2!}}+\color{#e2553a}{\frac{(k_0l)^2}{2!}\cdot1}\)</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>\(\color{#3a4bd6}{-\frac{(k_0z)^3}{3!}}+\color{#e2553a}{\frac{(k_0l)^2}{2!}(k_0z)}\)</td></tr>
+<tr><td>4</td><td>\(\color{#3a4bd6}{\frac{(k_0z)^4}{4!}}+\color{#e2553a}{\frac{(k_0l)^2}{2!}\Big(-\frac{(k_0z)^2}{2!}\Big)}+\color{#9333ea}{\frac5{4!}(k_0l)^4\cdot1}\)</td><td>0</td></tr>
+<tr><td>5</td><td>0</td><td>\(\color{#3a4bd6}{\frac{(k_0z)^5}{5!}}+\color{#e2553a}{\frac{(k_0l)^2}{2!}\Big(-\frac{(k_0z)^3}{3!}\Big)}+\color{#9333ea}{\frac5{4!}(k_0l)^4(k_0z)}\)</td></tr></table>
+<p>נזכיר את טורי טיילור של \(\cos x=\sum_n(-1)^n\frac{x^{2n}}{(2n)!}\) (S1.27), \(\sin x=\sum_n(-1)^n\frac{x^{2n+1}}{(2n+1)!}\) (S1.28), ושל פונקציית הסקנט:</p>
+\[\sec(x)=\frac1{\cos(x)}=\sum_{n=0}^{\infty}(-1)^n\frac{E_{2n}x^{2n}}{(2n)!}=1+\frac{x^2}2+\frac{5x^4}{4!}+\dots\tag{S1.29}\]
+<p>כאן \(E_{2n}\) הם מספרי אוילר. אם סוכמים את כל הסדרים: האיברים <b style="color:#3a4bd6">הכחולים</b> מצטברים ל-\(\cos(k_0z)\) בשדה החשמלי ול-\(\sin(k_0z)\) במגנטי; האיברים <b style="color:#e2553a">האדומים</b> מצטברים ל-\(\frac{(k_0l)^2}2\) כפול אותן פונקציות; והאיברים <b style="color:#9333ea">הסגולים</b> ל-\(\frac5{4!}(k_0l)^4\) כפול אותן פונקציות. לכן השדות מתכנסים ל:</p>
+<div class="key">\[\mathbf E=-\frac{V_0}d\cos(\omega t)\frac{\cos(k_0z)}{\cos(k_0l)}\hat{\mathbf x},\qquad\mathbf H=-\frac{V_0}d\frac1{\eta_0}\sin(\omega t)\frac{\sin(k_0z)}{\cos(k_0l)}\hat{\mathbf y}\tag{S1.30}\]</div>
+<p>זה הפתרון המדויק של קו תמסורת פתוח בקצהו.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>לראות את הפתרון</h2>
+<p>הגרפים מציגים את המשרעת של השדות לאורך הקבל, מ-\(z=-l\) (המקור) עד \(z=0\) (הקצה הפתוח): סכום הסדרים עד הסדר \(n\) שנבחר, לעומת הפתרון המדויק (S1.30). השדה החשמלי ביחידות \(\frac{V_0}d\), והמגנטי ביחידות \(\frac{V_0}{d\eta_0}\). נסו להגדיל את \(k_0l\) ולראות כמה סדרים צריך.</p>
+<div class="ctl">
+<label for="kIn">\(k_0l\): <span class="num" id="kInOut"></span><input type="range" id="kIn" min="0.05" max="1.5" step="0.01" value="0.8"></label>
+<label for="nIn">סכום עד הסדר \(n=\) <span class="num" id="nInOut"></span><input type="range" id="nIn" min="0" max="11" step="1" value="2"></label>
+</div>
+<div class="lab">
+<div><h3 style="margin-top:0">\(|E_x|\)</h3><svg id="pe" style="width:100%;height:230px" aria-label="השדה החשמלי לאורך הקבל"></svg></div>
+<div><h3 style="margin-top:0">\(|H_y|\)</h3><svg id="ph" style="width:100%;height:230px" aria-label="השדה המגנטי לאורך הקבל"></svg></div>
+</div>
+<p class="legend"><span style="color:var(--pec)">━</span> סכום הסדרים עד \(n\) &nbsp; <span style="color:var(--chg)">┅</span> הפתרון המדויק (S1.30) &nbsp; <span style="color:var(--mut)">┅</span> סדר 0 (\(E\)) / סדר 1 (\(H\))</p>
+<p>הסטייה המקסימלית של \(E_x\) מהפתרון המדויק: <span class="num" id="err"></span> \(\frac{V_0}d\). &nbsp; תנאי התקפות (S1.22): \(k_0^2l^2=\) <span class="num" id="kk"></span></p>
+</div></section>
+</div>
+<aside id="aside" aria-label="סיכום ביניים">
+<h3>מה יש לנו עד כה</h3>
+<p>התוצאות החשובות מהשלבים הקודמים</p>
+<div id="empty">כאן יצטברו התוצאות החשובות ככל שנתקדם בפתרון.</div>
+<div class="it" data-from="2"><b>סדר 0, חשמלי (S1.1–S1.3)</b>\[\mathbf E^{(0)}=-\frac{V(t)}d\hat{\mathbf x}\]\[\eta^{(0)}\big|_{x=d}=\varepsilon_0\frac{V_0}d\cos\omega t\]</div>
+<div class="it" data-from="3"><b>סדר 0, מגנטי</b>\[\mathbf H^{(0)}=0,\qquad\mathbf K^{(0)}=0\]</div>
+<div class="it" data-from="4"><b>סדר 1 (S1.9, S1.10)</b>\[\mathbf H^{(1)}=\varepsilon_0\frac{V'(t)}dz\,\hat{\mathbf y}\]\[\mathbf K^{(1)}=-\varepsilon_0\frac{V'(t)}dz\,\hat{\mathbf z}\]</div>
+<div class="it" data-from="5"><b>הקיבול (S1.13)</b>\[C=\varepsilon_0\frac{wl}d\]</div>
+<div class="it" data-from="6"><b>סדר 2 (S1.18)</b>\[\mathbf E^{(2)}=-\mu_0\varepsilon_0\frac{V''(t)}d\Big(\frac{z^2}2-\frac{l^2}2\Big)\hat{\mathbf x}\]</div>
+<div class="it" data-from="7"><b>תנאי התקפות (S1.22)</b>\[k^2l^2\ll1\ \Leftrightarrow\ \lambda\gg l\]</div>
+<div class="it" data-from="9"><b>הסכום (S1.30)</b>\[E_x=-\frac{V_0}d\cos\omega t\frac{\cos k_0z}{\cos k_0l}\]\[H_y=-\frac{V_0}{d\eta_0}\sin\omega t\frac{\sin k_0z}{\cos k_0l}\]</div>
+</aside>
+</main>
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line)}
+footer button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+footer button.go{background:var(--pec);color:var(--bg);border-color:var(--pec)}
+footer button:disabled{opacity:.4;cursor:default}
+footer div{display:flex;align-items:center;gap:12px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+<footer><button id="prev">→ הקודם</button><div><span id="cnt" dir="ltr">1 / 10</span><button id="sumBtn" aria-controls="aside">סיכום ביניים</button></div><button id="next" class="go">הבא ←</button></footer>
+<script>
+/* shared helpers for interactive slides */
+window.G=(()=>{
+const stops=[[-1,[33,102,172]],[-.5,[146,197,222]],[0,[247,247,247]],[.5,[244,165,130]],[1,[178,24,43]]];
+const cmap=v=>{v=Math.max(-1,Math.min(1,v));for(let s=1;s<stops.length;s++)if(v<=stops[s][0]){const[a0,c0]=stops[s-1],[a1,c1]=stops[s],t=(v-a0)/(a1-a0);return c0.map((c,q)=>c+(c1[q]-c)*t)}return stops[4][1]};
+/* heat(canvas, V(Float64Array, row-major, row 0 = top), W, H, {vmax, step, mask(Uint8Array: 1=masked), maskColor, clip, seq}) */
+function heat(cv,V,W,H,o={}){cv.width=W;cv.height=H;const cx=cv.getContext('2d'),img=cx.createImageData(W,H),d=img.data;
+ const vm=o.vmax||1,st=o.step||.1,cl=o.clip??1.2,mc=o.maskColor||[120,128,150];
+ const lv=v=>Math.abs(v)>cl||!isFinite(v)?NaN:Math.floor(v/st+1e-9);
+ for(let p=0;p<W*H;p++){const i=p%W,j=(p/W)|0;if(o.mask&&o.mask[p]){d[4*p]=mc[0];d[4*p+1]=mc[1];d[4*p+2]=mc[2];d[4*p+3]=255;continue}
+  const v=V[p]/vm;let c=o.seq?cmap(Math.max(0,Math.min(1,v))):cmap(v);
+  if(o.contours!==false){const a=lv(v),r=i<W-1&&!(o.mask&&o.mask[p+1])?lv(V[p+1]/vm):a,b=j<H-1&&!(o.mask&&o.mask[p+W])?lv(V[p+W]/vm):a;
+   if(a==a&&((a!==r&&r==r)||(a!==b&&b==b)))c=[40,40,48]}
+  d[4*p]=c[0];d[4*p+1]=c[1];d[4*p+2]=c[2];d[4*p+3]=255}
+ cx.putImageData(img,0,0);return cx}
+/* plot(svg,{x:[lo,hi],y:[lo,hi],xt:[[v,label]],yt:[[v,label]],xl:'label',curves:[{fn|pts,col,w,dash,op,n}],dots:[{x,y,col}],vlines:[{x,col,dash}],shade:[{x0,x1,col,op}],logy:bool}) */
+function plot(svg,o){const W=svg.clientWidth||400,H=svg.clientHeight||230,l=o.l||50,r=14,t=12,b=34;
+ const ly=o.logy,tr=v=>ly?Math.log10(v):v,[x0,x1]=o.x,[y0,y1]=o.y.map(tr);
+ const X=x=>l+(x-x0)/(x1-x0)*(W-l-r),Y=v=>{const q=tr(v);return Math.max(t-4,Math.min(H-b+4,t+(y1-q)/(y1-y0)*(H-t-b)))};
+ let s='';for(const sh of o.shade||[])s+=`<rect x="${X(sh.x0)}" y="${t}" width="${X(sh.x1)-X(sh.x0)}" height="${H-t-b}" fill="${sh.col||'var(--gnd)'}" fill-opacity="${sh.op||.12}"/>`;
+ for(const[v,lb]of o.yt||[])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" style="font-style:normal">${lb}</text>`;
+ for(const[v,lb]of o.xt||[])s+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle" font-size="13">${lb}</text>`;
+ if(o.xl)s+=`<text x="${W-r}" y="${H-26}" text-anchor="end" font-size="13">${o.xl}</text>`;
+ for(const vl of o.vlines||[])s+=`<line x1="${X(vl.x)}" x2="${X(vl.x)}" y1="${t}" y2="${H-b}" stroke="${vl.col||'var(--ink)'}" stroke-dasharray="${vl.dash||'5 4'}" stroke-opacity="${vl.op||.7}"/>`;
+ for(const c of o.curves||[]){let d='',pen=false;const pts=c.pts||Array.from({length:(c.n||400)+1},(_,k)=>{const x=x0+(x1-x0)*k/(c.n||400);return[x,c.fn(x)]});
+  for(const[x,y]of pts){if(y==null||!isFinite(y)||(ly&&y<=0)){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);pen=true}
+  s+=`<path d="${d}" fill="none" stroke="${c.col||'var(--pec)'}" stroke-width="${c.w||2.2}" stroke-opacity="${c.op||1}" ${c.dash?`stroke-dasharray="${c.dash}"`:''}/>`}
+ for(const p of o.dots||[])s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5}" fill="${p.col||'var(--pec)'}" stroke="var(--bg)" stroke-width="2"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+const $=id=>document.getElementById(id);
+/* bind range: returns getter; out element id = id+'Out' */
+function range(id,cb,fmt=v=>v){const e=$(id),o=$(id+'Out');const f=()=>{if(o)o.textContent=fmt(+e.value);cb&&cb()};e.addEventListener('input',f);return{get:()=>+e.value,set:v=>{e.value=v;if(o)o.textContent=fmt(+e.value)},el:e,refresh:()=>{if(o)o.textContent=fmt(+e.value)}}}
+function seg(sel,cb){const bs=[...document.querySelectorAll(sel+' button')];let m=bs.find(b=>b.getAttribute('aria-pressed')=='true')?.dataset.m;
+ const set=v=>{m=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==v))};bs.forEach(b=>b.onclick=()=>{set(b.dataset.m);cb&&cb()});return{get:()=>m,set}}
+function onResize(el,cb){const ro=new ResizeObserver(()=>cb());ro.observe(el);return ro}
+return{cmap,heat,plot,range,seg,onResize,$};
+})();
+</script>
+<script>
+{
+/* sec Taylor coefficients |E_2n|/(2n)! */
+const EU=[1,1,5,61,1385,50521,2702765,199360981],F=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const SEC=EU.map((e,n)=>e/F(2*n));
+const pe=G.$('pe'),ph=G.$('ph');
+const K=G.range('kIn',draw,v=>v.toFixed(2)),N=G.range('nIn',draw,v=>v.toFixed(0));
+/* order-2m term of cos(kz)sec(kl) (E) and order-(2m+1) term of sin(kz)sec(kl) (H); z in units of l (u=z/l in [-1,0]) */
+function Eterm(m,k,u){let s=0;for(let a=0;a<=m;a++){const b=m-a;s+=(a%2?-1:1)*(k*u)**(2*a)/F(2*a)*SEC[b]*k**(2*b)}return s}
+function Hterm(m,k,u){let s=0;for(let a=0;a<=m;a++){const b=m-a;s+=(a%2?-1:1)*(k*u)**(2*a+1)/F(2*a+1)*SEC[b]*k**(2*b)}return s}
+function draw(){const k=K.get(),n=N.get();
+ const Es=u=>{let s=0;for(let m=0;2*m<=n;m++)s+=Eterm(m,k,u);return Math.abs(s)},Hs=u=>{let s=0;for(let m=0;2*m+1<=n;m++)s+=Hterm(m,k,u);return Math.abs(s)};
+ const Ee=u=>Math.abs(Math.cos(k*u)/Math.cos(k)),He=u=>Math.abs(Math.sin(k*u)/Math.cos(k));
+ const ym=Math.max(1.1,Ee(0)*1.15),yh=Math.max(.3,He(-1)*1.2);
+ const xt=[[-1,'−l'],[-.5,'−l/2'],[0,'0']];
+ G.plot(pe,{x:[-1,0],y:[0,ym],xt,yt:[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4']].filter(t=>t[0]<=ym),xl:'z',curves:[{fn:u=>1,col:'var(--mut)',dash:'4 4',w:1.6},{fn:Ee,col:'var(--chg)',dash:'7 5',w:2.4},{fn:Es,col:'var(--pec)',w:2.8}]});
+ G.plot(ph,{x:[-1,0],y:[0,yh],xt,yt:[[0,'0'],[.5,'0.5'],[1,'1'],[2,'2'],[3,'3'],[4,'4']].filter(t=>t[0]<=yh),xl:'z',curves:[{fn:u=>Math.abs(k*u),col:'var(--mut)',dash:'4 4',w:1.6},{fn:He,col:'var(--chg)',dash:'7 5',w:2.4},{fn:Hs,col:'var(--pec)',w:2.8}]});
+ let e=0;for(let q=0;q<=200;q++){const u=-q/200;e=Math.max(e,Math.abs(Es(u)-Ee(u)))}
+ G.$('err').textContent=e.toFixed(4);G.$('kk').textContent=(k*k).toFixed(3)}
+G.onResize(pe,draw);
+window.Q={init(s){if(s.k)K.set(s.k);if(s.n!=null)N.set(s.n);K.refresh();N.refresh();draw()},state:()=>({k:K.get(),n:N.get()})};
+}
+</script>
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')],prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const items=[...document.querySelectorAll('.it')],empty=document.getElementById('empty'),aside=document.getElementById('aside');
+let cur=0;
+const show=i=>{cur=i;prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i==0;nx.disabled=i==S.length-1;
+ let any=false;items.forEach(e=>{const f=+e.dataset.from;e.classList.toggle('on',f<=i);e.classList.toggle('new',f==i);any||=f<=i});
+ empty.style.display=any?'none':'block';const nw=items.find(e=>+e.dataset.from==i);if(nw)nw.scrollIntoView({block:'nearest',behavior:'smooth'});
+ window.Q?.slide?.(i,S[i])};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});show(i)};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.getElementById('sumBtn').onclick=()=>aside.classList.toggle('open');
+aside.onclick=e=>{if(e.target==aside&&matchMedia('(max-width:900px)').matches)aside.classList.remove('open')};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&S.indexOf(e.target)!=cur)show(S.indexOf(e.target))},{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key=='ArrowLeft'||e.key=='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key=='Escape')aside.classList.remove('open')});
+window.NAV={start(st){const D=document.querySelectorAll('details');(st?.open||[]).forEach((o,k)=>{if(D[k])D[k].open=o});try{window.Q?.init?.(st?.q||{})}catch(e){console.error(e)}show(0);go(st?.i|0,false)},
+ state:()=>({i:cur,open:[...document.querySelectorAll('details')].map(x=>x.open),q:window.Q?.state?.()||{}})};
+}
+</script>
+<script>
+{const hot=window.claude?.hot;hot?.snapshot(()=>window.NAV.state());
+hot?.ready?hot.ready(d=>window.NAV.start(d)):window.NAV.start(hot?.data??{});}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרון מודרך – תרגיל בית 5, שאלה 2: דסקה טעונה מול מישור מוארק</title>
+<meta name="claude:search" content="Guided step-by-step solution in Hebrew, built as a slide deck, for a homework problem on a uniformly charged disc facing a grounded conducting plane: on-axis potential by superposition and images, equipotential surfaces, and the capacitance of a conductor shaped as one of those equipotentials. It keeps a running summary column and ends with an interactive equipotential map where the chosen surface and its capacitance update.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#14171f,#e8ebf2);--mut:light-dark(#5a6170,#9aa3b5);--pec:light-dark(#2340b8,#8ea0ff);--chg:light-dark(#c8341c,#ff8466);--gnd:light-dark(#6b7385,#8a93a8);--soft:light-dark(#f1f3fa,#182034);--line:light-dark(#d9deea,#2c3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--pec)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+svg{direction:ltr}
+svg text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--soft:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.05));--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+html body{background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+html header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb);box-shadow:var(--sh);position:relative;z-index:3}
+html header b{letter-spacing:-.01em}
+html .bar{height:7px;background:light-dark(rgb(58 72 140/.12),rgb(255 255 255/.08));border-radius:99px}
+html .bar i{background:var(--grad);border-radius:99px;box-shadow:0 0 12px light-dark(rgb(58 75 214/.45),rgb(120 140 255/.5))}
+html header a.home{background:var(--card);border:1px solid var(--gb);border-radius:99px;box-shadow:var(--sh)}
+html header a.home:hover{background:light-dark(#fff,rgb(255 255 255/.12))}
+html .slide{padding:22px clamp(12px,3vw,40px) 34px}
+html .slide>.in{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,42px)}
+html h1{letter-spacing:-.015em}
+html h2{letter-spacing:-.01em;color:var(--pec)}
+html h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--grad);margin-top:12px}
+html .box{background:var(--card);border:1px solid var(--gb);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html .key{border:2px solid transparent;border-radius:18px;background:linear-gradient(light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92)),light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92))) padding-box,var(--grad) border-box;box-shadow:0 10px 28px -16px light-dark(rgb(58 75 214/.55),rgb(80 100 255/.5))}
+html details{background:var(--card);border:1px solid var(--gb);border-inline-start:4px solid var(--chg);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html summary{border-radius:12px}
+html .steps>li::before{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px light-dark(rgb(58 75 214/.7),rgb(0 0 0/.8))}
+html .part{background:var(--grad);color:#fff;border-radius:8px;box-shadow:0 4px 10px -5px rgb(58 75 214/.6)}
+html figure{background:var(--card);border:1px solid var(--gb);border-radius:20px;padding:16px 14px 12px;box-shadow:0 8px 22px -16px light-dark(rgb(36 48 130/.35),rgb(0 0 0/.6))}
+html .opt>*{border-bottom-color:var(--line)}
+html aside{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-inline-start:1px solid var(--gb)}
+html aside h3{color:var(--pec)}
+html .it{background:var(--card);border:1px solid var(--gb);border-inline-start:3px solid light-dark(rgb(58 72 140/.18),rgb(255 255 255/.12));border-radius:14px;box-shadow:0 6px 16px -12px light-dark(rgb(36 48 130/.3),rgb(0 0 0/.6))}
+html .it.new{border-inline-start-color:var(--chg);box-shadow:0 0 0 3px light-dark(rgb(226 85 58/.12),rgb(255 144 119/.12)),0 8px 20px -12px rgb(226 85 58/.45)}
+html footer{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--gb);position:relative;z-index:3}
+html footer button{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:8px 22px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+html footer button.go{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px light-dark(rgb(58 75 214/.7),rgb(80 100 255/.6))}
+html footer button:not(:disabled):hover{transform:translateY(-1px)}
+html .seg{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:3px;gap:2px;box-shadow:var(--sh)}
+html .seg button{border-radius:99px}
+html .seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px rgb(58 75 214/.8)}
+html .play{background:var(--grad);border:0;border-radius:99px;color:#fff;box-shadow:0 10px 24px -10px rgb(58 75 214/.7)}
+html .map{box-shadow:0 16px 36px -20px light-dark(rgb(36 48 130/.55),rgb(0 0 0/.8))}
+html .num{color:var(--pec)}
+html input[type=range]{accent-color:var(--pec)}
+@media(max-width:900px){html aside{background:light-dark(rgb(246 248 255/.9),rgb(14 19 38/.9))}}
+</style>
+<style>
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.map{position:relative;width:100%;max-width:460px;margin:0 auto}
+.map canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{width:min(200px,100%);accent-color:var(--pec);height:44px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pec);font-size:19px;direction:ltr;unicode-bidi:isolate}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pec);color:#fff}
+.play{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:0;cursor:pointer}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);direction:ltr;justify-content:center;margin-top:8px}
+.scale b{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+.scale.seq b{background:linear-gradient(90deg,#f7f7f7,#fddbc7,#f4a582,#d6604d,#b2182b)}
+.legend{font-size:15px;color:var(--mut);margin:4px 0}
+details.proof{border-inline-start-color:var(--pec)!important}
+details.proof summary::before{content:"הוכחה · ";color:var(--pec)}
+details.proof summary::after{content:"  (לחצו להצגה)"}
+details.more summary::before{content:"פירוט · ";color:var(--pec)}
+details.more summary::after{content:"  (לחצו להצגה)"}
+details.more{border-inline-start-color:var(--pec)!important}
+.fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+table.t{border-collapse:collapse;margin:10px 0}table.t td,table.t th{padding:6px 12px;border-bottom:1px solid var(--line);text-align:start}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line)}
+header span{color:var(--mut);font-size:15px}
+header a.home{color:var(--pec);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+header a.home:hover{background:var(--soft)}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pec);transition:width .3s}
+@media(max-width:600px){header span{display:none}}
+</style>
+<header><a class="home" href="index.html">→ כל הפתרונות</a><b>שדות אלקטרומגנטיים</b><span>פתרון מודרך · תרגיל בית 5 · שאלה 2</span><div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:26px clamp(16px,3.5vw,48px) 40px;direction:rtl}
+.in{max-width:940px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.box>b:first-child{color:var(--pec)}
+.key{border:2px solid var(--pec);border-radius:12px;padding:8px 18px;margin:14px 0}
+details{border-inline-start:4px solid var(--chg);background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"נסו בעצמכם · ";color:var(--chg);font-weight:700}
+summary::after{content:"  (לחצו להצגת הפתרון)";color:var(--mut);font-weight:400;font-size:14px}
+details[open] summary::after{content:""}
+details>div{border-top:1px dashed var(--line);padding:10px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:18px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pec);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.part{display:inline-block;background:var(--pec);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-end:6px}
+figure{margin:0;text-align:center}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+</style>
+
+<style>
+aside{border-inline-start:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:18px 16px 30px;font-size:15px;line-height:1.5}
+aside h3{margin:0 0 4px;font-size:17px;color:var(--pec)}
+aside>p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.it{display:none;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;border-inline-start:3px solid var(--line)}
+.it.on{display:block}.it.new{border-inline-start-color:var(--chg)}
+.it b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.it .katex{font-size:1em}.it .katex-display{margin:.3em 0}
+#empty{color:var(--mut);font-size:14px}
+#sumBtn{display:none}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;position:fixed;inset:60px 0 70px 0;z-index:5;border:0;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+ aside.open{display:block}
+ #sumBtn{display:inline-block}
+}
+</style>
+<main>
+<div class="deck" id="deck">
+
+<section class="slide"><div class="in">
+<p style="color:var(--chg);font-weight:700;margin:0 0 8px">פתרון מודרך · שיטת השיקופים</p>
+<h1 style="font-size:clamp(30px,4.2vw,46px)">שאלה 2: דסקה טעונה מול מישור מוארק</h1>
+<div class="two"><div>
+<p>המישור \(z=0\) הוא מישור PEC דק ומוארק. דסקה ברדיוס \(a\), טעונה בצפיפות מטען אחידה \(\eta_0\), מוצבת במרחק \(s\) מהמישור האינסופי (מרכזה על ציר \(z\), והיא ניצבת לו).</p>
+<p><span class="part">א</span>מצאו את הפוטנציאל לאורך ציר \(z\).</p>
+<p><span class="part">ב</span>(ב.1) שרטטו סקיצה של הקווים שווי הפוטנציאל במישור \(XZ\). לאינטואיציה: משטח ה-PEC הוא בעצמו משטח שווה פוטנציאל \(V=0\), ואם הדסקה רחוקה מאוד מהמשטח, היא אמורה להתנהג כמו מטען נקודתי עם שיקוף. בחרו נקודה כלשהי על ציר \(z\), \(z=d&lt;s\), ונסו לשרטט את המשטח שווה הפוטנציאל שחוצה את הציר בנקודה הזו. אילו סימטריות הוא מקיים ביחס לקווים שווי הפוטנציאל ששרטטתם?</p>
+<p>(ב.2) בונים משטח PEC שצורתו בדיוק כמו המשטח שווה הפוטנציאל שעובר דרך הנקודה \(z=d\) (כאשר \(0&lt;d&lt;s\)), ומציבים אותו באותו מקום. מסירים את הדסקה הטעונה, ומחברים מקור מתח \(V\) בין משטח ה-PEC החדש למישור המוארק. מצאו את הקיבול של המערכת (הקיבול ש"רואה" המקור).</p>
+</div>
+<figure>
+<svg viewBox="0 0 380 240" style="width:100%;max-width:400px" aria-label="דסקה טעונה במרחק s ממישור מוארק">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker>
+<marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+<path d="M50,20L80,8V200L50,224Z" fill="var(--pec)" fill-opacity=".25" stroke="var(--pec)" stroke-width="2.5"/>
+<line x1="65" y1="116" x2="365" y2="116" stroke="var(--mut)" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="356" y="108" font-size="17">z</text>
+<ellipse cx="240" cy="116" rx="16" ry="70" fill="var(--chg)" fill-opacity=".3" stroke="var(--chg)" stroke-width="3"/>
+<text x="262" y="60" font-size="17">η<tspan font-size="12" dy="4">0</tspan></text>
+<line x1="240" y1="116" x2="240" y2="49" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#dm)"/><text x="246" y="86" font-size="16">a</text>
+<line x1="68" y1="200" x2="238" y2="200" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="150" y="218" font-size="16">s</text>
+<path d="M65,224v10M55,234h20M59,239h12M63,244h4" stroke="var(--gnd)" stroke-width="2" fill="none"/>
+<text x="58" y="138" font-size="14">0</text>
+</svg>
+<figcaption>דסקה ברדיוס \(a\) וצפיפות \(\eta_0\), במרחק \(s\) ממישור PEC מוארק וניצבת לציר \(z\)</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף א: התוכנית ואינטגרל הסופרפוזיציה</h2>
+<p>נפתור את השאלה בשלושה שלבים:</p>
+<ol class="steps">
+<li>נמצא את הפוטנציאל שהדסקה עצמה יוצרת לאורך ציר \(z\). יהיה מעט נוח יותר לעשות זאת כשמרכזה בראשית.</li>
+<li>נזיז את הפוטנציאל ב-\(z\), כדי לקבל את הפוטנציאל של דסקה שמרכזה בנקודה אחרת על ציר \(z\).</li>
+<li>נשקף את הדסקה דרך מישור ה-PEC, ונשתמש בסופרפוזיציה כדי למצוא את הפוטנציאל לאורך הציר (סכום הפוטנציאל של הדסקה המקורית ושל הדסקה המשוקפת).</li>
+</ol>
+<p>לדסקה ברדיוס \(a\) שמרכזה בראשית וניצבת לציר \(z\), נשתמש בסופרפוזיציה:</p>
+\[\phi(\mathbf r)=\int_V\frac{dq(\mathbf r')}{4\pi\varepsilon_0|\mathbf r-\mathbf r'|}\tag{S2.1}\]
+<p>בקואורדינטות גליליות, \(\mathbf r=z\hat{\mathbf z}\) ו-\(\mathbf r'=r'\hat{\boldsymbol\rho}\) (S2.2). לכן:</p>
+\[|\mathbf r-\mathbf r'|=\sqrt{(\mathbf r-\mathbf r')\cdot(\mathbf r-\mathbf r')}=\sqrt{z^2+r'^2-2zr'\hat{\mathbf z}\cdot\hat{\boldsymbol\rho}}=\sqrt{z^2+r'^2}\tag{S2.3}\]
+<p>והמקורות: \(dq(\mathbf r')=\eta_0\,da=\eta_0r'dr'd\phi\) (S2.4).</p>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף א: הפוטנציאל על הציר</h2>
+<ol class="steps">
+<li><b>דסקה בראשית.</b>
+<details><summary>חשבו את האינטגרל. רמז: \(\frac{d}{dr'}\sqrt{z^2+r'^2}=\frac{r'}{\sqrt{z^2+r'^2}}\).</summary><div>
+<p>האינטגרנד לא תלוי ב-\(\phi\), ולכן האינטגרל על \(\phi\) נותן \(2\pi\):</p>
+\[\phi(z)=\int_{\phi=0}^{2\pi}\int_{r'=0}^{a}\frac{\eta_0}{4\pi\varepsilon_0}\frac{r'dr'd\phi}{\sqrt{z^2+r'^2}}=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{z^2+r'^2}\Big]_{r'=0}^{a}=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{z^2+a^2}-\sqrt{z^2}\Big]=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{z^2+a^2}-|z|\Big]\tag{S2.5}\]
+</div></details></li>
+<li><b>הזזה ל-\(z=s\).</b> מחליפים \(z\) ב-\(z-s\):
+\[\phi=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(z-s)^2}-|z-s|\Big]\tag{S2.6}\]</li>
+<li><b>שיקוף.</b> לפי שיטת השיקופים, אפשר להחליף את המישור המוארק בדסקה מישורית ב-\(z=-s\) עם צפיפות מטען \(-\eta_0\). הפוטנציאל הכולל על ציר \(z\) (תקף ל-\(z&gt;0\)):
+<div class="key">\[\phi=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(z-s)^2}-|z-s|-\sqrt{a^2+(z+s)^2}+|z+s|\Big]\tag{S2.7}\]</div></li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב.1: הקווים שווי הפוטנציאל</h2>
+<div class="two"><div>
+<p>באיור מוצגים קווים שווי פוטנציאל במישור \(XZ\), ומשטח שווה פוטנציאל אחד (טורקיז). לאורך כל קו הפוטנציאל קבוע, והערך שלו משתנה מקו לקו. המערכת לא תלויה ב-\(\phi\), ולכן את המשטחים שווי הפוטנציאל מקבלים מסיבוב הקווים האלה סביב ציר \(z\).</p>
+<p>בחרנו נקודה \(d\) על ציר \(z\), ומצאנו את המשטח שווה הפוטנציאל שעובר דרכה (הקו הטורקיז העבה). הדסקה הטעונה (אדום) נמצאת "בתוך" המשטח הזה. הדסקה המשוקפת נמצאת בצד השני של מישור ה-PEC, ולכן אינה מוצגת.</p>
+<p>בשקף האחרון אפשר לשנות את \(s\) ואת \(d\) ולראות איך המשטח משתנה.</p>
+</div>
+<figure><div class="map" style="aspect-ratio:1.3;max-width:420px"><canvas id="cv0"></canvas></div>
+<figcaption>קווים שווי פוטנציאל (שחור) ומשטח שווה פוטנציאל דרך \(z=d\) (טורקיז), מחושבים נומרית</figcaption></figure>
+</div>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב.2: המערכת החדשה</h2>
+<p>בונים מערכת חדשה: אותו מישור מוארק, אבל במקום הדסקה הטעונה מציבים משטח PEC שצורתו בדיוק כמו המשטח שווה הפוטנציאל של המערכת הקודמת. מחברים מקור מתח \(V\) בין המשטח למישור המוארק. מהו הקיבול ש"מרגיש" המקור?</p>
+<ol class="steps">
+<li><b>אותו שדה מחוץ למשטח.</b> כדי למצוא את הקיבול צריך לדעת את המטען הכולל שמצטבר על ה-PEC, ולשם כך צריך את השדה. אם המתח של המקור \(V\) שווה לפוטנציאל על המשטח שווה הפוטנציאל בבעיה הקודמת (ומותר לבחור כך, כי הקיבול לא תלוי במתח המקור), אז מחוץ למשטח השדה והפוטנציאל זהים בשתי המערכות.</li>
+<li><b>למה?</b> הפוטנציאל שמצאנו בבעיה הראשונה הוא 0 על המישור המוארק, וקבוע על המשטח שווה הפוטנציאל, עם אותו קבוע כמו מתח המקור (כך הגדרנו את המשטח ואת המתח). אלה בדיוק תנאי השפה שהפוטנציאל בבעיה החדשה צריך לקיים. לכן הפוטנציאל מהבעיה הראשונה הוא גם הפתרון הנכון בבעיה השנייה (שוב, רק מחוץ למשטח).</li>
+<li><b>המתח.</b> עבור \(0&lt;d&lt;s\) מתקיים \(|d-s|=s-d\) ו-\(|d+s|=d+s\):
+\[\begin{aligned}V\equiv\phi\big|_{z=d}&=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(d-s)^2}-s+d-\sqrt{a^2+(d+s)^2}+d+s\Big]\\&=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(d-s)^2}-\sqrt{a^2+(d+s)^2}+2d\Big]\end{aligned}\tag{S2.8}\]</li>
+</ol>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>סעיף ב.2: המטען והקיבול</h2>
+<p>כדי למצוא את הקיבול צריך את המטען הכולל על המשטח. ניקח מעטפת גאוס שמקיפה את המשטח שווה הפוטנציאל, ונפעיל עליה את חוק גאוס:</p>
+<ul>
+<li>השדה מחוץ למשטח זהה בשתי הבעיות, ולכן גם השטף שלו דרך המעטפת זהה בשתיהן.</li>
+<li>לפי חוק גאוס, השטף שווה למטען הכולל בתוך המעטפת (עד כדי \(\varepsilon_0\)). בבעיה הראשונה זה פשוט המטען הכולל על הדסקה, ובשנייה זה המטען הכולל על משטח ה-PEC.</li>
+<li>לכן המטען הכולל על הדסקה בבעיה הראשונה שווה למטען הכולל על משטח ה-PEC בבעיה השנייה: \(Q=\eta_0\pi a^2\).</li>
+</ul>
+<details><summary>חלקו את המטען במתח (S2.8) ומצאו את הקיבול.</summary><div>
+<div class="key">\[C=\frac QV=\frac{2\pi a^2\varepsilon_0}{\sqrt{a^2+(d-s)^2}-\sqrt{a^2+(d+s)^2}+2d}\tag{S2.9}\]</div>
+</div></details>
+</div></section>
+
+<section class="slide"><div class="in">
+<h2>לראות את הפתרון</h2>
+<p>התצוגה התלת-ממדית מציגה משטחים שווי פוטנציאל של הדסקה (אדום) מעל המישור המוארק (כחול), בתחום \(z\ge0\). הבעיה סימטרית סביב ציר \(z\), ולכן כל משטח הוא משטח סיבוב של קו שווה פוטנציאל מהחתך. המשטח הטורקיז הוא המשטח שעובר דרך \(z=d\), כלומר משטח ה-PEC של סעיף ב.2; שאר המשטחים צבועים לפי ערך הפוטנציאל. גררו כדי לסובב, וגלגלו כדי להתקרב. בלשונית "חתך דו-ממדי" רואים את המפה בחתך \(y=0\) (ציר \(z\) אופקי, כמו באיור). הפוטנציאל מחושב באינטגרציה נומרית על הדסקות.</p>
+<div class="seg" id="vw" role="group" aria-label="תצוגה"><button data-m="3d" aria-pressed="true">תלת ממד</button><button data-m="2d" aria-pressed="false">חתך דו-ממדי</button></div>
+<div class="seg" id="sf" role="group" aria-label="אילו משטחים"><button data-m="all" aria-pressed="true">כל המשטחים</button><button data-m="pec" aria-pressed="false">רק המשטח דרך \(z=d\)</button></div>
+<div class="seg" id="ct" role="group" aria-label="חיתוך"><button data-m="cut" aria-pressed="true">עם חלון חתוך</button><button data-m="full" aria-pressed="false">משטחים שלמים</button></div>
+<div class="ctl">
+<label for="sIn">\(s/a\): <span class="num" id="sInOut"></span><input type="range" id="sIn" min="0.3" max="3" step="0.05" value="1.2"></label>
+<label for="dIn">\(d/s\): <span class="num" id="dInOut"></span><input type="range" id="dIn" min="0.05" max="0.95" step="0.01" value="0.5"></label>
+</div>
+<div class="lab">
+<div><div class="map" id="m2" style="aspect-ratio:1.3;max-width:440px;display:none"><canvas id="cv"></canvas></div>
+<div class="map" id="m3" style="aspect-ratio:1.1;max-width:460px;cursor:grab;touch-action:none;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fdfdff,#e6e9f6)"><canvas id="c3" aria-label="משטחים שווי פוטנציאל בתלת ממד"></canvas><p id="m3msg" style="position:absolute;inset:auto 0 8px 0;text-align:center;font-size:13px;color:var(--mut);margin:0">גררו לסיבוב · גלגלת להתקרבות</p></div>
+<div class="scale">\(0\)<b id="sb"></b>\(\phi_{max}\)</div></div>
+<div><svg id="zp" style="width:100%;height:230px" aria-label="הפוטנציאל על הציר"></svg>
+<p class="legend"><span style="color:var(--pec)">━</span> הפוטנציאל על הציר (S2.7), ביחידות \(\eta_0a/2\varepsilon_0\) &nbsp; <span style="color:var(--teal)">●</span> הנקודה \(z=d\)</p>
+<p>הקיבול (S2.9): \(C/(\varepsilon_0a)=\) <span class="num" id="co"></span></p></div>
+</div>
+</div></section>
+</div>
+<aside id="aside" aria-label="סיכום ביניים">
+<h3>מה יש לנו עד כה</h3>
+<p>התוצאות החשובות מהשלבים הקודמים</p>
+<div id="empty">כאן יצטברו התוצאות החשובות ככל שנתקדם בפתרון.</div>
+<div class="it" data-from="2"><b>המרחק (S2.3)</b>\[|\mathbf r-\mathbf r'|=\sqrt{z^2+r'^2},\quad dq=\eta_0r'dr'd\phi\]</div>
+<div class="it" data-from="3"><b>דסקה אחת בראשית (S2.5)</b>\[\phi=\frac{\eta_0}{2\varepsilon_0}\big[\sqrt{z^2+a^2}-|z|\big]\]</div>
+<div class="it" data-from="3"><b>עם השיקוף (S2.7)</b>\[\phi=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(z-s)^2}-|z-s|\]\[\quad-\sqrt{a^2+(z+s)^2}+|z+s|\Big]\]</div>
+<div class="it" data-from="5"><b>המתח על המשטח (S2.8)</b>\[V=\frac{\eta_0}{2\varepsilon_0}\Big[\sqrt{a^2+(d-s)^2}\]\[\quad-\sqrt{a^2+(d+s)^2}+2d\Big]\]</div>
+<div class="it" data-from="6"><b>הקיבול (S2.9)</b>\[C=\frac QV=\frac{\eta_0\pi a^2}V\]עם \(V\) מ-(S2.8).</div>
+</aside>
+</main>
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line)}
+footer button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+footer button.go{background:var(--pec);color:var(--bg);border-color:var(--pec)}
+footer button:disabled{opacity:.4;cursor:default}
+footer div{display:flex;align-items:center;gap:12px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+<footer><button id="prev">→ הקודם</button><div><span id="cnt" dir="ltr">1 / 7</span><button id="sumBtn" aria-controls="aside">סיכום ביניים</button></div><button id="next" class="go">הבא ←</button></footer>
+<script>
+/* shared helpers for interactive slides */
+window.G=(()=>{
+const stops=[[-1,[33,102,172]],[-.5,[146,197,222]],[0,[247,247,247]],[.5,[244,165,130]],[1,[178,24,43]]];
+const cmap=v=>{v=Math.max(-1,Math.min(1,v));for(let s=1;s<stops.length;s++)if(v<=stops[s][0]){const[a0,c0]=stops[s-1],[a1,c1]=stops[s],t=(v-a0)/(a1-a0);return c0.map((c,q)=>c+(c1[q]-c)*t)}return stops[4][1]};
+/* heat(canvas, V(Float64Array, row-major, row 0 = top), W, H, {vmax, step, mask(Uint8Array: 1=masked), maskColor, clip, seq}) */
+function heat(cv,V,W,H,o={}){cv.width=W;cv.height=H;const cx=cv.getContext('2d'),img=cx.createImageData(W,H),d=img.data;
+ const vm=o.vmax||1,st=o.step||.1,cl=o.clip??1.2,mc=o.maskColor||[120,128,150];
+ const lv=v=>Math.abs(v)>cl||!isFinite(v)?NaN:Math.floor(v/st+1e-9);
+ for(let p=0;p<W*H;p++){const i=p%W,j=(p/W)|0;if(o.mask&&o.mask[p]){d[4*p]=mc[0];d[4*p+1]=mc[1];d[4*p+2]=mc[2];d[4*p+3]=255;continue}
+  const v=V[p]/vm;let c=o.seq?cmap(Math.max(0,Math.min(1,v))):cmap(v);
+  if(o.contours!==false){const a=lv(v),r=i<W-1&&!(o.mask&&o.mask[p+1])?lv(V[p+1]/vm):a,b=j<H-1&&!(o.mask&&o.mask[p+W])?lv(V[p+W]/vm):a;
+   if(a==a&&((a!==r&&r==r)||(a!==b&&b==b)))c=[40,40,48]}
+  d[4*p]=c[0];d[4*p+1]=c[1];d[4*p+2]=c[2];d[4*p+3]=255}
+ cx.putImageData(img,0,0);return cx}
+/* plot(svg,{x:[lo,hi],y:[lo,hi],xt:[[v,label]],yt:[[v,label]],xl:'label',curves:[{fn|pts,col,w,dash,op,n}],dots:[{x,y,col}],vlines:[{x,col,dash}],shade:[{x0,x1,col,op}],logy:bool}) */
+function plot(svg,o){const W=svg.clientWidth||400,H=svg.clientHeight||230,l=o.l||50,r=14,t=12,b=34;
+ const ly=o.logy,tr=v=>ly?Math.log10(v):v,[x0,x1]=o.x,[y0,y1]=o.y.map(tr);
+ const X=x=>l+(x-x0)/(x1-x0)*(W-l-r),Y=v=>{const q=tr(v);return Math.max(t-4,Math.min(H-b+4,t+(y1-q)/(y1-y0)*(H-t-b)))};
+ let s='';for(const sh of o.shade||[])s+=`<rect x="${X(sh.x0)}" y="${t}" width="${X(sh.x1)-X(sh.x0)}" height="${H-t-b}" fill="${sh.col||'var(--gnd)'}" fill-opacity="${sh.op||.12}"/>`;
+ for(const[v,lb]of o.yt||[])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" style="font-style:normal">${lb}</text>`;
+ for(const[v,lb]of o.xt||[])s+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle" font-size="13">${lb}</text>`;
+ if(o.xl)s+=`<text x="${W-r}" y="${H-26}" text-anchor="end" font-size="13">${o.xl}</text>`;
+ for(const vl of o.vlines||[])s+=`<line x1="${X(vl.x)}" x2="${X(vl.x)}" y1="${t}" y2="${H-b}" stroke="${vl.col||'var(--ink)'}" stroke-dasharray="${vl.dash||'5 4'}" stroke-opacity="${vl.op||.7}"/>`;
+ for(const c of o.curves||[]){let d='',pen=false;const pts=c.pts||Array.from({length:(c.n||400)+1},(_,k)=>{const x=x0+(x1-x0)*k/(c.n||400);return[x,c.fn(x)]});
+  for(const[x,y]of pts){if(y==null||!isFinite(y)||(ly&&y<=0)){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);pen=true}
+  s+=`<path d="${d}" fill="none" stroke="${c.col||'var(--pec)'}" stroke-width="${c.w||2.2}" stroke-opacity="${c.op||1}" ${c.dash?`stroke-dasharray="${c.dash}"`:''}/>`}
+ for(const p of o.dots||[])s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5}" fill="${p.col||'var(--pec)'}" stroke="var(--bg)" stroke-width="2"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+const $=id=>document.getElementById(id);
+/* bind range: returns getter; out element id = id+'Out' */
+function range(id,cb,fmt=v=>v){const e=$(id),o=$(id+'Out');const f=()=>{if(o)o.textContent=fmt(+e.value);cb&&cb()};e.addEventListener('input',f);return{get:()=>+e.value,set:v=>{e.value=v;if(o)o.textContent=fmt(+e.value)},el:e,refresh:()=>{if(o)o.textContent=fmt(+e.value)}}}
+function seg(sel,cb){const bs=[...document.querySelectorAll(sel+' button')];let m=bs.find(b=>b.getAttribute('aria-pressed')=='true')?.dataset.m;
+ const set=v=>{m=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==v))};bs.forEach(b=>b.onclick=()=>{set(b.dataset.m);cb&&cb()});return{get:()=>m,set}}
+function onResize(el,cb){const ro=new ResizeObserver(()=>cb());ro.observe(el);return ro}
+return{cmap,heat,plot,range,seg,onResize,$};
+})();
+</script>
+<script>
+{
+const NR=20,NP=20,W=208,Hh=160;
+function field(s){const Zm=2*s+1.6,Xm=(Zm)/1.3,V=new Float64Array(W*Hh);
+ const rr=[],cs=[];for(let k=0;k<NR;k++)rr.push((k+.5)/NR);for(let k=0;k<NP;k++)cs.push(Math.cos(Math.PI*(k+.5)/NP));
+ for(let j=0;j<Hh;j++){const rho=Math.abs(Xm-2*Xm*(j+.5)/Hh);for(let i=0;i<W;i++){const z=Zm*(i+.5)/W;let sum=0;
+  for(const r of rr){const a2=rho*rho+r*r;for(const c of cs){const b=a2-2*rho*r*c;sum+=r*(1/Math.sqrt(b+(z-s)**2+1e-5)-1/Math.sqrt(b+(z+s)**2))}}
+  V[j*W+i]=sum/(NR*NP)}}return{V,Zm,Xm}}
+const axis=(z,s)=>Math.sqrt(1+(z-s)**2)-Math.abs(z-s)-Math.sqrt(1+(z+s)**2)+Math.abs(z+s);
+function paint(cv,F,s,d){const vmax=axis(s,s),Vd=axis(d*s,s),V=F.V;
+ const cx=G.heat(cv,V,W,Hh,{vmax,step:.1,clip:1}),img=cx.getImageData(0,0,W,Hh),px=img.data;
+ for(let j=1;j<Hh-1;j++)for(let i=1;i<W-1;i++){const p=j*W+i,a=V[p]>Vd;if(a!==(V[p+1]>Vd)||a!==(V[p+W]>Vd)){for(const q of[p,p+1,p-W,p+W]){px[4*q]=13;px[4*q+1]=151;px[4*q+2]=163}}}
+ cx.putImageData(img,0,0);
+ const zx=z=>z/F.Zm*W,xy=x=>(F.Xm-x)/(2*F.Xm)*Hh;
+ cx.fillStyle='#3a4bd6';cx.fillRect(0,0,3,Hh);cx.fillStyle='#e2553a';cx.fillRect(zx(s)-1.5,xy(1),3,xy(-1)-xy(1));
+ cx.beginPath();cx.arc(zx(d*s),xy(0),3.5,0,7);cx.fillStyle='#0d97a3';cx.fill()}
+const cv=G.$('cv'),cv0=G.$('cv0'),zp=G.$('zp');let F=null,Fs=-1,pend=0;
+const S=G.range('sIn',sched,v=>v.toFixed(2)),D=G.range('dIn',sched,v=>v.toFixed(2));
+function sched(){if(!pend)pend=requestAnimationFrame(()=>{pend=0;draw()})}
+function draw(){const s=S.get(),d=D.get();if(Fs!==s){F=field(s);Fs=s}if(vw.get()=='2d')paint(cv,F,s,d);else T3.update(s,d);
+ const Zm=F.Zm;G.plot(zp,{x:[0,Zm],y:[0,axis(s,s)*1.1],xt:[[0,'0'],[s,'s'],[2*s,'2s']],yt:[[0,'0'],[.5,'0.5'],[1,'1']],xl:'z',vlines:[{x:s,col:'var(--chg)'}],
+  curves:[{fn:z=>axis(z,s),col:'var(--pec)',w:2.6}],dots:[{x:d*s,y:axis(d*s,s),col:'var(--teal)'}]});
+ G.$('co').textContent=(2*Math.PI/(Math.sqrt(1+(d*s-s)**2)-Math.sqrt(1+(d*s+s)**2)+2*d*s)).toFixed(3)}
+G.onResize(zp,()=>{if(F)draw()});
+/* ---------- 3D equipotential surfaces (surfaces of revolution of the contours φ(ρ,z)=V) ---------- */
+const LEV=[.12,.22,.34,.48,.64,.82];const LC=f=>{const a=[143,166,232],b=[170,120,214],c=[226,85,58];const t=Math.max(0,Math.min(1,f)),u=t<.5?t*2:(t-.5)*2,p=t<.5?a:b,q=t<.5?b:c;return p.map((x,k)=>Math.round(x+(q[k]-x)*u))};
+const sb=G.$('sb');function setBar(){sb.style.background=vw.get()=='3d'?`linear-gradient(90deg,rgb(${LC(0)}),rgb(${LC(.5)}),rgb(${LC(1)}))`:'linear-gradient(90deg,#f7f7f7,#f4a582,#b2182b)'}
+const T3=(()=>{let THREE=null,ren,scn,cam,grp,hi,ok=false,want=null,th=.75,ph=1.2,dist=0,tgt=0,grid=null,gs=-1;
+ const c3=G.$('c3'),m3=G.$('m3'),msg=G.$('m3msg');
+ function load(){if(window.THREE){init();return}const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=init;sc.onerror=()=>{msg.textContent='לא הצלחתי לטעון את ספריית התלת-ממד (three.js).'};document.head.appendChild(sc)}
+ function init(){THREE=window.THREE;try{ren=new THREE.WebGLRenderer({canvas:c3,antialias:true,alpha:true})}catch(e){msg.textContent='הדפדפן לא תומך ב-WebGL.';return}
+  ren.setPixelRatio(Math.min(2,devicePixelRatio||1));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(34,1,.05,200);
+  scn.add(new THREE.HemisphereLight(0xffffff,0x8090b0,.75));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(3,6,4);scn.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,.25);dl2.position.set(-4,2,-3);scn.add(dl2);
+  grp=new THREE.Group();scn.add(grp);ok=true;resize();if(want)update(...want)}
+ /* potential on a (ρ,z) grid, same quadrature as the 2D map; units η0 a/2ε0, a=1 */
+ function mkGrid(s){const Z=2*s+1.6,R=Math.max(1.8,Z/1.25),nr=64,nz=Math.round(64*Z/R),V=new Float64Array((nr+1)*(nz+1));
+  const rr=[],cs=[];for(let k=0;k<NR;k++)rr.push((k+.5)/NR);for(let k=0;k<NP;k++)cs.push(Math.cos(Math.PI*(k+.5)/NP));
+  for(let j=0;j<=nz;j++){const z=Z*j/nz;for(let i=0;i<=nr;i++){const rho=R*i/nr;let sum=0;for(const r of rr){const a2=rho*rho+r*r;for(const c of cs){const b=a2-2*rho*r*c;sum+=r*(1/Math.sqrt(b+(z-s)**2+1e-4)-1/Math.sqrt(b+(z+s)**2))}}V[j*(nr+1)+i]=sum/(NR*NP)}}
+  return{V,nr,nz,R,Z,at:(i,j)=>V[j*(nr+1)+i]}}
+ /* marching squares → list of segments [ρ1,z1,ρ2,z2] */
+ function contour(g,L){const out=[],{nr,nz,R,Z}=g,dr=R/nr,dz=Z/nz;
+  for(let j=0;j<nz;j++)for(let i=0;i<nr;i++){const v=[g.at(i,j),g.at(i+1,j),g.at(i+1,j+1),g.at(i,j+1)],P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],pts=[];
+   for(let e=0;e<4;e++){const a=v[e],b=v[(e+1)%4];if((a>L)!==(b>L)){const t=(L-a)/(b-a),p=P[e],q=P[(e+1)%4];pts.push([(p[0]+t*(q[0]-p[0]))*dr,(p[1]+t*(q[1]-p[1]))*dz])}}
+   if(pts.length==2)out.push([...pts[0],...pts[1]]);else if(pts.length==4){out.push([...pts[0],...pts[1]]);out.push([...pts[2],...pts[3]])}}return out}
+ function grad(g,rho,z){/* bilinear interpolation of the centered-difference gradient */
+  const fi=Math.min(g.nr-1.001,Math.max(1,rho/g.R*g.nr)),fj=Math.min(g.nz-1.001,Math.max(1,z/g.Z*g.nz)),i=Math.floor(fi),j=Math.floor(fj),u=fi-i,w=fj-j,hr=2*g.R/g.nr,hz=2*g.Z/g.nz;
+  const gr=(a,b)=>(g.at(Math.min(g.nr,a+1),b)-g.at(a-1,b))/hr,gz=(a,b)=>(g.at(a,Math.min(g.nz,b+1))-g.at(a,b-1))/hz,bl=f=>f(i,j)*(1-u)*(1-w)+f(i+1,j)*u*(1-w)+f(i,j+1)*(1-u)*w+f(i+1,j+1)*u*w;
+  return[bl(gr),bl(gz)]}
+ function surf(g,L,col,op,cut,hiL){const segs=contour(g,L);if(!segs.length)return null;const NA=cut?54:64,a0=cut?.5*Math.PI:0,a1=2*Math.PI,pos=[],nor=[],idx=[];
+  for(let[r1,z1,r2,z2]of segs){/* orient each strip so its winding agrees with the normal −∇φ (else DoubleSide lighting flips per strip) */
+   {const[gr,gz]=grad(g,(r1+r2)/2,(z1+z2)/2);if((z2-z1)*(-gr)+(r1-r2)*(-gz)<0)[r1,z1,r2,z2]=[r2,z2,r1,z1]}
+   const base=pos.length/3;for(const[r,z]of[[r1,z1],[r2,z2]]){const[gr,gz]=grad(g,r,z),m=Math.hypot(gr,gz)||1;
+    for(let k=0;k<=NA;k++){const a=a0+(a1-a0)*k/NA,c=Math.cos(a),sn=Math.sin(a);pos.push(r*c,z,r*sn);nor.push(-gr/m*c,-gz/m,-gr/m*sn)}}
+   for(let k=0;k<NA;k++){const p=base+k,q=base+NA+1+k;idx.push(p,q,p+1,p+1,q,q+1)}}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));geo.setIndex(idx);
+  const mat=new THREE.MeshPhongMaterial({color:new THREE.Color(`rgb(${col})`),transparent:op<1,opacity:op,side:THREE.DoubleSide,depthWrite:hiL,shininess:25,specular:0x222222});
+  if(hiL)return new THREE.Mesh(geo,mat);
+  const g2=new THREE.Group(),mb=new THREE.Mesh(geo,mat.clone()),mf=new THREE.Mesh(geo,mat);mb.material.side=THREE.BackSide;mf.material.side=THREE.FrontSide;mb.renderOrder=1;mf.renderOrder=2;g2.add(mb,mf);return g2}
+ function clear(){const dis=o=>{o.children?.forEach(dis);o.geometry?.dispose();o.material?.dispose()};while(grp.children.length)dis(grp.children.pop())}
+ function update(s,d){want=[s,d];if(!ok)return;if(gs!==s){grid=mkGrid(s);gs=s;tgt=s*.75;dist=Math.max(6,grid.Z*2.7)}
+  clear();const vmax=axis(s,s),Vd=axis(d*s,s),cut=ct.get()=='cut',all=sf.get()=='all',R=grid.R;
+  /* ground plane, disc, axis */
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(2*R,2*R),new THREE.MeshPhongMaterial({color:0x3a4bd6,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));pl.rotation.x=-Math.PI/2;grp.add(pl);
+  const gh=new THREE.GridHelper(2*R,12,0x3a4bd6,0x6f7fe0);gh.material.transparent=true;gh.material.opacity=.45;grp.add(gh);
+  const dk=new THREE.Mesh(new THREE.CircleGeometry(1,72),new THREE.MeshPhongMaterial({color:0xe2553a,side:THREE.DoubleSide,shininess:30}));dk.rotation.x=-Math.PI/2;dk.position.y=s;grp.add(dk);
+  const ax=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,grid.Z*1.05,0)]),new THREE.LineDashedMaterial({color:0x667085,dashSize:.08,gapSize:.06}));ax.computeLineDistances();grp.add(ax);
+  const pt=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),new THREE.MeshPhongMaterial({color:0x0d97a3}));pt.position.y=d*s;grp.add(pt);
+  const h=surf(grid,Vd,'13,151,163',.82,cut,true);if(h)grp.add(h);
+  if(all)for(const f of LEV){const L=f*vmax;if(Math.abs(L-Vd)<.04*vmax)continue;const m=surf(grid,L,LC(f).join(','),.26,cut,false);if(m)grp.add(m)}
+  render()}
+ function render(){if(!ok)return;const x=dist*Math.sin(ph)*Math.cos(th),y=tgt+dist*Math.cos(ph),z=dist*Math.sin(ph)*Math.sin(th);cam.position.set(x,y,z);cam.lookAt(0,tgt,0);ren.render(scn,cam)}
+ function resize(){if(!ok)return;const w=m3.clientWidth,h=m3.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render()}
+ let drag=null;m3.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];m3.setPointerCapture(e.pointerId);m3.style.cursor='grabbing'});
+ m3.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*.008;ph=Math.max(.15,Math.min(Math.PI-.15,ph-(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];msg.style.opacity=0;render()});
+ const up=()=>{drag=null;m3.style.cursor='grab'};m3.addEventListener('pointerup',up);m3.addEventListener('pointercancel',up);
+ m3.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(2,Math.min(40,dist*Math.exp(e.deltaY*.0012)));render()},{passive:false});
+ m3.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();th+=k[0];ph=Math.max(.15,Math.min(Math.PI-.15,ph+k[1]));render()}});m3.tabIndex=0;
+ G.onResize(m3,resize);
+ return{load,update,view:()=>({th,ph,dist}),setView:v=>{if(v){th=v.th??th;ph=v.ph??ph;if(v.dist)dist=v.dist}}}})();
+const vw=G.seg('#vw',()=>{const t=vw.get()=='3d';G.$('m2').style.display=t?'none':'';G.$('m3').style.display=t?'':'none';G.$('sf').style.display=G.$('ct').style.display=t?'':'none';setBar();draw()});
+const sf=G.seg('#sf',draw),ct=G.seg('#ct',draw);
+window.Q={init(st){if(st.s)S.set(st.s);if(st.d)D.set(st.d);if(st.vw)vw.set(st.vw);if(st.sf)sf.set(st.sf);if(st.ct)ct.set(st.ct);S.refresh();D.refresh();T3.setView(st.cam);const t=vw.get()=='3d';G.$('m2').style.display=t?'none':'';G.$('m3').style.display=t?'':'none';G.$('sf').style.display=G.$('ct').style.display=t?'':'none';setBar();T3.load();const F0=field(1.2);paint(cv0,F0,1.2,.5);draw()},state:()=>({s:S.get(),d:D.get(),vw:vw.get(),sf:sf.get(),ct:ct.get(),cam:T3.view()})};
+}
+</script>
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')],prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const items=[...document.querySelectorAll('.it')],empty=document.getElementById('empty'),aside=document.getElementById('aside');
+let cur=0;
+const show=i=>{cur=i;prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i==0;nx.disabled=i==S.length-1;
+ let any=false;items.forEach(e=>{const f=+e.dataset.from;e.classList.toggle('on',f<=i);e.classList.toggle('new',f==i);any||=f<=i});
+ empty.style.display=any?'none':'block';const nw=items.find(e=>+e.dataset.from==i);if(nw)nw.scrollIntoView({block:'nearest',behavior:'smooth'});
+ window.Q?.slide?.(i,S[i])};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});show(i)};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.getElementById('sumBtn').onclick=()=>aside.classList.toggle('open');
+aside.onclick=e=>{if(e.target==aside&&matchMedia('(max-width:900px)').matches)aside.classList.remove('open')};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&S.indexOf(e.target)!=cur)show(S.indexOf(e.target))},{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key=='ArrowLeft'||e.key=='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key=='Escape')aside.classList.remove('open')});
+window.NAV={start(st){const D=document.querySelectorAll('details');(st?.open||[]).forEach((o,k)=>{if(D[k])D[k].open=o});try{window.Q?.init?.(st?.q||{})}catch(e){console.error(e)}show(0);go(st?.i|0,false)},
+ state:()=>({i:cur,open:[...document.querySelectorAll('details')].map(x=>x.open),q:window.Q?.state?.()||{}})};
+}
+</script>
+<script>
+{const hot=window.claude?.hot;hot?.snapshot(()=>window.NAV.state());
+hot?.ready?hot.ready(d=>window.NAV.start(d)):window.NAV.start(hot?.data??{});}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

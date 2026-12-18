@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרון מודרך – שאלה 3: תיל טעון במעטפת ריבועית</title>
+<meta name="claude:search" content="Guided step-by-step solution in Hebrew, built as a slide deck, for a homework problem on separation of variables: a charged line inside a grounded square conducting shell. It follows the official solution's steps and equation numbers, keeps a running summary column of key results on the left, and ends with an interactive heat map of the potential with a slider for the number of Fourier terms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#14171f,#e8ebf2);--mut:light-dark(#5a6170,#9aa3b5);--pec:light-dark(#2340b8,#8ea0ff);--chg:light-dark(#c8341c,#ff8466);--gnd:light-dark(#6b7385,#8a93a8);--soft:light-dark(#f1f3fa,#182034);--line:light-dark(#d9deea,#2c3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--pec)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+svg{direction:ltr}
+svg text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--pec:light-dark(#3a4bd6,#9eabff);--chg:light-dark(#e2553a,#ff9077);--teal:light-dark(#0d97a3,#53d3c8);--gnd:light-dark(#6e7591,#8d95b3);--ink:light-dark(#141a2e,#e8ebf6);--mut:light-dark(#596181,#a5adc8);--line:light-dark(rgb(58 72 140/.16),rgb(190 205 255/.14));--bg:light-dark(#eef1fa,#090d1b);--soft:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.05));--glass:light-dark(rgb(255 255 255/.55),rgb(20 27 52/.55));--gb:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.10));--card:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.045));--shc:light-dark(rgb(36 48 130/.32),rgb(0 0 0/.7));--sh:0 14px 40px -18px var(--shc);--grad:linear-gradient(135deg,var(--pec),var(--teal))}
+html body{background:radial-gradient(900px 620px at 88% -8%,light-dark(rgb(99 112 241/.30),rgb(80 90 230/.32)),transparent 62%),radial-gradient(760px 560px at 2% 28%,light-dark(rgb(16 185 170/.22),rgb(13 150 140/.24)),transparent 62%),radial-gradient(860px 620px at 55% 112%,light-dark(rgb(250 120 100/.22),rgb(230 80 60/.18)),transparent 62%),var(--bg);background-attachment:fixed}
+html header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb);box-shadow:var(--sh);position:relative;z-index:3}
+html header b{letter-spacing:-.01em}
+html .bar{height:7px;background:light-dark(rgb(58 72 140/.12),rgb(255 255 255/.08));border-radius:99px}
+html .bar i{background:var(--grad);border-radius:99px;box-shadow:0 0 12px light-dark(rgb(58 75 214/.45),rgb(120 140 255/.5))}
+html header a.home{background:var(--card);border:1px solid var(--gb);border-radius:99px;box-shadow:var(--sh)}
+html header a.home:hover{background:light-dark(#fff,rgb(255 255 255/.12))}
+html .slide{padding:22px clamp(12px,3vw,40px) 34px}
+html .slide>.in{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,42px)}
+html h1{letter-spacing:-.015em}
+html h2{letter-spacing:-.01em;color:var(--pec)}
+html h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:var(--grad);margin-top:12px}
+html .box{background:var(--card);border:1px solid var(--gb);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html .key{border:2px solid transparent;border-radius:18px;background:linear-gradient(light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92)),light-dark(rgb(255 255 255/.9),rgb(18 24 46/.92))) padding-box,var(--grad) border-box;box-shadow:0 10px 28px -16px light-dark(rgb(58 75 214/.55),rgb(80 100 255/.5))}
+html details{background:var(--card);border:1px solid var(--gb);border-inline-start:4px solid var(--chg);border-radius:16px;box-shadow:0 6px 18px -12px light-dark(rgb(36 48 130/.25),rgb(0 0 0/.6))}
+html summary{border-radius:12px}
+html .steps>li::before{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px light-dark(rgb(58 75 214/.7),rgb(0 0 0/.8))}
+html .part{background:var(--grad);color:#fff;border-radius:8px;box-shadow:0 4px 10px -5px rgb(58 75 214/.6)}
+html figure{background:var(--card);border:1px solid var(--gb);border-radius:20px;padding:16px 14px 12px;box-shadow:0 8px 22px -16px light-dark(rgb(36 48 130/.35),rgb(0 0 0/.6))}
+html .opt>*{border-bottom-color:var(--line)}
+html aside{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-inline-start:1px solid var(--gb)}
+html aside h3{color:var(--pec)}
+html .it{background:var(--card);border:1px solid var(--gb);border-inline-start:3px solid light-dark(rgb(58 72 140/.18),rgb(255 255 255/.12));border-radius:14px;box-shadow:0 6px 16px -12px light-dark(rgb(36 48 130/.3),rgb(0 0 0/.6))}
+html .it.new{border-inline-start-color:var(--chg);box-shadow:0 0 0 3px light-dark(rgb(226 85 58/.12),rgb(255 144 119/.12)),0 8px 20px -12px rgb(226 85 58/.45)}
+html footer{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--gb);position:relative;z-index:3}
+html footer button{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:8px 22px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+html footer button.go{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px light-dark(rgb(58 75 214/.7),rgb(80 100 255/.6))}
+html footer button:not(:disabled):hover{transform:translateY(-1px)}
+html .seg{background:var(--card);border:1px solid var(--gb);border-radius:99px;padding:3px;gap:2px;box-shadow:var(--sh)}
+html .seg button{border-radius:99px}
+html .seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px rgb(58 75 214/.8)}
+html .play{background:var(--grad);border:0;border-radius:99px;color:#fff;box-shadow:0 10px 24px -10px rgb(58 75 214/.7)}
+html .map{box-shadow:0 16px 36px -20px light-dark(rgb(36 48 130/.55),rgb(0 0 0/.8))}
+html .num{color:var(--pec)}
+html input[type=range]{accent-color:var(--pec)}
+@media(max-width:900px){html aside{background:light-dark(rgb(246 248 255/.9),rgb(14 19 38/.9))}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line)}
+header span{color:var(--mut);font-size:15px}
+header a.home{color:var(--pec);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+header a.home:hover{background:var(--soft)}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pec);transition:width .3s}
+@media(max-width:600px){header span{display:none}}
+</style>
+<header><a class="home" href="index.html">→ כל הפתרונות</a><b>שדות אלקטרומגנטיים</b><span>פתרון מודרך · תרגיל בית 6 · שאלה 3</span><div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:26px clamp(16px,3.5vw,48px) 40px;direction:rtl}
+.in{max-width:940px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.box>b:first-child{color:var(--pec)}
+.key{border:2px solid var(--pec);border-radius:12px;padding:8px 18px;margin:14px 0}
+details{border-inline-start:4px solid var(--chg);background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"נסו בעצמכם · ";color:var(--chg);font-weight:700}
+summary::after{content:"  (לחצו להצגת הפתרון)";color:var(--mut);font-weight:400;font-size:14px}
+details[open] summary::after{content:""}
+details>div{border-top:1px dashed var(--line);padding:10px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:18px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pec);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.part{display:inline-block;background:var(--pec);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:700;margin-inline-end:6px}
+figure{margin:0;text-align:center}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+</style>
+
+<style>
+aside{border-inline-start:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:18px 16px 30px;font-size:15px;line-height:1.5}
+aside h3{margin:0 0 4px;font-size:17px;color:var(--pec)}
+aside>p{color:var(--mut);font-size:13px;margin:0 0 12px}
+.it{display:none;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;border-inline-start:3px solid var(--line)}
+.it.on{display:block}.it.new{border-inline-start-color:var(--chg)}
+.it b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.it .katex{font-size:1em}.it .katex-display{margin:.3em 0}
+#empty{color:var(--mut);font-size:14px}
+#sumBtn{display:none}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;position:fixed;inset:60px 0 70px 0;z-index:5;border:0;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
+ aside.open{display:block}
+ #sumBtn{display:inline-block}
+}
+</style>
+<main>
+<div class="deck" id="deck">
+
+<!-- 0: question -->
+<section class="slide"><div class="in">
+<p style="color:var(--chg);font-weight:700;margin:0 0 8px">פתרון מודרך · הפרדת משתנים בקואורדינטות קרטזיות</p>
+<h1 style="font-size:clamp(30px,4.2vw,46px)">שאלה 3: תיל טעון במרכז מעטפת ריבועית מוארקת</h1>
+<div class="two"><div>
+<p>נתונה מעטפת PEC ריבועית, אינסופית ומוארקת. אורך צלעות הריבוע הוא \(a\). במרכז המעטפת מוצב תיל דק ואינסופי, טעון בצפיפות מטען אורכית \(\lambda\). חשבו את הפוטנציאל בתוך המבנה:</p>
+<p><span class="part">א</span>בטאו את הפוטנציאל כסכום של פתרון פרטי עבור תיל טעון, \(\phi_p\), ופתרון הומוגני למשוואת לפלס, \(\phi_h\). מצאו את הפתרון הפרטי ואת תנאי השפה עבור הפתרון ההומוגני.</p>
+<p><span class="part">ב</span>פרקו את הפתרון ההומוגני לסכום של שני פתרונות, כך שלכל אחד מהם יש שתי צלעות נגדיות שעליהן הוא מתאפס. מצאו כל אחד מהפתרונות. אין צורך לפתור את האינטגרלים של פיתוח פורייה, אבל יש לכתוב אותם במפורש.</p>
+<div class="box">בעמודה השמאלית יצטברו התוצאות החשובות מכל שלב, כך שתמיד יהיו לפניכם.<br>ניווט: הכפתורים בתחתית המסך או מקשי החצים במקלדת.</div>
+</div>
+<figure>
+<svg viewBox="0 0 320 320" style="width:100%;max-width:360px" aria-label="מעטפת ריבועית מוארקת ותיל טעון במרכזה">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker>
+<radialGradient id="gl"><stop offset="0" stop-color="var(--chg)" stop-opacity=".35"/><stop offset="1" stop-color="var(--chg)" stop-opacity="0"/></radialGradient></defs>
+<rect x="70" y="70" width="180" height="180" fill="var(--pec)" fill-opacity=".05"/>
+<line x1="28" y1="160" x2="296" y2="160" stroke="var(--mut)" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="160" y1="300" x2="160" y2="22" stroke="var(--mut)" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="70" y="70" width="180" height="180" fill="none" stroke="var(--pec)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M215,253v20M203,273h24M208,279h14M213,285h4" stroke="var(--gnd)" stroke-width="2.2" fill="none"/>
+<circle cx="160" cy="160" r="22" fill="url(#gl)"/><circle cx="160" cy="160" r="7.5" fill="var(--chg)"/>
+<text x="171" y="150" font-size="21" style="fill:var(--chg)">λ</text>
+<text x="290" y="180" font-size="18">x</text><text x="170" y="30" font-size="18">y</text>
+<text x="256" y="180" font-size="16">a/2</text><text x="26" y="180" font-size="16">−a/2</text>
+<text x="167" y="92" font-size="16">a/2</text><text x="167" y="240" font-size="16">−a/2</text>
+<text x="252" y="64" font-size="15" style="font-style:normal;fill:var(--pec);font-family:Heebo,sans-serif;font-weight:700">PEC</text>
+</svg>
+<figcaption>מעטפת PEC ריבועית ומוארקת, ותיל טעון בצפיפות \(\lambda\) במרכזה</figcaption>
+</figure>
+</div>
+</div></section>
+
+<!-- 1: S3.A particular -->
+<section class="slide"><div class="in">
+<h2>סעיף א': הפתרון הפרטי</h2>
+<p>נכתוב את הפתרון כסכום של פתרון הומוגני ופתרון פרטי:</p>
+\[\phi=\phi_h+\phi_p\]
+<p>את הפתרון הפרטי אפשר למצוא מיד: זהו הפוטנציאל של תיל טעון אינסופי במרחב חופשי. נזכיר איך מקבלים אותו:</p>
+<ol class="steps">
+<li><b>השדה מחוק גאוס.</b> בגלל הסימטריה הגלילית השדה רדיאלי, וגודלו תלוי רק במרחק \(R=\sqrt{x^2+y^2}\) מהתיל. נבחר משטח גאוס גלילי ברדיוס \(R\) ובאורך \(L\) סביב התיל:
+\[\oint\mathbf E\cdot d\mathbf S=E(R)\,2\pi RL=\frac{\lambda L}{\varepsilon_0}\quad\Rightarrow\quad \mathbf E=\frac{\lambda}{2\pi\varepsilon_0R}\,\hat{\mathbf R}\]</li>
+<li><b>הפוטנציאל מאינטגרציה של השדה</b> מנקודת ייחוס \(R_{ref}\), שבה הפוטנציאל אפס:
+\[\phi_p(R)=-\int_{R_{ref}}^{R}E(R')\,dR'=-\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{R}{R_{ref}}\]</li>
+<li><b>בחירת נקודת הייחוס.</b> את נקודת הייחוס של פוטנציאל התיל נקבע על המעטפת המוארקת, למשל בנקודה \(\mathbf r_{ref}=\tfrac a2\hat{\mathbf x}\), כלומר \(R_{ref}=a/2\):
+<div class="key">\[\phi_p=-\frac{\lambda}{2\pi\varepsilon_0}\ln\!\left(2R/a\right)\tag{S3.1}\]</div></li>
+</ol>
+</div></section>
+
+<!-- 2: S3.A BCs -->
+<section class="slide"><div class="in">
+<h2>סעיף א': תנאי השפה של הפתרון ההומוגני</h2>
+<p>המעטפת מוארקת, ולכן הפוטנציאל הכולל מתאפס על השפה \(S\):</p>
+\[\phi\Big|_S=\Big(\phi_h+\phi_p\Big)\Big|_S=0\tag{S3.2}\]
+<p>מכאן \(\phi_h|_S=-\phi_p|_S\). על הצלעות \(y=\pm\frac a2\) מתקיים \(R=\sqrt{x^2+(a/2)^2}\), ועל הצלעות \(x=\pm\frac a2\) מתקיים \(R=\sqrt{(a/2)^2+y^2}\).</p>
+<details><summary>הציבו את \(\phi_p\) וכתבו את תנאי השפה של \(\phi_h\) על כל אחת מהצלעות.</summary><div>
+<p>תנאי השפה עבור הבעיה ההומוגנית הם:</p>
+\[\phi_h\Big|_S=-\phi_p\Big|_S=\frac{\lambda}{2\pi\varepsilon_0}\begin{cases}\ln\!\Big(2\sqrt{x^2+(\frac a2)^2}\big/a\Big) & |x|\le\frac a2,\ y=\pm\frac a2\\[6pt]\ln\!\Big(2\sqrt{(\frac a2)^2+y^2}\big/a\Big) & x=\pm\frac a2,\ |y|\le\frac a2\end{cases}\tag{S3.3}\]
+</div></details>
+</div></section>
+
+<!-- 3: S3.B decomposition -->
+<style>
+.f7{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;direction:ltr;margin:6px 0}
+.pan{width:200px;text-align:center}
+.pan>svg{width:100%;height:auto;display:block}
+.pan .lb{font-size:13px;line-height:1.3;min-height:3.2em;color:var(--mut)}
+.pan .lb .katex{font-size:1em;color:var(--ink)}
+.op{font-size:30px;color:var(--mut);padding-bottom:3.2em}
+</style>
+<section class="slide"><div class="in">
+<h2>סעיף ב': פירוק הפתרון ההומוגני</h2>
+<p>נגדיר שתי בעיות הומוגניות באופן הבא:</p>
+\[\phi_h^{(1)}\Big|_S=\frac{\lambda}{2\pi\varepsilon_0}\begin{cases}\ln\!\Big(2\sqrt{x^2+(\frac a2)^2}\big/a\Big) & |x|\le\frac a2,\ y=\pm\frac a2\\[6pt]0 & x=\pm\frac a2,\ |y|\le\frac a2\end{cases}\tag{S3.4}\]
+\[\phi_h^{(2)}\Big|_S=\frac{\lambda}{2\pi\varepsilon_0}\begin{cases}0 & |x|\le\frac a2,\ y=\pm\frac a2\\[6pt]\ln\!\Big(2\sqrt{(\frac a2)^2+y^2}\big/a\Big) & x=\pm\frac a2,\ |y|\le\frac a2\end{cases}\tag{S3.5}\]
+<figure>
+<div class="f7">
+ <div class="pan"><svg viewBox="0 0 200 200" aria-label="הבעיה ההומוגנית המקורית">
+  <rect x="40" y="40" width="120" height="120" fill="var(--chg)" fill-opacity=".06"/>
+  <path d="M40,40H160V160H40Z" fill="none" stroke="var(--chg)" stroke-width="6" stroke-linejoin="round"/>
+  <text x="84" y="106" font-size="22">ϕ<tspan font-size="14" dy="6">h</tspan></text></svg>
+  <div class="lb">על כל הצלעות:<br>(S3.3)</div></div>
+ <div class="op">=</div>
+ <div class="pan"><svg viewBox="0 0 200 200" aria-label="בעיה 1: מוארקת על הצלעות הצדדיות">
+  <rect x="40" y="40" width="120" height="120" fill="var(--chg)" fill-opacity=".06"/>
+  <line x1="40" y1="40" x2="40" y2="160" stroke="var(--gnd)" stroke-width="6"/><line x1="160" y1="40" x2="160" y2="160" stroke="var(--gnd)" stroke-width="6"/>
+  <line x1="37" y1="40" x2="163" y2="40" stroke="var(--chg)" stroke-width="6"/><line x1="37" y1="160" x2="163" y2="160" stroke="var(--chg)" stroke-width="6"/>
+  <path d="M37,100H16v10M6,110h20M10,116h12M14,122h4M163,100H184v10M174,110h20M178,116h12M182,122h4" stroke="var(--gnd)" stroke-width="2" fill="none"/>
+  <text x="76" y="106" font-size="22">ϕ<tspan font-size="14" dy="6">h</tspan><tspan font-size="14" dy="-20">(1)</tspan></text>
+  <text x="78" y="28" font-size="14" style="fill:var(--chg)">y = a/2</text><text x="74" y="184" font-size="14" style="fill:var(--chg)">y = −a/2</text></svg>
+  <div class="lb">על הצלעות האדומות:<br>\(\frac{\lambda}{2\pi\varepsilon_0}\ln\!\big(2\sqrt{x^2+(\frac a2)^2}/a\big)\)</div></div>
+ <div class="op">+</div>
+ <div class="pan"><svg viewBox="0 0 200 200" aria-label="בעיה 2: מוארקת על הצלעות העליונה והתחתונה">
+  <rect x="40" y="40" width="120" height="120" fill="var(--chg)" fill-opacity=".06"/>
+  <line x1="40" y1="40" x2="160" y2="40" stroke="var(--gnd)" stroke-width="6"/><line x1="40" y1="160" x2="160" y2="160" stroke="var(--gnd)" stroke-width="6"/>
+  <line x1="40" y1="37" x2="40" y2="163" stroke="var(--chg)" stroke-width="6"/><line x1="160" y1="37" x2="160" y2="163" stroke="var(--chg)" stroke-width="6"/>
+  <path d="M100,37V18M88,18h24M93,12h14M98,6h4M100,163V182M88,182h24M93,188h14M98,194h4" stroke="var(--gnd)" stroke-width="2" fill="none"/>
+  <text x="76" y="106" font-size="22">ϕ<tspan font-size="14" dy="6">h</tspan><tspan font-size="14" dy="-20">(2)</tspan></text>
+  <text x="2" y="28" font-size="14" style="fill:var(--chg)">x=−a/2</text><text x="146" y="28" font-size="14" style="fill:var(--chg)">x=a/2</text></svg>
+  <div class="lb">על הצלעות האדומות:<br>\(\frac{\lambda}{2\pi\varepsilon_0}\ln\!\big(2\sqrt{(\frac a2)^2+y^2}/a\big)\)</div></div>
+</div>
+<figcaption>פירוק הפתרון ההומוגני לסכום של שני פתרונות הומוגניים. צלע אפורה עם סימן הארקה: הפוטנציאל מתאפס עליה.</figcaption>
+</figure>
+<p>הפונקציות \(\phi_h^{(1)},\phi_h^{(2)}\) הן פתרונות של משוואת לפלס. הפתרון ההומוגני הכולל מוגדר כעת כ:</p>
+\[\phi_h=\phi_h^{(1)}+\phi_h^{(2)}\tag{S3.6}\]
+<div class="box"><b>הערה:</b> אף על פי שבכל אחד מהפתרונות יש שני תנאי שפה שונים מאפס, הפוטנציאל על הצלעות הנגדיות שעליהן הם נתונים זהה. זה יאפשר לנו לקיים את תנאי השפה עבור כל אחד מהפוטנציאלים. אילו הייתה לנו תלות שונה לאורך כל אחת מהצלעות הנגדיות, היינו צריכים לפרק את הפתרון ההומוגני לארבעה פתרונות, שבכל אחד מהם רק צלע אחת שלאורכה תנאי השפה שונה מאפס.</div>
+</div></section>
+
+<!-- 4: S3.7 + symmetry -->
+<section class="slide"><div class="in">
+<h2>מציאת \(\phi_h^{(1)}\): צורת הפתרון</h2>
+<ol class="steps">
+<li><b>בחירת סוג הפתרון.</b> הפתרון הטריוויאלי אינו מתאים כאן, כי יש שתי נקודות ב-\(x\) (\(x=\pm\frac a2\)) שבהן הפוטנציאל מתאפס. לכן עבור \(\phi_h^{(1)}\) נבחר את הפתרון הלא-טריוויאלי: טריגונומטרי ב-\(x\) והיפרבולי ב-\(y\).
+\[\phi_h^{(1)}=\big(A\sin kx+B\cos kx\big)\big(C\sinh ky+D\cosh ky\big)\tag{S3.7}\]</li>
+<li><b>שימוש בסימטריה.</b> הפוטנציאל הוא פונקציה סימטרית. הוא חייב להיות סימטרי ב-\(x\), כי כל תנאי השפה סימטריים ב-\(x\): הפוטנציאל מתאפס על \(x=\pm a/2\), ותנאי השפה על \(y=\pm a/2\) הם שניהם פונקציות סימטריות ב-\(x\). מסיבות דומות הוא סימטרי גם ב-\(y\).</li>
+<li><b>מסקנה.</b> נזרוק את האיברים האי-זוגיים: \(A=0\) ו-\(C=0\). את המקדם \(BD\) אפשר להחליף בקבוע יחיד, ונסמן אותו ב-\(D\):
+<div class="key">\[\phi_h^{(1)}=D\cos(kx)\cosh(ky)\]</div></li>
+</ol>
+</div></section>
+
+<!-- 5: S3.8-S3.10 -->
+<section class="slide"><div class="in">
+<h2>מציאת \(\phi_h^{(1)}\): התנאי על \(x=\pm\frac a2\)</h2>
+<p>על הצלעות \(x=\pm\frac a2\) הפוטנציאל \(\phi_h^{(1)}\) צריך להתאפס לכל \(y\) בתחום \((-a/2,a/2)\).</p>
+<details><summary>הציבו את תנאי השפה ב-\(x=\pm\frac a2\) ומצאו את ערכי \(k\) המותרים.</summary><div>
+\[\phi_h^{(1)}\Big|_{x=\pm\frac a2}=0\ \Rightarrow\ D\cosh(ky)\cos\!\Big(k\frac a2\Big)=0\ \Rightarrow\ k\frac a2=\frac\pi2+\pi n\tag{S3.8}\]
+\[k_n=\frac{2\pi}{a}\Big(n+\frac12\Big)\qquad\text{for } n\in\mathbb Z\tag{S3.9}\]
+<p>דרשנו שפונקציית הקוסינוס תתאפס, כי אנחנו רוצים שכל הביטוי יתאפס לכל \(y\) בתחום, ודרישה ש-\(D=0\) הייתה מאפסת את כל הפוטנציאל.</p>
+</div></details>
+<p>הפונקציה ב-\(x\) שעל הצלעות \(y=\pm\frac a2\) אינה פונקציה פשוטה. לכן נשתמש בסכום של הפתרונות שקיבלנו כאן, ונפתח את הפונקציה ב-\(x\) לטור פורייה:</p>
+<div class="key">\[\phi_h^{(1)}=\sum_{n=0}^{\infty}D_n\cos k_nx\cosh k_ny\tag{S3.10}\]</div>
+<p>הקבוע \(D_n\) הוא המקדם של ההרמוניה ה-\(n\)-ית.</p>
+<div class="box"><b>הערה:</b> מותר לנו לסכום את הפתרונות שמצאנו עד כה, כי הם מקיימים את משוואת לפלס, וכל תנאי השפה שהם מקיימים שווים ל-0. לכן גם הסכום שלהם יקיים את משוואת לפלס, ויתאפס על השפות שבהן כבר טיפלנו עד לנקודה זו.</div>
+</div></section>
+
+<!-- 6: S3.11-S3.13 -->
+<section class="slide"><div class="in">
+<h2>מציאת \(\phi_h^{(1)}\): המקדמים \(D_n\)</h2>
+<ol class="steps">
+<li><b>התאמה לתנאי השפה ב-\(y=\pm\frac a2\).</b> נציב בטור ונסמן את הקבוע שמכפיל כל קוסינוס ב-\(A_n\):
+\[\sum_{n=0}^{\infty}\underbrace{D_n\cosh\!\Big(k_n\frac a2\Big)}_{A_n}\cos(k_nx)=\frac{\lambda}{2\pi\varepsilon_0}\ln\!\left(2\sqrt{x^2+\Big(\frac a2\Big)^2}\,\Big/a\right)\tag{S3.11}\]</li>
+<li><b>כפל ב-\(\cos k_mx\) ואינטגרציה על \(dx\).</b> מכל הטור נשאר רק האיבר \(n=m\):
+\[A_m\frac a2=\int_{-a/2}^{a/2}\frac{\lambda}{2\pi\varepsilon_0}\ln\!\left(2\sqrt{x^2+\Big(\frac a2\Big)^2}\,\Big/a\right)\cos(k_mx)\,dx\tag{S3.12}\]</li>
+<li><b>חזרה ל-\(D_m=A_m/\cosh(k_m\frac a2)\).</b>
+<div class="key">\[D_m=\frac{\lambda}{a\pi\varepsilon_0\cosh\!\big(k_m\frac a2\big)}\int_{-a/2}^{a/2}\ln\!\left(2\sqrt{x^2+\Big(\frac a2\Big)^2}\,\Big/a\right)\cos(k_mx)\,dx\tag{S3.13}\]</div></li>
+</ol>
+</div></section>
+
+<!-- 7: S3.14 -->
+<section class="slide"><div class="in">
+<h2>\(\phi_h^{(2)}\) והפתרון הכולל</h2>
+<p>הבעיה של \(\phi_h^{(2)}\) זהה לבעיה של \(\phi_h^{(1)}\) כשהתפקידים של \(x\) ו-\(y\) מתחלפים. לכן הביטוי עבור \(\phi_h^{(2)}\) מתקבל על ידי החלפת \(x\) ב-\(y\).</p>
+<p>הפוטנציאל הכולל הוא אפוא:</p>
+<div class="key">\[\phi=-\frac{\lambda}{2\pi\varepsilon_0}\ln\left(2R/a\right)+\sum_nD_n\Big[\cosh(k_ny)\cos(k_nx)+\cosh(k_nx)\cos(k_ny)\Big]\tag{S3.14}\]</div>
+<div class="box"><b>הערה:</b> אפשר לפתור את הבעיה ההומוגנית גם בעזרת סופרפוזיציה של ארבע תת-בעיות. בכל תת-בעיה רק צלע אחת של הריבוע אינה מוארקת. הטורים והמקדמים יהיו שונים, אבל הסופרפוזיציה תיתן פתרון זהה לזה שהוצג כאן.</div>
+</div></section>
+
+<!-- 8: interactive -->
+<style>
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.map{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1;border:5px solid var(--pec)}
+.map canvas{width:100%;height:100%;display:block}
+.map i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pec);color:var(--bg)}
+input[type=range]{width:min(240px,100%);accent-color:var(--pec);height:44px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pec);font-size:20px}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);direction:ltr;justify-content:center;margin-top:8px}
+.scale b{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+</style>
+<section class="slide"><div class="in">
+<h2>לראות את הפתרון</h2>
+<p>הגרפים מחושבים מהנוסחה הסופית (S3.14): האינטגרלים של \(D_n\) מחושבים נומרית, והטור נקטע אחרי \(N\) איברים. הפוטנציאל מוצג ביחידות של \(\lambda/2\pi\varepsilon_0\), והקווים השחורים הם קווים שווי פוטנציאל.</p>
+<div class="ctl">
+<label for="nIn">מספר איברים בטור: <span class="num" id="nOut">5</span></label>
+<input type="range" id="nIn" min="1" max="40" value="5">
+<div class="seg" role="group" aria-label="מה להציג">
+<button data-m="tot" aria-pressed="true">\(\phi\) כולל</button><button data-m="p" aria-pressed="false">\(\phi_p\) בלבד</button><button data-m="h" aria-pressed="false">\(\phi_h\) בלבד</button>
+</div>
+</div>
+<div class="lab">
+<div>
+<div class="map"><canvas id="cv" width="360" height="360" aria-label="מפת צבע של הפוטנציאל בתוך הריבוע"></canvas><i></i></div>
+<div class="scale">−1<b></b>+1 &nbsp;(λ/2πε₀)</div>
+</div>
+<div>
+<h3 style="margin-top:0">תנאי השפה על הצלע העליונה \(y=\tfrac a2\)</h3>
+<svg id="bplot" style="width:100%;height:230px" aria-label="השוואה בין תנאי השפה לטור הקטוע"></svg>
+<p style="font-size:15px;color:var(--mut);margin:4px 0"><span style="color:var(--chg)">━</span> הערך הנדרש (S3.3) &nbsp; <span style="color:var(--pec)">━</span> הטור הקטוע \(\phi_h(x,\tfrac a2)\)</p>
+<p>שגיאה מקסימלית על הצלע, הרחק מהפינות (\(|x|\le0.4a\)): <span class="num" id="err"></span></p>
+</div>
+</div>
+<ul>
+<li>במצב "\(\phi_p\) בלבד" הפינות כחולות: שם \(\phi_p&lt;0\) ותנאי השפה לא מתקיים. \(\phi_h\) מתקן זאת.</li>
+<li>ליד התיל הקווים שווי הפוטנציאל הם מעגלים, וליד הצלעות הם מתיישרים לצורת הריבוע.</li>
+<li>בתוך התחום מספיקים מעט איברים. על הצלעות, ובמיוחד ליד הפינות, צריך יותר איברים.</li>
+</ul>
+</div></section>
+
+</div>
+
+<aside id="aside" aria-label="סיכום ביניים">
+<h3>מה יש לנו עד כה</h3>
+<p>התוצאות החשובות מהשלבים הקודמים</p>
+<div id="empty">כאן יצטברו התוצאות החשובות ככל שנתקדם בפתרון.</div>
+<div class="it" data-from="1"><b>הבעיה</b>ריבוע מוארק, ותיל \(\lambda\) בראשית:\[|x|,|y|\le\tfrac a2,\qquad \phi\big|_S=0\]</div>
+<div class="it" data-from="2"><b>הפירוק והפתרון הפרטי (S3.1)</b>\[\phi=\phi_h+\phi_p\]\[\phi_p=-\frac{\lambda}{2\pi\varepsilon_0}\ln(2R/a)\]</div>
+<div class="it" data-from="3"><b>תנאי השפה של \(\phi_h\) (S3.3)</b>\(\phi_h|_S=-\phi_p|_S\). על \(y=\pm\frac a2\):\[\frac{\lambda}{2\pi\varepsilon_0}\ln\!\Big(2\sqrt{x^2+(\tfrac a2)^2}/a\Big)\]ובאופן דומה (עם \(y\)) על \(x=\pm\frac a2\).</div>
+<div class="it" data-from="4"><b>פירוק \(\phi_h\) (S3.6)</b>\[\phi_h=\phi_h^{(1)}+\phi_h^{(2)}\]\[\phi_h^{(1)}\Big|_{x=\pm\frac a2}=0,\qquad\phi_h^{(2)}\Big|_{y=\pm\frac a2}=0\]</div>
+<div class="it" data-from="5"><b>צורת \(\phi_h^{(1)}\) (סימטריה: \(A=C=0\))</b>\[\phi_h^{(1)}=D\cos(kx)\cosh(ky)\]</div>
+<div class="it" data-from="6"><b>ערכי \(k\) והטור (S3.9, S3.10)</b>\[k_n=\frac{2\pi}{a}\Big(n+\frac12\Big)\]\[\phi_h^{(1)}=\sum_{n=0}^{\infty}D_n\cos k_nx\cosh k_ny\]</div>
+<div class="it" data-from="7" style="font-size:13px"><b>המקדמים (S3.13)</b>\[\begin{aligned}D_m=&\frac{\lambda}{a\pi\varepsilon_0\cosh\big(k_m\frac a2\big)}\times\\&\int_{-a/2}^{a/2}\!\ln\!\Big(2\sqrt{x^2+(\tfrac a2)^2}/a\Big)\cos(k_mx)\,dx\end{aligned}\]</div>
+<div class="it" data-from="8"><b>הפתרון הכולל (S3.14)</b>\(\phi_h^{(2)}\): החלפת \(x\leftrightarrow y\).\[\phi=\phi_p+\sum_nD_n\big[\cosh(k_ny)\cos(k_nx)\]\[\qquad+\cosh(k_nx)\cos(k_ny)\big]\]</div>
+</aside>
+</main>
+
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line)}
+footer button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+footer button.go{background:var(--pec);color:var(--bg);border-color:var(--pec)}
+footer button:disabled{opacity:.4;cursor:default}
+footer div{display:flex;align-items:center;gap:12px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+<footer><button id="prev">→ הקודם</button><div><span id="cnt" dir="ltr">1 / 9</span><button id="sumBtn" aria-controls="aside">סיכום ביניים</button></div><button id="next" class="go">הבא ←</button></footer>
+
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')],prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const items=[...document.querySelectorAll('.it')],empty=document.getElementById('empty'),aside=document.getElementById('aside');
+let cur=0,mode='tot';
+const show=i=>{cur=i;prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i==0;nx.disabled=i==S.length-1;
+ let any=false;items.forEach(e=>{const f=+e.dataset.from;e.classList.toggle('on',f<=i);e.classList.toggle('new',f==i);any||=f<=i});
+ empty.style.display=any?'none':'block';const nw=items.find(e=>+e.dataset.from==i);if(nw)nw.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});show(i)};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.getElementById('sumBtn').onclick=()=>aside.classList.toggle('open');
+aside.onclick=e=>{if(e.target==aside&&matchMedia('(max-width:900px)').matches)aside.classList.remove('open')};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&S.indexOf(e.target)!=cur)show(S.indexOf(e.target))},{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
+ if(e.key=='ArrowLeft'||e.key=='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key=='Escape')aside.classList.remove('open')});
+
+/* ---- interactive: a=1, potential in units of λ/(2πε0) ---- */
+const K=n=>(2*n+1)*Math.PI, f=s=>Math.log(2*Math.sqrt(s*s+.25));
+const NMAX=40,B=[];/* B_n = A_n/(λ/2πε0) */
+for(let n=0;n<NMAX;n++){const k=K(n),M=6000,h=.5/M;let s=0;for(let i=0;i<=M;i++){const x=i*h;s+=(i==0||i==M?1:i%2?4:2)*f(x)*Math.cos(k*x)}B.push(4*s*h/3)}
+const ratio=(k,y)=>{y=Math.abs(y);return Math.exp(k*(y-.5))*(1+Math.exp(-2*k*y))/(1+Math.exp(-k))};/* cosh(ky)/cosh(k/2) */
+const G=360,xs=Float64Array.from({length:G},(_,i)=>-.5+(i+.5)/G);
+const C=[],R=[];for(let n=0;n<NMAX;n++){const k=K(n);C.push(xs.map(x=>Math.cos(k*x)));R.push(xs.map(x=>ratio(k,x)))}
+const P=new Float64Array(G*G);for(let j=0;j<G;j++)for(let i=0;i<G;i++)P[j*G+i]=-Math.log(2*Math.hypot(xs[i],xs[j]));
+const stops=[[-1,[33,102,172]],[-.5,[146,197,222]],[0,[247,247,247]],[.5,[244,165,130]],[1,[178,24,43]]];
+const cmap=v=>{v=Math.max(-1,Math.min(1,v));for(let s=1;s<stops.length;s++)if(v<=stops[s][0]){const[a0,c0]=stops[s-1],[a1,c1]=stops[s],t=(v-a0)/(a1-a0);return c0.map((c,q)=>c+(c1[q]-c)*t)}return stops[4][1]};
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),img=cx.createImageData(G,G);
+function drawMap(N){
+ const V=new Float64Array(G*G);
+ for(let j=0;j<G;j++){const yr=G-1-j;for(let i=0;i<G;i++){let h=0;if(mode!='p')for(let n=0;n<N;n++)h+=B[n]*(C[n][i]*R[n][yr]+R[n][i]*C[n][yr]);V[j*G+i]=(mode=='h'?0:P[yr*G+i])+h}}
+ const d=img.data,lv=v=>Math.abs(v)>1.2?NaN:Math.floor(v/.1);
+ for(let p=0;p<G*G;p++){const v=V[p];let c=cmap(v);const i=p%G,j=(p/G)|0;
+  const a=lv(v),r=i<G-1?lv(V[p+1]):a,b=j<G-1?lv(V[p+G]):a;
+  if(a==a&&(a!==r&&r==r||a!==b&&b==b))c=[40,40,48];
+  d[4*p]=c[0];d[4*p+1]=c[1];d[4*p+2]=c[2];d[4*p+3]=255}
+ cx.putImageData(img,0,0)}
+function plot(svg,curves,ylo,yhi){
+ const W=svg.clientWidth||400,H=svg.clientHeight||230,l=44,r=12,t=12,b=34;
+ const X=x=>l+(x+.5)*(W-l-r),Y=y=>t+(yhi-y)/(yhi-ylo)*(H-t-b);
+ let s='';
+ for(const y of[0,.1,.2,.3])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(y)+4}" text-anchor="end" font-size="12" style="font-style:normal">${y}</text>`;
+ for(const[x,lb]of[[-.5,'−a/2'],[0,'0'],[.5,'a/2']])s+=`<text x="${X(x)}" y="${H-10}" text-anchor="middle" font-size="13">${lb}</text>`;
+ for(const c of curves){let d='';for(let q=0;q<=400;q++){const x=-.5+q/400;d+=(q?'L':'M')+X(x).toFixed(1)+','+Y(c.fn(x)).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w}" stroke-opacity="${c.op||1}"/>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+const series=(x,N)=>{let s=0;for(let n=0;n<N;n++)s+=B[n]*Math.cos(K(n)*x);return s};
+const nIn=document.getElementById('nIn'),nOut=document.getElementById('nOut'),err=document.getElementById('err'),bp=document.getElementById('bplot');
+function update(){const N=+nIn.value;nOut.textContent=N;drawMap(N);
+ plot(bp,[{fn:f,col:'var(--chg)',w:5,op:.45},{fn:x=>series(x,N),col:'var(--pec)',w:2}],-.05,.4);
+ let e=0;for(let q=0;q<=200;q++){const x=-.4+.8*q/200;e=Math.max(e,Math.abs(series(x,N)-f(x)))}
+ err.textContent=e.toFixed(4)+' λ/2πε₀'}
+nIn.addEventListener('input',update);
+const segs=document.querySelectorAll('.seg button');
+segs.forEach(bt=>bt.onclick=()=>{mode=bt.dataset.m;segs.forEach(o=>o.setAttribute('aria-pressed',o==bt));update()});
+const ro=new ResizeObserver(update);ro.observe(bp);
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({i:cur,N:+nIn.value,mode,open:[...document.querySelectorAll('details')].map(d=>d.open)}));
+const start=d=>{if(d?.N)nIn.value=d.N;if(d?.mode){mode=d.mode;segs.forEach(o=>o.setAttribute('aria-pressed',o.dataset.m==mode))}
+ (d?.open||[]).forEach((o,k)=>{const el=document.querySelectorAll('details')[k];if(el)el.open=o});
+ update();show(0);go(d?.i|0,false)};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>
