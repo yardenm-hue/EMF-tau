@@ -343,5 +343,17 @@ hot?.ready?hot.ready(d=>window.NAV.start(d)):window.NAV.start(hot?.data??{});}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script>
+/* GoatCounter visit counter (emfields.goatcounter.com) — counts only on the published site */
+(function () {
+  window.goatcounter = { path: function () { return location.pathname.replace(/index\.html$/, ''); } };
+  var h = location.hostname;
+  if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || /claude|anthropic/.test(h)) return;
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://emfields.goatcounter.com/count');
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
